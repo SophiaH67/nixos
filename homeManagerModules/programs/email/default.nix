@@ -30,6 +30,7 @@
           "message/delivery-status" = "colorize";
           "message/rfc822" = "colorize";
           "image/*" = "${lib.getExe pkgs.kitty} +kitten icat -";
+          "application/pdf" = "${pkgs.poppler-utils}/bin/pdftotext -nopgbrk -layout - -";
         };
       };
     };

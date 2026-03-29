@@ -18,6 +18,8 @@
     sophrams.gnome.enable = true;
     sophrams.gnome.autoLogin = "sophia";
 
+    sophrams.niri.enable = true;
+
     sophrams.chromium.enable = true;
 
     hardware.bluetooth.enable = true;

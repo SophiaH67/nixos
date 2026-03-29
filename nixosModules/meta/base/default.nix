@@ -69,7 +69,7 @@ in
 
     environment.variables = {
       EDITOR = "nvim";
-      PAGES = "less";
+      PAGER = "less";
     };
 
     # -=-=- Boot -=-=-

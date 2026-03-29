@@ -67,6 +67,11 @@ in
     };
     programs.zsh.enable = true;
 
+    environment.variables = {
+      EDITOR = "nvim";
+      PAGES = "less";
+    };
+
     # -=-=- Boot -=-=-
     boot.kernelPackages = lib.mkDefault (
       if pkgs.stdenv.hostPlatform.isAarch64 then pkgs.linuxPackages_latest else pkgs.linuxPackages_zen

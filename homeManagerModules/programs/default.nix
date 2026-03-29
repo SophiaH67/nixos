@@ -2,6 +2,7 @@
   imports = [
     ./atuin
     ./discord
+    ./email
     ./firefox
     ./ghostty
     ./git

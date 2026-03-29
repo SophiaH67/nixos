@@ -1,0 +1,96 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  options.sophrams.email.enable = lib.mkEnableOption "Soph Email";
+
+  config = lib.mkIf config.sophrams.email.enable {
+    xdg = {
+      enable = true;
+      mimeApps.defaultApplications."x-scheme-handler/mailto" = "aerc.desktop";
+    };
+
+    home.packages = with pkgs; [
+      w3m
+      dante
+    ];
+
+    programs.aerc = {
+      enable = true;
+      extraConfig = {
+        general.unsafe-accounts-conf = true;
+
+        filters = {
+          "text/html" = "html | colorize";
+          "text/plain" = "colorize";
+          "text/calendar" = "calendar";
+          "message/delivery-status" = "colorize";
+          "message/rfc822" = "colorize";
+          "image/*" = "${lib.getExe pkgs.kitty} +kitten icat -";
+        };
+      };
+    };
+
+    accounts.email.accounts = {
+      r1n4 = rec {
+        address = "r1n4@mailbox.org";
+        realName = "R1n4";
+
+        primary = true;
+        aerc.enable = true;
+
+        signature = {
+          text = ''
+            R1n4
+
+            Web:    https://r1n4.eu
+            Matrix: @r1n4:r1n4.eu
+            PGP:    ed25519/0x8808DA6C4B5E1696
+          '';
+          showSignature = "append";
+        };
+
+        userName = "r1n4@mailbox.org";
+        passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup email ${userName}";
+        imap.host = "imap.mailbox.org";
+        smtp.host = "smtp.mailbox.org";
+      };
+
+      # sophia-gay = {
+      #   address = "sophia@sophiah.gay";
+      #   realName = "Sophia";
+      #   aerc.enable = true;
+      # };
+
+      sophia-roboco = rec {
+        address = "sophia@roboco.dev";
+        realName = "Sophia";
+
+        aliases = [
+          "sopa@fastmail.de"
+          "sophia@fastmail.de"
+        ];
+
+        aerc.enable = true;
+
+        signature = {
+          text = ''
+            Sophia
+
+            Matrix: @soph:soph.zip
+            PGP:    ed25519/0x1FB01D6AA1106525
+          '';
+          showSignature = "append";
+        };
+
+        userName = "sophia@roboco.dev";
+        passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup email ${userName}";
+        imap.host = "imap.fastmail.com";
+        smtp.host = "smtp.fastmail.com";
+      };
+    };
+  };
+}

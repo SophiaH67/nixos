@@ -34,7 +34,6 @@
   ];
 
   services.protonmail-bridge.enable = true;
-  security.pam.services.sophia.enableGnomeKeyring = true;
 
   programs.calls.enable = true;
 

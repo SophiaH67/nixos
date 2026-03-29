@@ -26,9 +26,6 @@
     services.gnome.gnome-online-accounts.enable = true;
     services.gnome.gcr-ssh-agent.enable = false;
 
-    # Attempt to unlock gnome keyring after FDE unlock, should fail silently
-    security.pam.services."sophia".enableGnomeKeyring = config.services.displayManager.autoLogin.enable;
-
     programs.dconf.enable = true;
 
     environment.systemPackages =

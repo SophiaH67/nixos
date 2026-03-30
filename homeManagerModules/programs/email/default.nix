@@ -48,6 +48,7 @@
           encryptByDefault = true;
           signByDefault = true;
         };
+        folders.inbox = "INBOX";
 
         signature = {
           text = ''
@@ -86,6 +87,7 @@
           encryptByDefault = true;
           signByDefault = true;
         };
+        folders.inbox = "INBOX";
 
         signature = {
           text = ''

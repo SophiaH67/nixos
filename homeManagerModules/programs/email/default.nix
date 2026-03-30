@@ -18,6 +18,11 @@
       dante
     ];
 
+    services.protonmail-bridge = {
+      enable = true;
+      extraPackages = with pkgs; [ gnome-keyring ];
+    };
+
     programs.aerc = {
       enable = true;
       extraConfig = {
@@ -35,7 +40,7 @@
       };
     };
 
-    accounts.email.accounts = {
+    accounts.email.accounts = rec {
       r1n4 = rec {
         address = "r1n4@r1n4.eu";
         realName = "R1n4";
@@ -67,12 +72,6 @@
         smtp.host = "smtp.mailbox.org";
       };
 
-      # sophia-gay = {
-      #   address = "sophia@sophiah.gay";
-      #   realName = "Sophia";
-      #   aerc.enable = true;
-      # };
-
       sophia-roboco = rec {
         address = "sophia@roboco.dev";
         realName = "Sophia";
@@ -103,6 +102,30 @@
         passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup email ${userName}";
         imap.host = "imap.fastmail.com";
         smtp.host = "smtp.fastmail.com";
+      };
+
+      sophia-gay = rec {
+        address = "sophia@sophiah.gay";
+        inherit (sophia-roboco)
+          realName
+          gpg
+          signature
+          folders
+          aerc
+          ;
+
+        imap = {
+          host = "127.0.0.1";
+          port = 1143;
+          tls.enable = false;
+        };
+        smtp = {
+          host = "127.0.0.1";
+          port = 1025;
+          tls.enable = false;
+        };
+        userName = "sophia@sophiah.gay";
+        passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup email ${userName}";
       };
     };
   };

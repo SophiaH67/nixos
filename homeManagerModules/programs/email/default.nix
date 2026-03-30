@@ -37,11 +37,17 @@
 
     accounts.email.accounts = {
       r1n4 = rec {
-        address = "r1n4@mailbox.org";
+        address = "r1n4@r1n4.eu";
         realName = "R1n4";
+        aliases = [ "r1n4@mailbox.org" ];
 
         primary = true;
         aerc.enable = true;
+        gpg = {
+          key = "CFCD 1655 F309 1EA9 9C78  C9DF 8808 DA6C 4B5E 1696";
+          encryptByDefault = true;
+          signByDefault = true;
+        };
 
         signature = {
           text = ''
@@ -69,13 +75,17 @@
       sophia-roboco = rec {
         address = "sophia@roboco.dev";
         realName = "Sophia";
-
         aliases = [
           "sopa@fastmail.de"
           "sophia@fastmail.de"
         ];
 
         aerc.enable = true;
+        gpg = {
+          key = "9280 DCF1 D1F4 64F7 0E12  D050 1FB0 1D6A A110 6525";
+          encryptByDefault = true;
+          signByDefault = true;
+        };
 
         signature = {
           text = ''

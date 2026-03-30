@@ -1,0 +1,10 @@
+diff --git a/setup.py b/setup.py
+index e4521c9..80a4f8d 100755
+--- a/setup.py
++++ b/setup.py
+@@ -29,5 +29,4 @@ setup(name="archivemail",
+       maintainer="Nikolaus Schulz, Peter Poeml",
+       maintainer_email="nikosch@users.sourceforge.net, poeml@users.sourceforge.net",
+       scripts=["archivemail"],
+-      data_files=[("share/man/man1", ["archivemail.1"])],
+       )

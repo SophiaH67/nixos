@@ -20,6 +20,7 @@ forAllSystems (
     pkgs = import nixpkgs { inherit system; };
   in
   {
+    archivemail = import ./archivemail { inherit pkgs; };
     thirtyninec3-font = import ./thirtyninec3-font { inherit pkgs; };
     soph-vr-mode = import ./soph-vr-mode {
       inherit inputs pkgs;

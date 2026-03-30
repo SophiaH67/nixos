@@ -40,6 +40,14 @@
           };
           trust = "marginal";
         }
+        {
+          source = ./mailbox.pgp;
+          trust = "marginal";
+        }
+        {
+          source = ./r1n4.pgp;
+          trust = "marginal";
+        }
       ];
     };
 

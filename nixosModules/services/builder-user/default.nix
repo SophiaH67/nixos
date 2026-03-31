@@ -16,8 +16,6 @@ let
   speedFactors = {
     mococo = 10;
     ayumu = 15;
-    emir-eins = 5;
-    emir-zwei = 5;
     schwi = 5;
   };
 in

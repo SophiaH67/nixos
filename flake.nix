@@ -110,22 +110,6 @@
           };
         };
 
-        emir-eins = {
-          hostname = "emir-eins.ex-machina.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.emir-eins;
-          };
-        };
-
-        emir-zwei = {
-          hostname = "emir-zwei.ex-machina.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.emir-zwei;
-          };
-        };
-
         kiara = {
           hostname = "kiara.dev.sophiah.gay";
           profiles.system = {

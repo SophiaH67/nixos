@@ -19,8 +19,6 @@ let
   ];
   ex-machina = with deviceKeys; [
     schwi
-    emir-eins
-    emir-zwei
   ];
   servers = [ deviceKeys.mococo ] ++ ex-machina;
   users = [
@@ -100,6 +98,4 @@ with deviceKeys;
   "isla-mococo-wgpriv.age".publicKeys = [ mococo ];
   "isla-ayumu-wgpriv.age".publicKeys = [ ayumu ];
   "isla-schwi-wgpriv.age".publicKeys = [ schwi ];
-  "isla-emir-eins-wgpriv.age".publicKeys = [ emir-eins ];
-  "isla-emir-zwei-wgpriv.age".publicKeys = [ emir-zwei ];
 }

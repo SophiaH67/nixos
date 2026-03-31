@@ -115,6 +115,24 @@ in
     ++ exMachinaModules;
   };
 
+  emir-eins = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      ./kube/nodes/emir-eins.nix
+    ]
+    ++ exMachinaModules;
+  };
+
+  emir-zwei = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      ./kube/nodes/emir-zwei.nix
+    ]
+    ++ exMachinaModules;
+  };
+
   kiara = nixpkgs.lib.nixosSystem {
     specialArgs = args;
     system = "aarch64-linux";

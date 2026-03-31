@@ -43,7 +43,7 @@
       obsidian
       gimp
       # Office things
-      # libreoffice
+      libreoffice
       hyphenDicts.en_GB
       hyphenDicts.nl_NL
       hyphenDicts.de_DE

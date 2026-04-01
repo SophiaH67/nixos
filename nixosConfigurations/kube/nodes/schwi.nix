@@ -5,7 +5,7 @@
   services.ex-machina.enable = true;
   services.ex-machina.init = true;
 
-  networking.interfaces.br0.ipv6.addresses = [
+  systemd.network.networks."10-lan-bridge".networkConfig.Address = [
     {
       address = "2a02:810d:6f83:ad00:b0c1::1";
       prefixLength = 64;

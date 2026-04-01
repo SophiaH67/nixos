@@ -5,10 +5,7 @@
   services.ex-machina.enable = true;
 
   systemd.network.networks."10-lan-bridge".networkConfig.Address = [
-    {
-      address = "2a02:810d:6f83:ad00:b0c1::2";
-      prefixLength = 64;
-    }
+    "2a02:810d:6f83:ad00:b0c1::2/64"
   ];
 
   networking.hostName = "emir-eins";

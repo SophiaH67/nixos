@@ -49,13 +49,13 @@ in
       interfaces.isla0 = {
         listenPort = 51110; # aira
         ips = [
-          (mkIp config.networking.hostName)
+          "${(mkIp config.networking.hostName)}/64"
         ];
         privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
         peers = map (peer: {
           name = peer;
           allowedIPs = [
-            (mkIp peer)
+            "${(mkIp peer)}/64"
           ];
           publicKey = builtins.readFile ../../../secrets/isla-${peer}-wgpub;
 

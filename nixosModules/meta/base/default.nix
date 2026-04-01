@@ -101,7 +101,8 @@ in
       ++ map (ns: "nameserver ${ns}") config.networking.nameservers
       ++ [ "options edns0 trust-ad" ]
     );
-    networking.networkmanager.dns = "none";
+    networking.networkmanager.dns = lib.mkForce "none";
+    services.resolved.enable = lib.mkForce false;
     services.unbound = {
       enable = true;
       settings = {

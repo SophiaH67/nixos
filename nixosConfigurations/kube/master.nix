@@ -41,6 +41,7 @@ in
       };
     };
 
+    networking.useNetworkd = true;
     users.mutableUsers = false;
 
     environment.systemPackages = [

@@ -8,7 +8,7 @@ let
   builderHostnames =
     let
       builderEnabled = builtins.filter (
-        name: self.nixosConfigurations.${name}.config.sophices.builder.enable
+        name: (self.nixosConfigurations.${name}.config.sophices.builder.enable or false)
       ) (builtins.attrNames self.nixosConfigurations);
     in
     map (name: self.nixosConfigurations.${name}.config.networking.hostName) builderEnabled;

@@ -28,39 +28,17 @@ in
     nodeIp = lib.mkOption {
       type = lib.types.str;
       description = "The IP address of this node.";
-      default =
-        (builtins.elemAt config.systemd.network.networks."10-lan-bridge".networkConfig.Address 0).address;
+      default = (builtins.elemAt config.networking.interfaces.br0.ipv6.addresses 0).address;
     };
   };
 
   config = lib.mkIf cfg.enable {
     soph.base.enable = true;
 
-    systemd.network.networks."10-lan" = {
-      matchConfig.Name = [
-        "enp3s0"
-        "vm-*"
-      ];
-      networkConfig = {
-        Bridge = "br0";
+    networking.bridges = {
+      "br0" = {
+        interfaces = [ "enp3s0" ];
       };
-    };
-
-    systemd.network.netdevs."br0" = {
-      netdevConfig = {
-        Name = "br0";
-        Kind = "bridge";
-      };
-    };
-
-    systemd.network.networks."10-lan-bridge" = {
-      matchConfig.Name = "br0";
-      networkConfig = {
-        Address = [ ];
-        Gateway = "fe80::62b5:8dff:fe35:2b08";
-        DNS = [ "::1" ];
-      };
-      linkConfig.RequiredForOnline = "routable";
     };
 
     networking.useNetworkd = true;

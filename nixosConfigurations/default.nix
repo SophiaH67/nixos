@@ -6,6 +6,7 @@ let
     agenix
     nuschtos-modules
     nixos-hardware
+    microvm
     ;
   baseModules = [
     self.nixosModules.default
@@ -164,5 +165,14 @@ in
       ./hairpin/sdcard.nix
     ]
     ++ baseModules;
+  };
+
+  microvm-rina = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/rina/configuration.nix
+    ];
   };
 }

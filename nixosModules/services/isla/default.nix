@@ -73,7 +73,7 @@ in
       local-zone = ''"isla." static'';
       local-data = map (peer: ''"${peer}.isla. AAAA ${mkIp peer}"'') peers;
       server = {
-        interface = config.networking.wireguard.interfaces.isla0.ips;
+        interface = [ (mkIp config.networking.hostName) ];
         access-control = map (peer: "${mkIp peer}/128 allow") peers;
       };
     };

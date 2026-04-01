@@ -121,7 +121,7 @@ in
     system = "x86_64-linux";
     modules = [
       ./kube/nodes/emir-eins.nix
-      inputs.microvm.host
+      microvm.nixosModules.host
     ]
     ++ exMachinaModules;
   };

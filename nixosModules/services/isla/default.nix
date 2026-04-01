@@ -10,7 +10,7 @@ let
   mkBracketedIp = str: "[${mkIp str}]";
   peers =
     let
-      islaEnabled = builtins.filter (name: self.nixosConfigurations.${name}.config.sophices.isla.enable) (
+      islaEnabled = builtins.filter (name: self.nixosConfigurations.${name}.config.sophices.isla.enable or false) (
         builtins.attrNames self.nixosConfigurations
       );
     in

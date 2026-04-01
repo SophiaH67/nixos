@@ -11,7 +11,7 @@ let
     let
       builderEnabled = builtins.filter (
         name:
-        self.nixosConfigurations.${name}.config.sophices.builder-user.enable
+        (self.nixosConfigurations.${name}.config.sophices.builder-user.enable or false)
         && (builtins.hasAttr name deviceKeys)
       ) (builtins.attrNames self.nixosConfigurations);
     in

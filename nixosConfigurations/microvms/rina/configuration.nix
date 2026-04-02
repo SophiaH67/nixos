@@ -29,6 +29,7 @@
     }
   ];
   microvm.vsock.ssh.enable = true;
+  microvm.vsock.cid = 67;
 
   users.users.r1n4 = {
     isNormalUser = true;

@@ -32,7 +32,11 @@
   microvm.vsock.ssh.enable = true;
   microvm.vsock.cid = 14;
 
-  users.users.root.openssh.authorizedKeys.keyFiles = [ ../../../secrets/id_ed25519_sk.pub ];
+  users.users.root = {
+    hashedPassword = "$y$j9T$eOhLDBsaxbTWjecwf4JsB/$rC35fLav.QiMeutzGxQlvmDNYC5NiXXZBkqi15qAOG0";
+    openssh.authorizedKeys.keyFiles = [ ../../../secrets/id_ed25519_sk.pub ];
+  };
+
   fileSystems."/persist".neededForBoot = lib.mkForce true;
 
   services.openssh = {

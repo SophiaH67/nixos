@@ -19,12 +19,4 @@
 
   networking.hostName = "emir-eins";
   networking.domain = "ex-machina.sophiah.gay";
-
-  microvm.vms = {
-    microvm-rina = {
-      flake = self;
-      # Specify from where to let `microvm -u` update later on
-      updateFlake = "git+file:///etc/nixos";
-    };
-  };
 }

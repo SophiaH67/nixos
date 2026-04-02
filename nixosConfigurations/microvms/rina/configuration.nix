@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   networking.hostName = "r1n4";
   networking.domain = "eu";
@@ -31,6 +31,9 @@
   ];
   microvm.vsock.ssh.enable = true;
   microvm.vsock.cid = 14;
+  microvm.binScripts.tap-up = lib.mkAfter ''
+    ${lib.getExe' pkgs.iproute2 "ip"} link set dev 'vm-a1' master 'br0'
+  '';
 
   users.users.root = {
     hashedPassword = "$y$j9T$eOhLDBsaxbTWjecwf4JsB/$rC35fLav.QiMeutzGxQlvmDNYC5NiXXZBkqi15qAOG0";

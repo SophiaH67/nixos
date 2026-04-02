@@ -19,4 +19,7 @@
 
   networking.hostName = "emir-eins";
   networking.domain = "ex-machina.sophiah.gay";
+
+  # So microvms can be managed through this
+  environment.etc."current-nixos".source = ../../..l;
 }

@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, pkgs, ... }:
 {
   imports = [ ../master.nix ];
 
@@ -19,10 +19,4 @@
 
   networking.hostName = "emir-eins";
   networking.domain = "ex-machina.sophiah.gay";
-
-  microvm.vms = {
-    microvm-rina = {
-      config = self.nixosConfigurations.microvm-rina.config;
-    };
-  };
 }

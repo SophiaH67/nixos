@@ -23,6 +23,6 @@
   microvm.vms = {
     microvm-rina = {
       config = self.nixosConfigurations.microvm-rina.config;
-    }; 
+    };
   };
 }

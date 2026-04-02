@@ -19,4 +19,12 @@
 
   networking.hostName = "emir-eins";
   networking.domain = "ex-machina.sophiah.gay";
+
+  microvm.vms = {
+    microvm-rina = {
+      flake = self;
+      # Specify from where to let `microvm -u` update later on
+      updateFlake = "git+ssh://git@xn--55q89qy6p.com/Soph/nixos.git";
+    };
+  };
 }

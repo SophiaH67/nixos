@@ -1,7 +1,8 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 {
   networking.hostName = "r1n4";
   networking.domain = "eu";
+  networking.usePredictableInterfaceNames = false;
 
   microvm.interfaces = [
     {
@@ -29,21 +30,9 @@
     }
   ];
   microvm.vsock.ssh.enable = true;
-  microvm.vsock.cid = 67;
+  microvm.vsock.cid = 14;
 
-  users.users.r1n4 = {
-    isNormalUser = true;
-    expires = "2026-04-04";
-    openssh.authorizedKeys.keyFiles = [ ../../../secrets/id_ed25519_sk.pub ];
-    password = "password";
-    extraGroups = [ "wheel" ];
-    packages = [ pkgs.dhcpcd ];
-  };
-  networking.networkmanager.enable = true;
-  security.sudo = {
-    execWheelOnly = true;
-    wheelNeedsPassword = false;
-  };
+  users.users.root.openssh.authorizedKeys.keyFiles = [ ../../../secrets/id_ed25519_sk.pub ];
   fileSystems."/persist".neededForBoot = lib.mkForce true;
 
   services.openssh = {
@@ -61,4 +50,14 @@
     ];
   };
 
+  networking.interfaces.eth0.ipv6.addresses = [
+    {
+      address = "2a02:810d:6f83:ad00:31c3:0::14";
+      prefixLength = 64;
+    }
+  ];
+  networking.defaultGateway6 = {
+    address = "fe80::62b5:8dff:fe35:2b08";
+    interface = "eth0";
+  };
 }

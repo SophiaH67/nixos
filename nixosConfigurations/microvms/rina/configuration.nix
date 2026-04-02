@@ -28,6 +28,7 @@
       imageType = "qcow2";
     }
   ];
+  microvm.vsock.ssh.enable = true;
 
   users.users.r1n4 = {
     isNormalUser = true;

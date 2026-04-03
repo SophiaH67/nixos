@@ -4,40 +4,6 @@
   pkgs,
   ...
 }:
-let
-  # https://github.com/NixOS/nixpkgs/blob/9c6d827f8d4803d2880f052661fad342ebca9c0f/lib/trivial.nix#L1168-L1220
-  toBaseDigits =
-    base: i:
-    let
-      go =
-        i:
-        if i < base then
-          [ i ]
-        else
-          let
-            r = i - ((i / base) * base);
-            q = (i - r) / base;
-          in
-          [ r ] ++ go q;
-    in
-    assert (base >= 2);
-    assert (i >= 0);
-    lib.reverseList (go i);
-
-  toHexString =
-    let
-      hexDigits = {
-        "10" = "A";
-        "11" = "B";
-        "12" = "C";
-        "13" = "D";
-        "14" = "E";
-        "15" = "F";
-      };
-      toHexDigit = d: if d < 10 then toString d else hexDigits.${toString d};
-    in
-    i: lib.concatMapStrings toHexDigit (toBaseDigits 16 i);
-in
 {
   # -=-=-=- Networking -=-=-=-
   networking.usePredictableInterfaceNames = false;
@@ -45,7 +11,7 @@ in
     {
       type = "tap";
       id = "vm-${toString (config.microvm.vsock.cid or 0)}";
-      mac = "02:00:00:00:00:${toHexString (config.microvm.vsock.cid or 0)}";
+      mac = "02:00:00:00:00:${toString (config.microvm.vsock.cid or 0)}";
       tap.vhost = true;
     }
   ];
@@ -97,7 +63,7 @@ in
 
   networking.interfaces.eth0.ipv6.addresses = [
     {
-      address = "2a02:810d:6f83:ad00:31c3:0::${toHexString (config.microvm.vsock.cid or 0)}";
+      address = "2a02:810d:6f83:ad00:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
       prefixLength = 64;
     }
   ];

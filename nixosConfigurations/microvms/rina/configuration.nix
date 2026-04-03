@@ -30,7 +30,9 @@ in
         extraConfig = ''
           encode zstd gzip
 
-          handle_path /metrics /readyz /livez { respond 403; }
+          handle_path /metrics { respond 403; }
+          handle_path /readyz { respond 403; }
+          handle_path /livez { respond 403; }
           reverse_proxy * http://[::1]:${toString config.services.gotosocial.settings.port} {
             flush_interval -1
           }

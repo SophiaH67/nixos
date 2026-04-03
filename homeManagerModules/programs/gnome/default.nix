@@ -51,9 +51,9 @@
       text = ''
         #!/usr/bin/env bash
         nmcli connection show --active | grep "WIFIonICE" > /dev/null 
-        if  [ $? -eq 0 ]; 
+        if  [ $? -eq 0 ];
         then
-          output=$(${pkgs.lib.getExe pkgs.curlWithGnuTls} --connect-to iceportal.de:443:172.18.1.110:443 -s https://iceportal.de/api1/rs/status)
+          output=$(${pkgs.lib.getExe pkgs.curlWithGnuTls} -s https://iceportal.de/api1/rs/status)
 
           if [ $(echo $output | wc -c) -gt 1 ];
           then	

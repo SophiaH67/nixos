@@ -51,7 +51,13 @@ in
       host = fedi-host;
       account-domain = "r1n4.eu";
       bind-address = "::1";
+      storage-backend = "local";
+      storage-local-base-path = "/persist/gotosocial/storage";
     };
+  };
+  systemd.services.gotosocial.unitConfig = {
+    RequiresMountsFor = [ config.services.gotosocial.settings.storage-local-base-path ];
+    ReadWritePaths = [ config.services.gotosocial.settings.storage-local-base-path ];
   };
   services.postgresql.dataDir = "/persist/postgresql";
 }

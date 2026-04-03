@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   imports = [ ../common.nix ];
   microvm.vsock.cid = 14;
@@ -6,6 +6,10 @@
   networking.hostName = "r1n4";
   networking.domain = "eu";
 
+  systemd.services.caddy.preStart = ''
+    mkdir -p ${config.services.caddy.dataDir}
+    chown ${config.services.caddy.user}:${config.services.caddy.group} "${config.services.caddy.dataDir}"
+  '';
   services.caddy = {
     enable = true;
     openFirewall = true;

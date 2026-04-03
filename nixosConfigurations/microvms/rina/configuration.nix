@@ -50,5 +50,5 @@ in
       bind-address = "::1";
     };
   };
-  services.postgresql.dataDir = "/persist/posgresql";
+  services.postgresql.dataDir = "/persist/postgresql";
 }

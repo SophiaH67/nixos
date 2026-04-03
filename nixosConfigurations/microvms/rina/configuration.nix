@@ -5,7 +5,8 @@ in
 {
   imports = [ ../common.nix ];
   microvm.vsock.cid = 14;
-  microvm.mem = 1024;
+  microvm.mem = 2048;
+  microvm.vcpu = 3;
 
   networking.hostName = "r1n4";
   networking.domain = "eu";

@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  fedi-host = "f3d1.r1n4.eu";
+in
 {
   imports = [ ../common.nix ];
   microvm.vsock.cid = 14;
@@ -15,9 +18,37 @@
     virtualHosts = {
       "r1n4.eu" = {
         extraConfig = ''
+          redir /.well-known/host-meta* https://${fedi-host}{uri} permanent
+          redir /.well-known/webfinger* https://${fedi-host}{uri} permanent
+          redir /.well-known/nodeinfo*  https://${fedi-host}{uri} permanent
+
           respond "Meow"
         '';
       };
+
+      ${fedi-host} = {
+        extraConfig = ''
+          encode zstd gzip
+
+          handle_path /metrics /readyz /livez { respond 403; }
+          reverse_proxy * http://[::1]:${toString config.services.gotosocial.settings.port} {
+            flush_interval -1
+          }
+        '';
+        logFormat = "output discard";
+      };
     };
   };
+
+  services.gotosocial = {
+    enable = true;
+    setupPostgresqlDB = true;
+    settings = {
+      application-name = "R1n4 S0c1@l";
+      host = fedi-host;
+      account-domain = "r1n4.eu";
+      bind-address = "::1";
+    };
+  };
+  services.postgresql.dataDir = "/persist/posgresql";
 }

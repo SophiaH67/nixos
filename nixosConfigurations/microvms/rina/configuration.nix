@@ -14,7 +14,7 @@
         chown ${config.services.caddy.user}:${config.services.caddy.group} "${config.services.caddy.dataDir}"
       '';
     };
-    wantedBy = "caddy.service";
+    wantedBy = [ "caddy.service" ];
   };
 
   services.caddy = {

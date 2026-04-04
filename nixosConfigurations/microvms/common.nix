@@ -42,7 +42,7 @@
   # ];
   microvm.volumes = [
     {
-      image = "/persist/rina-persist.qcow2";
+      image = "/persist/${config.networking.hostName}-persist.qcow2";
       mountPoint = "/persist";
       size = lib.mkDefault 1024;
       imageType = "qcow2";

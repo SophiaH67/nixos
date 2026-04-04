@@ -48,7 +48,6 @@
       enable = true;
       openFirewall = true;
       autoStart = true;
-      defaultRuntime = true;
       package = (pkgs.wivrn.override { cudaSupport = true; }).overrideAttrs (oldAttrs: {
         cudaSupport = true;
         preFixup = (oldAttrs.preFixup or [ ]) ++ [

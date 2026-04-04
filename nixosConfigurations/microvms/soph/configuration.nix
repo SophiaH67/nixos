@@ -1,7 +1,7 @@
 { ... }:
 {
   imports = [ ../common.nix ];
-  microvm.vsock.cid = 14;
+  microvm.vsock.cid = 67;
   microvm.mem = 4096;
   microvm.vcpu = 4;
 

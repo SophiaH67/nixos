@@ -32,14 +32,14 @@
   };
 
   # -=-=-=- Persistence -=-=-=-
-  # microvm.shares = [
-  #   {
-  #     source = "/nix/store";
-  #     mountPoint = "/nix/.ro-store";
-  #     tag = "ro-store";
-  #     proto = "virtiofs";
-  #   }
-  # ];
+  microvm.shares = [
+    {
+      source = "/nix/store";
+      mountPoint = "/nix/.ro-store";
+      tag = "ro-store";
+      proto = "virtiofs";
+    }
+  ];
   microvm.volumes = [
     {
       image = "/persist/${config.networking.hostName}-persist.qcow2";

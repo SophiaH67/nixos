@@ -35,6 +35,7 @@ let
     ./kube/nodes/hardware-configuration.nix
     ./kube/nodes/disko.nix
     ../common/alice.nix
+    microvm.nixosModules.host
     nixos-hardware.nixosModules.gmktec-nucbox-g3-plus
   ]
   ++ deployableModules;
@@ -110,7 +111,6 @@ in
     system = "x86_64-linux";
     modules = [
       ./kube/nodes/emir-eins.nix
-      microvm.nixosModules.host
     ]
     ++ exMachinaModules;
   };

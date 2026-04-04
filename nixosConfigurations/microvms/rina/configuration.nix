@@ -24,7 +24,12 @@ in
           redir /.well-known/webfinger* https://${fedi-host}{uri} permanent
           redir /.well-known/nodeinfo*  https://${fedi-host}{uri} permanent
 
-          respond "Meow"
+          root ${./r1n4.eu}
+          file_server
+
+          handle_errors {
+          	respond "{err.status_code} meows. {err.status_text} :c"
+          }
         '';
       };
 

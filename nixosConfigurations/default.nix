@@ -86,17 +86,6 @@ in
     ++ deployableModules;
   };
 
-  moshimoshi = nixpkgs.lib.nixosSystem {
-    specialArgs = args;
-    system = "x86_64-linux";
-    modules = [
-      ./moshimoshi/configuration.nix
-      ./moshimoshi/disko.nix
-      ./moshimoshi/hardware-configuration.nix
-    ]
-    ++ vmModules;
-  };
-
   inanis = nixpkgs.lib.nixosSystem {
     specialArgs = args;
     system = "x86_64-linux";
@@ -174,6 +163,15 @@ in
     modules = [
       microvm.nixosModules.microvm
       ./microvms/rina/configuration.nix
+    ];
+  };
+
+  microvm-moshimoshi = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/moshimoshi/configuration.nix
     ];
   };
 }

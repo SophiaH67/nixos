@@ -1,10 +1,13 @@
-{ pkgs, ... }:
 {
-  imports = [ ./sounds.nix ];
+  imports = [
+    ../common.nix
+    ./sounds.nix
+  ];
+  microvm.vsock.cid = 66;
+  microvm.mem = 1024;
+  microvm.vcpu = 1;
 
   networking.hostName = "moshimoshi";
-
-  soph.base.enable = true;
 
   # -=-=- Asterisk -=-=-
   services.asterisk = {

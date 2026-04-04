@@ -174,4 +174,13 @@ in
       ./microvms/moshimoshi/configuration.nix
     ];
   };
+
+  microvm-soph = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/soph/configuration.nix
+    ];
+  };
 }

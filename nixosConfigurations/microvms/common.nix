@@ -61,12 +61,20 @@
     }
   ];
 
-  networking.interfaces.eth0.ipv6.addresses = [
-    {
-      address = "2a02:810d:6f83:ad00:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
-      prefixLength = 64;
-    }
-  ];
+  networking.interfaces.eth0 = {
+    ipv6.addresses = [
+      {
+        address = "2a02:810d:6f83:ad00:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
+        prefixLength = 64;
+      }
+    ];
+    ipv4.addresses = [
+      {
+        address = "192.168.178.${toString (150 + (config.microvm.vsock.cid or 0))}";
+        prefixLength = 24;
+      }
+    ];
+  };
   networking.defaultGateway6 = {
     address = "fe80::62b5:8dff:fe35:2b08";
     interface = "eth0";

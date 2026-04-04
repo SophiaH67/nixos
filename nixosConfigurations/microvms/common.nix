@@ -79,4 +79,8 @@
     address = "fe80::62b5:8dff:fe35:2b08";
     interface = "eth0";
   };
+  networking.defaultGateway = {
+    address = "192.168.178.1";
+    interface = "eth0";
+  };
 }

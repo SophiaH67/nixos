@@ -813,11 +813,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1775064638,
-        "narHash": "sha256-Yj0JPphS2vmn8Vjt/GtpVOFuyG36o+4fNHXDpgBy3BE=",
+        "lastModified": 1775381183,
+        "narHash": "sha256-hlaZcDnmLxCAyljwIrMsbE+q+t15Vh21c8AiioiLuPU=",
         "owner": "nix-community",
         "repo": "robotnix",
-        "rev": "a2c5626074199e6b990fdeb8107f43b73d0be17d",
+        "rev": "1b30ea672674aaeb7369a0ffcf901574a6edef13",
         "type": "github"
       },
       "original": {

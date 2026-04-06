@@ -44,7 +44,10 @@
       r1n4 = rec {
         address = "r1n4@r1n4.eu";
         realName = "R1n4";
-        aliases = [ "r1n4@mailbox.org" ];
+        aliases = [
+          "r1n4@mailbox.org"
+          "soph@soph.zip"
+        ];
 
         primary = true;
         aerc.enable = true;

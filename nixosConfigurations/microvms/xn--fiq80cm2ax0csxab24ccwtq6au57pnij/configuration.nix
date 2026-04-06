@@ -5,8 +5,8 @@
   microvm.mem = 2049;
   microvm.vcpu = 2;
 
-  networking.hostName = "好公民";
-  networking.domain = "com";
+  networking.hostName = "xn--fiq80cm2ax0csxab24ccwtq6au57pnij";
+  networking.domain = "xn--55q89qy6p.com";
 
   services.caddy = {
     enable = true;

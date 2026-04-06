@@ -11,7 +11,7 @@
     {
       type = "tap";
       id = "vm-${toString (config.microvm.vsock.cid or 0)}";
-      mac = "02:00:00:00:00:${toString (config.microvm.vsock.cid or 0)}";
+      mac = "02:00:00:00:00:${lib.strings.fixedWidthNumber 2 (config.microvm.vsock.cid or 0)}";
       tap.vhost = true;
     }
   ];

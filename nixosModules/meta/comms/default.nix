@@ -13,5 +13,7 @@
     environment.systemPackages = with pkgs; [
       fluffychat
     ];
+
+    programs.calls.enable = true;
   };
 }

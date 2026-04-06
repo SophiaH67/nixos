@@ -183,4 +183,13 @@ in
       ./microvms/soph/configuration.nix
     ];
   };
+
+  microvm-xn--55q89qy6p = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/xn--55q89qy6p/configuration.nix
+    ];
+  };
 }

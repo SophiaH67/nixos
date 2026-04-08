@@ -33,6 +33,7 @@
       binwalk
       bsdiff
       ghidra
+      (qdiskinfo.override { themeBundle = qdiskinfo.themeBundles.aoi; })
     ];
 
     sophrams.vscode.enable = true;

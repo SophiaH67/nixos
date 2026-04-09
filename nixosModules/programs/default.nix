@@ -8,6 +8,7 @@
     ./niri
     ./signal
     ./steam
+    ./sway
     ./vrcx
     ./wallpaper
     ./xfce

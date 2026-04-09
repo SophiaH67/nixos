@@ -19,6 +19,7 @@
     sophrams.gnome.autoLogin = "sophia";
 
     sophrams.niri.enable = true;
+    sophrams.sway.enable = true;
 
     sophrams.chromium.enable = true;
 

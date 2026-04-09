@@ -12,6 +12,6 @@
   };
 
   config = lib.mkIf config.sophrams.niri.enable {
-    sophrams.alacritty.enable = true; 
+    sophrams.alacritty.enable = true;
   };
 }

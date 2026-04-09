@@ -9,7 +9,7 @@
   config = lib.mkIf config.sophrams.alacritty.enable {
     programs.alacritty = {
       enable = true;
-      theme = "dawnfox"; #TODO: duskfox for dark
+      theme = "dawnfox"; # TODO: duskfox for dark
     };
   };
 }

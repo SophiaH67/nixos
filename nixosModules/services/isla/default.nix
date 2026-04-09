@@ -7,7 +7,6 @@
 let
   mkIpPart = str: builtins.substring 0 4 (builtins.hashString "sha1" str);
   mkIp = str: "fd31:a15a::${mkIpPart str}";
-  mkBracketedIp = str: "[${mkIp str}]";
   peers =
     let
       islaEnabled = builtins.filter (
@@ -55,7 +54,7 @@ in
         peers = map (peer: {
           name = peer;
           allowedIPs = [
-            "${(mkIp peer)}/64"
+            "${(mkIp peer)}/128"
           ];
           publicKey = builtins.readFile ../../../secrets/isla-${peer}-wgpub;
 

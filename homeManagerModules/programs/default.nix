@@ -1,5 +1,6 @@
 {
   imports = [
+    ./alacritty
     ./atuin
     ./discord
     ./email
@@ -10,6 +11,7 @@
     ./gpg
     ./htop
     ./keepassxc
+    ./niri
     ./nvim
     ./prismlauncher
     ./tmux

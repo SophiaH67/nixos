@@ -2,6 +2,7 @@
   config,
   lib,
   nixos-config,
+  pkgs,
   ...
 }:
 {
@@ -13,5 +14,13 @@
 
   config = lib.mkIf config.sophrams.niri.enable {
     sophrams.alacritty.enable = true;
+    home.packages = with pkgs; [
+      playerctl
+      brightnessctl
+    ];
+    home.file.".config/niri/config.kdl" = {
+      source = ./config.kdl;
+      force = true;
+    };
   };
 }

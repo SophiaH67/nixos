@@ -109,12 +109,19 @@
       "org/gnome/settings-daemon/plugins/media-keys" = {
         custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/"
         ];
       };
 
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
         binding = "<Shift><Super>t";
         command = "${pkgs.lib.getExe pkgs.darkman} toggle";
+        name = "Toggle dark mode";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {
+        binding = "<Super>t";
+        command = "${pkgs.lib.getExe pkgs.alacritty}";
         name = "Toggle dark mode";
       };
 

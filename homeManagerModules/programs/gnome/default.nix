@@ -150,7 +150,6 @@
         enabled-extensions =
           with pkgs.gnomeExtensions;
           [
-            night-theme-switcher.extensionUuid
             argos.extensionUuid
           ]
           ++ lib.optional config.sophrams.gnome.blur blur-my-shell.extensionUuid
@@ -164,11 +163,6 @@
         ]
         ++ lib.optionals nixos-config.sophrams.steam.enable [ "steam.desktop" ]
         ++ lib.optionals nixos-config.sophrams.signal.enable [ "signal.desktop" ];
-      };
-
-      "org/gnome/shell/extensions/nightthemeswitcher/time" = {
-        manual-schedule = true;
-        nightthemeswitcher-ondemand-keybinding = [ "<Shift><Super>t" ];
       };
 
       "org/gnome/shell/extensions/blur-my-shell/panel" = {
@@ -199,5 +193,13 @@
         ];
       };
     };
+
+    services.darkman.darkModeScripts.gnome = ''
+      ${pkgs.lib.getExe pkgs.dconf} write /org/gnome/desktop/interface/color-scheme \"prefer-dark\"
+    '';
+
+    services.darkman.lightModeScripts.gnome = ''
+      ${pkgs.lib.getExe pkgs.dconf} write /org/gnome/desktop/interface/color-scheme \"default\"
+    '';
   };
 }

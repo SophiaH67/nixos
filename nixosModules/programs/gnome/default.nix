@@ -32,7 +32,6 @@
       with pkgs.gnomeExtensions;
       [
         blur-my-shell
-        night-theme-switcher
         argos
       ]
       ++ lib.optionals config.sophrams.gnome.cloudflare-warp [

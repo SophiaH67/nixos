@@ -104,6 +104,10 @@
         ];
         switch-applications = [ ];
         switch-applications-backward = [ ];
+        close = [
+          "<Alt>F4"
+          "<Super>q"
+        ];
       };
 
       "org/gnome/settings-daemon/plugins/media-keys" = {

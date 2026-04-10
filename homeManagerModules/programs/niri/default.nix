@@ -14,6 +14,7 @@
 
   config = lib.mkIf config.sophrams.niri.enable {
     sophrams.alacritty.enable = true;
+    sophices.awww.enable = true;
     home.packages = with pkgs; [
       playerctl
       brightnessctl

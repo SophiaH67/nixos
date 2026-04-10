@@ -11,7 +11,6 @@
   config = lib.mkIf config.soph.gui.enable {
     sophices.syncthing.enable = true;
     soph.dev.enable = true;
-    sophrams.ghostty.enable = true;
     sophrams.discord.enable = true;
     sophrams.keepassxc.enable = true;
     sophices.darkman.enable = true;

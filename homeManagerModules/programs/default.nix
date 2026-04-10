@@ -5,7 +5,6 @@
     ./discord
     ./email
     ./firefox
-    ./ghostty
     ./git
     ./gnome
     ./gpg

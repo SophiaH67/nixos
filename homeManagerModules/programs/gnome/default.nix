@@ -219,10 +219,12 @@
 
     services.darkman.darkModeScripts.gnome = ''
       ${pkgs.lib.getExe pkgs.dconf} write /org/gnome/desktop/interface/color-scheme \"prefer-dark\"
+      ${pkgs.lib.getExe' pkgs.glib "gsettings"} set org.gnome.desktop.interface gtk-theme 'Adwaita'
     '';
 
     services.darkman.lightModeScripts.gnome = ''
       ${pkgs.lib.getExe pkgs.dconf} write /org/gnome/desktop/interface/color-scheme \"default\"
+      ${pkgs.lib.getExe' pkgs.glib "gsettings"} set org.gnome.desktop.interface gtk-theme 'Adwaita Dark'
     '';
   };
 }

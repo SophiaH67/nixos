@@ -38,6 +38,7 @@
       noto-fonts-cjk-serif
       self.packages.${stdenv.hostPlatform.system}.thirtyninec3-font
       dosis
+      liberation_ttf
     ];
 
     services.earlyoom.enable = true;

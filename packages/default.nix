@@ -26,6 +26,5 @@ forAllSystems (
       inherit inputs pkgs;
       lib = pkgs.lib;
     };
-    openvr-lighthouse-manager-linux = import ./openvr-lighthouse-manager-linux { inherit pkgs; };
   }
 )

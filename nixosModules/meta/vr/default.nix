@@ -29,7 +29,10 @@
         };
 
         oscavmgr = prev.oscavmgr.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [ ./check-address-before-setting.patch ];
+          patches = (old.patches or [ ]) ++ [
+            ./check-address-before-setting.patch
+            ./check-received-osc-path-before-writing.patch
+          ];
         });
       })
     ];

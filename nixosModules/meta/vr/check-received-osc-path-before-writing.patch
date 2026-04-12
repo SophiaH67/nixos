@@ -1,0 +1,16 @@
+diff --git a/src/core/ext_oscjson.rs b/src/core/ext_oscjson.rs
+index a91b926..8666e63 100644
+--- a/src/core/ext_oscjson.rs
++++ b/src/core/ext_oscjson.rs
+@@ -97,6 +97,11 @@ impl ExtOscJson {
+                 return None;
+             };
+ 
++            if text == "OSC Path not found" {
++                warn!("Received literal '{:?}'", text);
++                return None;
++            }
++
+             json = text;
+         }
+ 

@@ -37,6 +37,7 @@
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       self.packages.${stdenv.hostPlatform.system}.thirtyninec3-font
+      dosis
     ];
 
     services.earlyoom.enable = true;

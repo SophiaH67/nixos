@@ -27,6 +27,10 @@
             };
           };
         };
+
+        oscavmgr = prev.oscavmgr.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [ ./check-address-before-setting.patch ];
+        });
       })
     ];
     environment.variables = {

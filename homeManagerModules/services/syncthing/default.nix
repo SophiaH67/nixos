@@ -18,6 +18,15 @@ let
       ];
       label = "Soph's Nix Syncing";
     };
+    "/home/sophia/Documents/VRChat Assets" = {
+      id = "dwz7u-ksw7k";
+      devices = [
+        "ayumu"
+        "rikka"
+        "mococo"
+      ];
+      label = "VRChat Assets";
+    };
   };
 
   filteredFolders = lib.filterAttrs (

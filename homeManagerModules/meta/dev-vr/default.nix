@@ -16,6 +16,7 @@
             --set __NV_DISABLE_EXPLICIT_SYNC 1
         '';
       }))
+      blender
       unityhub # Unfortunately no direct unity from nixpkgs :/
       # From https://gist.github.com/nil-vr/09f6ebf470701d007553cf0de7c2c3ee
       (pkgs.stdenvNoCC.mkDerivation rec {

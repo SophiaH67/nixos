@@ -12,21 +12,15 @@
     # https://lvra.gitlab.io/docs/fossvr/xrizer/
     nixpkgs.overlays = [
       (final: prev: {
-        xrizer = prev.xrizer.overrideAttrs rec {
-          src = final.fetchFromGitHub {
-            owner = "ImSapphire";
-            repo = "xrizer";
-            rev = "b05146c790f573be21c80fb331c9115893b6b865";
-            hash = "sha256-uh7PbXjhWQ5oy2Z365tDDBrxzjbZnzDFyP1bVtOUo/8=";
-          };
-
-          cargoDeps = prev.rustPlatform.importCargoLock {
-            lockFile = src + "/Cargo.lock";
-            outputHashes = {
-              "openxr-0.19.0" = "sha256-mljVBbQTq/k7zd/WcE1Sd3gibaJiZ+t7td964clWHd8=";
-            };
-          };
-        };
+        xrizer = prev.xrizer.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [
+            # Fixes hands snapping to head in hand tracking mode
+            (builtins.fetchurl {
+              url = "https://patch-diff.githubusercontent.com/raw/Supreeeme/xrizer/pull/261.patch";
+              sha256 = "sha256-10mktNIYDMM7ae7awSAamt52HozesjB4ZiLQ4/rZl0g=";
+            })
+          ];
+        });
 
         oscavmgr = prev.oscavmgr.overrideAttrs (old: {
           patches = (old.patches or [ ]) ++ [
@@ -89,7 +83,7 @@
             self.packages.${pkgs.stdenv.hostPlatform.system}.soph-vr-mode
           ];
           use-steamvr-lh = true;
-          openvr-compat-path = "${pkgs.opencomposite}/lib/opencomposite";
+          openvr-compat-path = "${pkgs.xrizer}/lib/xrizer";
         };
       };
     };

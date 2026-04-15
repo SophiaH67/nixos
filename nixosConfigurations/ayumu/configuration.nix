@@ -51,4 +51,9 @@ in
   soph.base.enable = true;
 
   services.earlyoom.enable = lib.mkForce false;
+
+  home-manager.users.sophia.sophices.immich-uploader.folders = [
+    "~/Pictures"
+    "~/.local/share/Steam/steamapps/compatdata/438100/pfx/drive_c/users/steamuser/Pictures/VRChat"
+  ];
 }

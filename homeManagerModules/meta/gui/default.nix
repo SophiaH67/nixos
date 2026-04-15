@@ -91,5 +91,7 @@
         '';
       };
     };
+
+    sophices.immich-uploader.enable = true;
   };
 }

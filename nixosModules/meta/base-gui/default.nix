@@ -53,6 +53,12 @@
 
     environment.variables.QT_QPA_PLATFORM = "wayland";
 
+    age.secrets."immich-auth.yml" = {
+      file = ../../../secrets/immich-auth.yml.age;
+      mode = "400";
+      owner = "sophia";
+    };
+
     home-manager.users.sophia = {
       soph.gui.enable = true;
       sophrams.gnome.enable = true;

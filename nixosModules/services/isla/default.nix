@@ -48,7 +48,7 @@ in
       interfaces.isla0 = {
         listenPort = 51110; # aira
         ips = [
-          "${(mkIp config.networking.hostName)}/64"
+          "${(mkIp config.networking.hostName)}/128"
         ];
         privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
         peers = map (peer: {

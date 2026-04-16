@@ -4,6 +4,22 @@
   pkgs,
   ...
 }:
+# Thanks to
+# https://github.com/ameertaweel/dotfiles/blob/f115124880205a4badf4b3e80ad3aa4c5d4b6a4d/devices/vg002/ssh-initrd.nix#L18
+# for figuring this out. My sleep deprived ass was not able to figure this out
+# by myself... And https://grahamc.com/blog/erase-your-darlings/ for the idea.
+let
+  initrdShell = pkgs.writeShellScriptBin "initrd_shell" ''
+    echo "[SOPH] Importing pools..."
+    zpool import -a
+    echo "[SOPH] Loading zfs keys..."
+    zfs load-key -a
+    echo "[SOPH] Wiping root..."
+    zfs rollback -r Fuwawa/local/root@blank
+    echo "[SOPH] Killing zfs..."
+    killall zfs
+  '';
+in
 {
   options.sophices.boot-unlock.enable = lib.mkEnableOption "Soph boot-unlock";
   options.sophices.boot-unlock.tor = lib.mkOption {
@@ -24,15 +40,8 @@
           port = 2222;
           authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
           hostKeys = [ "/boot/ssh_host_rsa_key" ];
+          shell = "${initrdShell}/bin/initrd_shell";
         };
-
-        postCommands = ''
-          # Import all pools
-          zpool import -a
-
-          # Add the load-key command to the .profile
-          echo "zfs load-key -a; killall zfs" >> /root/.profile
-        '';
       };
 
       extraUtilsCommands = lib.mkIf config.sophices.boot-unlock.tor ''

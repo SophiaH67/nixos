@@ -8,6 +8,11 @@
   soph.base.enable = true;
   sophices.builder.enable = true;
 
+  # https://grahamc.com/blog/erase-your-darlings/
+  boot.initrd.postDeviceCommands = lib.mkAfter ''
+    zfs rollback -r Fuwawa/local/root@blank
+  '';
+
   networking.hostName = "mococo";
   networking.domain = "dev.sophiah.gay";
 

@@ -4,19 +4,19 @@
   pkgs,
   ...
 }:
-# Thanks to
-# https://github.com/ameertaweel/dotfiles/blob/f115124880205a4badf4b3e80ad3aa4c5d4b6a4d/devices/vg002/ssh-initrd.nix#L18
-# for figuring this out. My sleep deprived ass was not able to figure this out
-# by myself... And https://grahamc.com/blog/erase-your-darlings/ for the idea.
+# Thanks to https://wiki.nixos.org/wiki/Remote_disk_unlocking#Bcachefs_unlocking
 let
-  initrdShell = pkgs.writeShellScriptBin "initrd_shell" ''
+  unlockZfs = pkgs.writeShellScriptBin "unlock-zfs" ''
     echo "[SOPH] Importing pools..."
     zpool import -a
-    echo "[SOPH] Loading zfs keys..."
+
+    echo "\n[SOPH] Loading zfs keys..."
     zfs load-key -a
-    echo "[SOPH] Wiping root..."
+
+    echo "\n[SOPH] Wiping root..."
     zfs rollback -r Fuwawa/local/root@blank
-    echo "[SOPH] Killing zfs..."
+
+    echo "\n[SOPH] Killing zfs..."
     killall zfs
   '';
 in
@@ -32,6 +32,15 @@ in
   config = lib.mkIf config.sophices.boot-unlock.enable {
     boot.kernelParams = [ "ip=dhcp" ];
     boot.initrd = {
+      systemd = {
+        enable = true;
+        initrdBin = with pkgs; [
+          zfs
+          killall
+        ];
+        storePaths = [ "${unlockZfs}/bin/unlock-zfs" ];
+        users.root.shell = "${unlockZfs}/bin/unlock-zfs";
+      };
       availableKernelModules = [ "r8169" ];
       network = {
         enable = true;
@@ -40,7 +49,6 @@ in
           port = 2222;
           authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
           hostKeys = [ "/boot/ssh_host_rsa_key" ];
-          shell = "${initrdShell}/bin/initrd_shell";
         };
       };
 

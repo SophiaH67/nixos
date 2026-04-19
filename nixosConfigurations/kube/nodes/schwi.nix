@@ -54,4 +54,5 @@
 
   networking.hostName = "schwi";
   networking.domain = "ex-machina.sophiah.gay";
+  services.gnome.gnome-remote-desktop.enable = true;
 }

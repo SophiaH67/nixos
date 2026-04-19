@@ -5,4 +5,11 @@
   soph.base.enable = true;
 
   nix.settings.max-jobs = lib.mkForce 1;
+
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 32 * 1024;
+    }
+  ];
 }

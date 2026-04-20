@@ -14,6 +14,7 @@
     sophrams.atuin.enable = true;
     sophrams.zsh.enable = true;
     sophrams.htop.enable = true;
+    sophrams.btop.enable = true;
     sophrams.git.enable = true;
     sophrams.nvim.enable = true;
     sophrams.tmux.enable = true;

@@ -71,7 +71,6 @@
             github.vscode-github-actions
             ms-vscode-remote.remote-ssh
             yoavbls.pretty-ts-errors
-            prisma.prisma
             pkief.material-icon-theme
             esbenp.prettier-vscode
             eamodio.gitlens
@@ -97,12 +96,6 @@
             hashicorp.terraform
           ]
           ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-            {
-              name = "prohe";
-              publisher = "UncensorPat";
-              version = "0.1.0";
-              sha256 = "mq4SP+FM3rMOYf9e6lmPcxQQn2CpgN95L3J6mXlHY1s=";
-            }
             {
               name = "doki-theme";
               publisher = "unthrottled";

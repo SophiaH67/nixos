@@ -110,8 +110,8 @@
             {
               name = "vscode-conventional-commits";
               publisher = "vivaxy";
-              version = "1.26.0";
-              sha256 = "Lj2+rlrKm9h21zEoXwa2TeGFNKBmlQKr7MRX0zgngdg=";
+              version = "1.27.0";
+              sha256 = "yZ3pVBJGcwSNlN7LvFppAuNomxlQDTvA42kUpsZLj7Y=";
             }
             {
               name = "kdl";
@@ -122,8 +122,8 @@
             {
               name = "sqlite-viewer";
               publisher = "qwtel";
-              version = "25.12.2";
-              sha256 = "KxVHIi1obeXaPR8cZhExvRHNV1DyDyphuGyd8R1ee28=";
+              version = "26.2.5";
+              sha256 = "mPzgci1hgjCmdylQd6co/WLsJJGFl8FRjXsWWoqB5oQ=";
             }
             {
               name = "vscode-ini";

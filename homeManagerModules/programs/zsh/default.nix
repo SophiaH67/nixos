@@ -10,6 +10,8 @@
   config = lib.mkIf config.sophrams.zsh.enable {
     programs.zsh = {
       enable = true;
+      dotDir = "${config.xdg.configHome}/zsh";
+
       autosuggestion.enable = true;
       autosuggestion.strategy = [
         "history"

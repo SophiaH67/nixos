@@ -140,6 +140,12 @@
               sha256 = "kjXp3zCBJitYHs3/P9cM1H5NDw3wvjwwdcoIGfmBNWQ=";
             }
           ];
+        keybindings = [
+          {
+            key = "ctrl+q";
+            command = "-workbench.action.quit";
+          }
+        ];
       };
     };
   };

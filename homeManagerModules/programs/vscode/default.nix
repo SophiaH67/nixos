@@ -75,7 +75,6 @@
             esbenp.prettier-vscode
             eamodio.gitlens
             leonardssh.vscord
-            stkb.rewrap
             jnoortheen.nix-ide
             llvm-vs-code-extensions.vscode-clangd
             llvm-vs-code-extensions.lldb-dap

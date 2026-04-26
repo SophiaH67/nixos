@@ -103,9 +103,6 @@
 
   services.matrix-tuwunel = {
     enable = true;
-    package = pkgs.matrix-tuwunel.overrideAttrs (old: {
-      buildFeatures = builtins.filter (feature: feature != "release_max_log_level") old.buildFeatures;
-    });
     settings = {
       global = {
         max_request_size = 1024 * 1024 * 1024; # 1 GiB

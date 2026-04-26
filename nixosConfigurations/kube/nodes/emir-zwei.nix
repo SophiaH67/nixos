@@ -6,7 +6,7 @@
 
   networking.interfaces.br0.ipv6.addresses = [
     {
-      address = "2a02:810d:6f83:ad00:b0c1::3";
+      address = "2a02:810d:6f87:59b1:b0c1::3";
       prefixLength = 64;
     }
   ];

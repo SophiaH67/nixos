@@ -64,7 +64,7 @@
   networking.interfaces.eth0 = {
     ipv6.addresses = [
       {
-        address = "2a02:810d:6f83:ad00:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
+        address = "2a02:810d:6f87:59b1:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
         prefixLength = 64;
       }
     ];

@@ -18,18 +18,6 @@ in
       default = false;
       description = "Whether this build will initialise the cluster.";
     };
-
-    virtualIp = lib.mkOption {
-      type = lib.types.str;
-      description = "The IP address of the initial master node to join. Only used if init is false.";
-      default = "2a02:810d:6f87:59b1:b0c1::67";
-    };
-
-    nodeIp = lib.mkOption {
-      type = lib.types.str;
-      description = "The IP address of this node.";
-      default = (builtins.elemAt config.networking.interfaces.br0.ipv6.addresses 0).address;
-    };
   };
 
   config = lib.mkIf cfg.enable {

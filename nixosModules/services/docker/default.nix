@@ -20,6 +20,10 @@
           ipv6 = true;
           fixed-cidr-v6 = "fd00:d0ca:2::/56";
           features.cdi = true;
+          dns = [
+            "1.1.1.1"
+            "2606:4700:4700::1111"
+          ];
           default-address-pools = [
             {
               base = "172.17.0.0/16";

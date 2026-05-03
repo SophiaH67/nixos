@@ -95,6 +95,7 @@ in
       "ex-machina.sophiah.gay"
       "dev.sophiah.gay"
     ];
+    networking.resolvconf.enable = false;
     environment.etc."resolv.conf".text = lib.join "\n" (
       [ ]
       ++ lib.optional (config.networking.search != [ ]) "search ${lib.join " " config.networking.search}"

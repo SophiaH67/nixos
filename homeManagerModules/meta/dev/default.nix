@@ -19,7 +19,7 @@
       iperf
       dig
       pv
-      wireshark
+      # wireshark
       wget
       kubectl
       kubevirt

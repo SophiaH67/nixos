@@ -18,20 +18,7 @@
       enable = true;
       # https://www.reddit.com/r/NixOS/comments/15mohek/installing_vscode_extensions_with_homemanager_not/
       mutableExtensionsDir = false;
-      package = (
-        pkgs.vscode.overrideAttrs (
-          final: prev: {
-            preFixup =
-              prev.preFixup
-              + (
-                if (nixos-config.hardware.nvidia.enabled) then
-                  "\nwrapProgram $out/bin/code --add-flags --ozone-platform=x11"
-                else
-                  ""
-              );
-          }
-        )
-      );
+      package = pkgs.vscodium-fhs;
       profiles.default = {
         userSettings = {
           git.confirmSync = false;

@@ -62,6 +62,9 @@
           diffEditor.ignoreTrimWhitespace = false;
           dotnetAcquisitionExtension.sharedExistingDotnetPath = pkgs.lib.getExe pkgs.dotnet-sdk_10;
           "csharp.suppressBuildAssetsNotification" = true;
+          workbench.settings.showAISearchToggle = false;
+          git.addAICoAuthor = "off";
+          gitlens.ai.enabled = false;
         };
         extensions =
           with pkgs.vscode-extensions;

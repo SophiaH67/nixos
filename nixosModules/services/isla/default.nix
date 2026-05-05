@@ -47,6 +47,8 @@ in
       enable = true;
       interfaces.isla0 = {
         listenPort = 51110; # aira
+        mtu = 1280;
+        dynamicEndpointRefreshSeconds = 300;
         ips = [
           "${(mkIp config.networking.hostName)}/128"
         ];

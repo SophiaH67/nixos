@@ -85,6 +85,7 @@
             ms-python.debugpy
             ms-azuretools.vscode-containers
             hashicorp.terraform
+            humao.rest-client
             (pkgs.vscode-utils.buildVscodeMarketplaceExtension rec {
               mktplcRef = {
                 name = "csharp";

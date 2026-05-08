@@ -736,11 +736,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1777822423,
-        "narHash": "sha256-Rua47I4WxrntTTvaEnqEdLInBHTdNAi201Z+NBhmyvA=",
+        "lastModified": 1778274462,
+        "narHash": "sha256-RYvSPXxMLP28AL0Zvcw9nF8Ho8WKBw/md69xWVwvnpM=",
         "owner": "NuschtOS",
         "repo": "nixos-modules",
-        "rev": "3dfbc27cf3ebed932c01ae13bcf51ed2820d6b43",
+        "rev": "39e56003cb02667194c358604a62eb4ce3b796c8",
         "type": "github"
       },
       "original": {

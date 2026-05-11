@@ -510,11 +510,11 @@
         "nixpkgs-nixcord": "nixpkgs-nixcord"
       },
       "locked": {
-        "lastModified": 1778498763,
-        "narHash": "sha256-K38PTO1g7EhhrHtFWBzGKFyBhK3VgXz8Czo3eTCVv80=",
+        "lastModified": 1778519452,
+        "narHash": "sha256-1Do/ReMPbzVudq6ZEF+19wt6YIlqtVXRLZNdn1eps34=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "e6ba87f4c08b5ce5f94a0c15598f790d0d59b46f",
+        "rev": "f3cd948389cb5d21e51f7ff4eb108c54513c8a3c",
         "type": "github"
       },
       "original": {

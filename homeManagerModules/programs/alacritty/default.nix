@@ -13,6 +13,14 @@
       theme = null;
       settings = {
         general.import = [ "${config.xdg.configHome}/alacritty/_theme.toml" ];
+
+        keyboard.bindings = [
+          {
+            key = "Backspace";
+            mods = "Control";
+            chars = "\\u0017";
+          }
+        ];
       };
     };
 

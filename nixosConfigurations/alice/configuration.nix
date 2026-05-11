@@ -30,6 +30,26 @@
     };
   };
 
+  home-manager.users.sophia.programs.vscode.profiles.default.extensions =
+    with pkgs.vscode-extensions; [
+
+      ms-azuretools.vscode-containers
+      humao.rest-client
+      hashicorp.terraform
+      (pkgs.vscode-utils.buildVscodeMarketplaceExtension rec {
+        mktplcRef = {
+          name = "csharp";
+          version = "2.130.6-g84650eb758";
+          publisher = "muhammad-sammy";
+        };
+        vsix = builtins.fetchurl {
+          url = "https://openvsx.eclipsecontent.org/muhammad-sammy/csharp/linux-x64/${mktplcRef.version}/muhammad-sammy.csharp-${mktplcRef.version}@linux-x64.vsix";
+          sha256 = "sha256-fqKkg7wUv69QyhrY/KZ5MEpoKhd9vUX6jnwvrkJSeK0=";
+          name = "${mktplcRef.publisher}.${mktplcRef.name}-${mktplcRef.version}.vsix";
+        };
+      })
+    ];
+
   environment.systemPackages = with pkgs; [
     teams-for-linux
     cmake
@@ -62,4 +82,5 @@
   security.pki.certificateFiles = [ ./emulator.crt ];
 
   services.openssh.settings.PasswordAuthentication = lib.mkForce true;
+
 }

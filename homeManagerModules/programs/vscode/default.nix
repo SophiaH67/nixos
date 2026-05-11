@@ -29,9 +29,6 @@
           editor.cursorSmoothCaretAnimation = "on";
           files.autoSave = "afterDelay";
           terminal.integrated.enableMultiLinePasteWarning = false;
-          prohe.serverAddress = "ws://192.168.67.26:12345";
-          prohe.typingWindow = 10000;
-          prohe.vibrationMax = 1;
           workbench.iconTheme = "material-icon-theme";
           workbench.editor.wrapTabs = true;
           window.autoDetectColorScheme = true;
@@ -55,19 +52,17 @@
           dotnet.server.path = "${pkgs.omnisharp-roslyn}/lib/omnisharp-roslyn/OmniSharp.dll";
           razor.languageServer.directory = "${pkgs.rzls}/lib/rzls";
           omnisharp.path = "${pkgs.omnisharp-roslyn + "/bin/OmniSharp"}";
+          conventionalCommits.gitmoji = true;
         };
         extensions =
           with pkgs.vscode-extensions;
           [
             yzhang.markdown-all-in-one
-            github.vscode-pull-request-github
-            github.vscode-github-actions
             ms-vscode-remote.remote-ssh
             yoavbls.pretty-ts-errors
             pkief.material-icon-theme
             esbenp.prettier-vscode
             eamodio.gitlens
-            leonardssh.vscord
             jnoortheen.nix-ide
             llvm-vs-code-extensions.vscode-clangd
             llvm-vs-code-extensions.lldb-dap
@@ -83,21 +78,6 @@
             rust-lang.rust-analyzer
             golang.go
             ms-python.debugpy
-            ms-azuretools.vscode-containers
-            hashicorp.terraform
-            humao.rest-client
-            (pkgs.vscode-utils.buildVscodeMarketplaceExtension rec {
-              mktplcRef = {
-                name = "csharp";
-                version = "2.130.6-g84650eb758";
-                publisher = "muhammad-sammy";
-              };
-              vsix = builtins.fetchurl {
-                url = "https://openvsx.eclipsecontent.org/muhammad-sammy/csharp/linux-x64/${mktplcRef.version}/muhammad-sammy.csharp-${mktplcRef.version}@linux-x64.vsix";
-                sha256 = "sha256-fqKkg7wUv69QyhrY/KZ5MEpoKhd9vUX6jnwvrkJSeK0=";
-                name = "${mktplcRef.publisher}.${mktplcRef.name}-${mktplcRef.version}.vsix";
-              };
-            })
           ]
           ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
             {
@@ -115,8 +95,8 @@
             {
               name = "vscode-conventional-commits";
               publisher = "vivaxy";
-              version = "1.27.0";
-              sha256 = "yZ3pVBJGcwSNlN7LvFppAuNomxlQDTvA42kUpsZLj7Y=";
+              version = "1.28.1";
+              sha256 = "u8LL3vn3itt0w5NU/l8NuOL+sCi+ObgAxWe07yOmCKw=";
             }
             {
               name = "kdl";

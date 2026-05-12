@@ -90,7 +90,7 @@ in
     networking.firewall.enable = true;
     networking.firewall.rejectPackets = true;
     networking.firewall.allowedTCPPorts = [ 22 ];
-    networking.nameservers = [ "::1" ];
+    networking.nameservers = [ "::1" "1.1.1.1" ];
     networking.search = [
       "ex-machina.sophiah.gay"
       "dev.sophiah.gay"

@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  nixos-config,
   ...
 }:
 {
@@ -14,11 +13,11 @@
       dotnet-sdk_10
     ];
 
-    programs.vscode = {
+    programs.vscodium = {
       enable = true;
       # https://www.reddit.com/r/NixOS/comments/15mohek/installing_vscode_extensions_with_homemanager_not/
       mutableExtensionsDir = false;
-      package = pkgs.vscodium-fhs;
+      package = pkgs.vscodium.fhs;
       profiles.default = {
         userSettings = {
           git.confirmSync = false;

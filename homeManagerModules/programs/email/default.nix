@@ -40,6 +40,13 @@
       };
     };
 
+    programs.thunderbird = {
+      enable = true;
+      profiles."Default" = {
+        isDefault = true;
+      };
+    };
+
     accounts.email.accounts = rec {
       r1n4 = rec {
         address = "r1n4@r1n4.eu";
@@ -51,6 +58,7 @@
 
         primary = true;
         aerc.enable = true;
+        thunderbird.enable = true;
         gpg = {
           key = "CFCD 1655 F309 1EA9 9C78  C9DF 8808 DA6C 4B5E 1696";
           encryptByDefault = true;

@@ -186,8 +186,8 @@
           ++ lib.optional nixos-config.sophrams.gnome.cloudflare-warp pkgs.gnomeExtensions.cloudflare-warp-toggle.extensionUuid;
         disabled-extensions = [ ];
         favorite-apps = [
-          "code.desktop"
-          "vesktop.desktop"
+          "codium.desktop"
+          "equibop.desktop"
           "chromium-browser.desktop"
           "org.gnome.Nautilus.desktop"
         ]

@@ -49,6 +49,7 @@
   fileSystems."/persist" = {
     device = "Fuwawa/local/persist";
     fsType = "zfs";
+    neededForBoot = true;
   };
   fileSystems."/var/lib" = {
     device = "Fuwawa/local/persist/services";

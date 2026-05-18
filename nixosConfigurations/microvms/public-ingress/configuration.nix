@@ -37,9 +37,6 @@
 
       virtualHosts = {
         "sophiah.gay" = sophiahGayHost;
-        "sophia67ahopf3y5mwb6772pcbyy237fbwmj3tqbbcwkhdnm2ttb42yd.onion" = sophiahGayHost // {
-          enableACME = false;
-        };
         "sophia.sophiah.gay" = sophiahGayHost;
       };
     in

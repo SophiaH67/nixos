@@ -18,5 +18,11 @@
       flake = self;
       updateFlake = "git+https://xn--55q89qy6p.com/Soph/nixos.git";
     };
+
+    microvm-public-ingress = {
+      flake = self;
+      # Specify from where to let `microvm -u` update later on
+      updateFlake = "git+https://xn--55q89qy6p.com/Soph/nixos.git";
+    };
   };
 }

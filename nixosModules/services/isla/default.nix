@@ -80,9 +80,16 @@ in
         };
 
         isla1 = isla0 // {
-          listenPort = config.networking.wireguard.interfaces.isla0.listenPort + 1;
-          metric = config.networking.wireguard.interfaces.isla0.metric + 1;
+          listenPort = isla0.listenPort + 1;
+          metric = isla0.metric + 1;
           type = "amneziawg";
+          peers = map (
+            peer:
+            peer
+            // {
+              endpoint = builtins.substring 0 ((builtins.stringLength peer.endpoint) - 1) peer.endpoint + "1";
+            }
+          ) isla0.peers;
         };
       };
     };

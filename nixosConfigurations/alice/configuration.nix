@@ -90,9 +90,5 @@
   sophices.tailscale.enable = lib.mkForce false;
   sophices.renovate.enable = lib.mkForce false;
 
-  security.pki.certificateFiles = [ ./emulator.crt ];
-
-  services.openssh.settings.PasswordAuthentication = lib.mkForce true;
-
   soph.gaming.enable = lib.mkForce false;
 }

@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   imports = [ ../master.nix ];
 
@@ -9,14 +9,21 @@
 
   microvm.vms = {
     microvm-moshimoshi = {
-      flake = self;
-      # Specify from where to let `microvm -u` update later on
-      updateFlake = "git+https://xn--55q89qy6p.com/Soph/nixos.git";
+      config = {
+        imports = [
+          inputs.microvm.nixosModules.microvm
+          ../../microvms/moshimoshi/configuration.nix
+        ];
+      };
     };
 
     microvm-soph = {
-      flake = self;
-      updateFlake = "git+https://xn--55q89qy6p.com/Soph/nixos.git";
+      config = {
+        imports = [
+          inputs.microvm.nixosModules.microvm
+          ../../microvms/soph/configuration.nix
+        ];
+      };
     };
 
     microvm-public-ingress = {

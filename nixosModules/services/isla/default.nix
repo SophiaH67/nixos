@@ -56,6 +56,17 @@ in
         ];
         privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
         type = "amneziawg";
+        extraOptions = {
+          Jc = 3;
+          Jmin = 50;
+          Jmax = 1000;
+          S1 = 19;
+          S2 = 37;
+          H1 = 5081388388898119055;
+          H2 = 4583029716383596633;
+          H3 = 4537538931364358862;
+          H4 = 2829925808373861210;
+        };
         peers = map (peer: {
           name = peer;
           allowedIPs = [

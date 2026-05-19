@@ -18,6 +18,19 @@
       label = "Keepass XC";
     };
 
+    dconf.settings = {
+      "org/gnome/World/Secrets" = {
+        clear-clipboard = 10;
+        generator-use-numbers = true;
+        generator-use-symbols = true;
+        generator-words = 6;
+        last-opened-database = "file:///home/sophia/KeePassXC/Sophwords.kdbx";
+        last-opened-list = [ "file:///home/sophia/KeePassXC/Sophwords.kdbx" ];
+        remember-composite-key = false;
+        save-automatically = true;
+      };
+    };
+
     home.packages = with pkgs; [
       (gnome-secrets.overrideAttrs (
         final: prev: {

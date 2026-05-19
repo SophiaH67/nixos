@@ -43,6 +43,8 @@ in
     };
     services.fail2ban.ignoreIP = map mkIp peers;
 
+    boot.extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
+
     networking.wireguard = {
       enable = true;
       interfaces.isla0 = {
@@ -53,6 +55,7 @@ in
           "${(mkIp config.networking.hostName)}/128"
         ];
         privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
+        type = "amneziawg";
         peers = map (peer: {
           name = peer;
           allowedIPs = [

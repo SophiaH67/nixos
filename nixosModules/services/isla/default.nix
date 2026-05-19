@@ -32,65 +32,41 @@ in
     networking.search = [ "isla" ];
     networking.nameservers = lib.mkOrder 2000 (map mkIp peers);
 
-    networking.firewall.allowedUDPPorts = [
-      config.networking.wireguard.interfaces.isla0.listenPort
-      config.networking.wireguard.interfaces.isla1.listenPort
-    ];
-    networking.firewall.interfaces = rec {
-      isla0 = {
-        allowedTCPPorts =
-          [ ]
-          ++ config.services.openssh.ports
-          ++ lib.optional config.services.prometheus.exporters.node.enable config.services.prometheus.exporters.node.port
-          ++ lib.optional config.services.unbound.enable 53;
-        allowedUDPPorts = [ ] ++ lib.optional config.services.unbound.enable 53;
-      };
-      isla1 = isla0;
+    networking.firewall.allowedUDPPorts = [ config.networking.wireguard.interfaces.isla0.listenPort ];
+    networking.firewall.interfaces.isla0 = {
+      allowedTCPPorts =
+        [ ]
+        ++ config.services.openssh.ports
+        ++ lib.optional config.services.prometheus.exporters.node.enable config.services.prometheus.exporters.node.port
+        ++ lib.optional config.services.unbound.enable 53;
+      allowedUDPPorts = [ ] ++ lib.optional config.services.unbound.enable 53;
     };
     services.fail2ban.ignoreIP = map mkIp peers;
 
-    boot.extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
-
     networking.wireguard = {
       enable = true;
-      interfaces = rec {
-        isla0 = {
-          listenPort = 51110; # aira
-          mtu = 1280;
-          metric = 700;
-          dynamicEndpointRefreshSeconds = 300;
-          ips = [
-            "${(mkIp config.networking.hostName)}/128"
+      interfaces.isla0 = {
+        listenPort = 51110; # aira
+        mtu = 1280;
+        dynamicEndpointRefreshSeconds = 300;
+        ips = [
+          "${(mkIp config.networking.hostName)}/128"
+        ];
+        privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
+        peers = map (peer: {
+          name = peer;
+          allowedIPs = [
+            "${(mkIp peer)}/128"
           ];
-          privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
-          peers = map (peer: {
-            name = peer;
-            allowedIPs = [
-              "${(mkIp peer)}/128"
-            ];
-            publicKey = builtins.readFile ../../../secrets/isla-${peer}-wgpub;
+          publicKey = builtins.readFile ../../../secrets/isla-${peer}-wgpub;
 
-            endpoint =
-              let
-                domainConfig = self.nixosConfigurations.${peer}.config.networking.domain or null;
-                domain = if domainConfig == null then "dev.sophiah.gay" else domainConfig;
-              in
-              "${peer}.${domain}:${toString config.networking.wireguard.interfaces.isla0.listenPort}";
-          }) filteredPeers;
-        };
-
-        isla1 = isla0 // {
-          listenPort = isla0.listenPort + 1;
-          metric = isla0.metric + 1;
-          type = "amneziawg";
-          peers = map (
-            peer:
-            peer
-            // {
-              endpoint = builtins.substring 0 ((builtins.stringLength peer.endpoint) - 1) peer.endpoint + "1";
-            }
-          ) isla0.peers;
-        };
+          endpoint =
+            let
+              domainConfig = self.nixosConfigurations.${peer}.config.networking.domain or null;
+              domain = if domainConfig == null then "dev.sophiah.gay" else domainConfig;
+            in
+            "${peer}.${domain}:${toString config.networking.wireguard.interfaces.isla0.listenPort}";
+        }) filteredPeers;
       };
     };
 

@@ -83,4 +83,5 @@
 
   services.openssh.settings.PasswordAuthentication = lib.mkForce true;
 
+  soph.gaming.enable = lib.mkForce false;
 }

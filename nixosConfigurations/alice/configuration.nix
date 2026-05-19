@@ -30,7 +30,7 @@
     };
   };
 
-  home-manager.users.sophia.programs.vscode.profiles.default.extensions =
+  home-manager.users.sophia.programs.vscodium.profiles.default.extensions =
     with pkgs.vscode-extensions; [
 
       ms-azuretools.vscode-containers

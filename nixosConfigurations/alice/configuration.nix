@@ -49,6 +49,16 @@
         };
       })
     ];
+  nixpkgs.overlays = [
+    (_final: prev: {
+      nuget-to-json = prev.nuget-to-json.overrideAttrs {
+        src = builtins.fetchurl {
+          url = "https://gist.githubusercontent.com/0qln/e25c9f73579e9724d6de458e41c89b01/raw/5a1bf0a4e0f596b60cd5ba2d7face2ed1220e265/nuget-to-json.sh";
+          sha256 = "sha256-nm5M16u9k5SzTSTXrf9/7NB7sneUMFh9VqJXWhoenpw=";
+        };
+      };
+    })
+  ];
 
   environment.systemPackages = with pkgs; [
     teams-for-linux
@@ -64,6 +74,7 @@
     ghidra
     gcc-arm-embedded
     terraform
+    nuget-to-json
   ];
 
   # For simonsvoss smartstick AX

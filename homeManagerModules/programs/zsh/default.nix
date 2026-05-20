@@ -62,6 +62,12 @@
           do
             git push origin $rev:$BRANCH
           done'';
+        # Git push single
+        gps = ''
+          BRANCH=$(git rev-parse --abbrev-ref HEAD)
+          REVS=($(git rev-list --reverse origin/$BRANCH..$BRANCH))
+          git push origin ''${REVS[1]}:$BRANCH
+        '';
       };
     };
   };

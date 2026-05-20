@@ -60,6 +60,10 @@
             name = "Yuri";
             url = "https://twitter.com/";
           }
+          {
+            name = "Open Slopware";
+            url = "https://codeberg.org/small-hack/open-slopware";
+          }
         ];
         BookmarkBarEnabled = true;
 

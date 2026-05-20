@@ -16,13 +16,13 @@
     programs.chromium = {
       enable = true;
       package = (
-        pkgs.chromium.override {
+        pkgs.ungoogled-chromium.override {
           enableWideVine = true;
-          commandLineArgs = [
-            "--disable-features=ExtensionManifestV2Unsupported,ExtensionManifestV2Disabled"
-          ];
         }
       );
+      commandLineArgs = [
+        "--disable-features=ExtensionManifestV2Unsupported,ExtensionManifestV2Disabled"
+      ];
       dictionaries = with pkgs.hunspellDictsChromium; [
         de_DE
         en_GB

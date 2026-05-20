@@ -26,7 +26,7 @@
 
     xdg.configFile."alacritty/_theme.toml" = {
       source = "${pkgs.alacritty-theme}/share/alacritty-theme/dawnfox.toml";
-      force = true;
+      force = false;
     };
 
     services.darkman.darkModeScripts.alacritty = ''

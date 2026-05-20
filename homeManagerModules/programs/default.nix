@@ -3,6 +3,7 @@
     ./alacritty
     ./atuin
     ./btop
+    ./chromium
     ./discord
     ./email
     ./firefox

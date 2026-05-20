@@ -24,10 +24,12 @@
       };
     };
 
-    xdg.configFile."alacritty/_theme.toml" = {
-      source = "${pkgs.alacritty-theme}/share/alacritty-theme/dawnfox.toml";
-      force = false;
-    };
+    home.activation.createAlacrittyThemeIfNotExistant = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p "${config.xdg.configHome}/alacritty/"
+      if [ ! -f "${config.xdg.configHome}/alacritty/_theme.toml"]; then
+        ln -s "${pkgs.alacritty-theme}/share/alacritty-theme/dawnfox.toml" "${config.xdg.configHome}/alacritty/_theme.toml";
+      fi
+    '';
 
     services.darkman.darkModeScripts.alacritty = ''
       ln -fs ${pkgs.alacritty-theme}/share/alacritty-theme/duskfox.toml ${config.xdg.configHome}/alacritty/_theme.toml

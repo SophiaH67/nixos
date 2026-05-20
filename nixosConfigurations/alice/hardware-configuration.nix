@@ -25,6 +25,21 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [
+    "modesetting"
+    "nvidia"
+  ];
+  hardware.nvidia.open = true; # see the note above
+  hardware.nvidia.prime = {
+    offload.enable = true;
+    offload.enableOffloadCmd = true;
+
+    intelBusId = "PCI:0@0:2:0";
+    nvidiaBusId = "PCI:1@0:0:0";
+  };
+  hardware.nvidia.modesetting.enable = true;
+
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/1bdcff37-544c-4731-a3a3-5bd49376a81a";
     fsType = "ext4";

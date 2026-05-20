@@ -10,16 +10,22 @@
 
   config = lib.mkIf config.soph.vr.enable {
     # https://lvra.gitlab.io/docs/fossvr/xrizer/
-    nixpkgs.overlays = [
+    nixpkgs.overlays = lib.mkAfter [
       (final: prev: {
-        xrizer = prev.xrizer.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [
-            # Fixes hands snapping to head in hand tracking mode
-            (builtins.fetchurl {
-              url = "https://patch-diff.githubusercontent.com/raw/Supreeeme/xrizer/pull/261.patch";
-              sha256 = "sha256-10mktNIYDMM7ae7awSAamt52HozesjB4ZiLQ4/rZl0g=";
-            })
-          ];
+        xrizer = prev.xrizer.overrideAttrs (old: rec {
+          src = pkgs.fetchFromGitHub {
+            owner = "ImSapphire";
+            repo = "xrizer";
+            rev = "58392abd4be051a13d9b52cabb706d957b8e17f6";
+            hash = "sha256-74p1wYkqMUoNmf2qR9yQCkK/z0R/ZbMrzvG5z2VpNhc=";
+          };
+
+          cargoDeps = pkgs.rustPlatform.importCargoLock {
+            lockFile = pkgs.runCommandNoCC "xrizer-cargo-lockfile" { inherit src; } "cp $src/Cargo.lock $out";
+            outputHashes = {
+              "openxr-0.19.0" = "sha256-mljVBbQTq/k7zd/WcE1Sd3gibaJiZ+t7td964clWHd8=";
+            };
+          };
         });
 
         oscavmgr = prev.oscavmgr.overrideAttrs (old: {

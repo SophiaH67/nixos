@@ -77,8 +77,6 @@
     nuget-to-json
   ];
 
-  # For simonsvoss smartstick AX
-  boot.kernelModules = [ "ftdi_sio" ];
   # For building aarch64
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
@@ -91,4 +89,10 @@
   sophices.renovate.enable = lib.mkForce false;
 
   soph.gaming.enable = lib.mkForce false;
+
+  # For simonsvoss smartstick AX
+  boot.kernelModules = [ "ftdi_sio" ];
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="drivers", ENV{DEVPATH}=="/bus/usb-serial/drivers/ftdi_sio", ATTR{new_id}="0403 c982"
+  '';
 }

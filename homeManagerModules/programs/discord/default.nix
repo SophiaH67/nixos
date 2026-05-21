@@ -13,8 +13,8 @@
     programs.nixcord = {
       enable = true;
       discord.enable = false;
-      equibop.enable = true;
-      vesktop.enable = false;
+      equibop.enable = false;
+      vesktop.enable = true;
       config = {
         enableReactDevtools = true;
         autoUpdate = true;
@@ -57,12 +57,10 @@
           # oneko.fps = 8;
           webScreenShareFixes.enable = true;
           XSOverlay.enable = config.soph.vr.enable;
-          clientSideBlock = {
+          noBlockedMessages = {
             enable = true;
-            hideBlockedMessages = true;
-            hideBlockedUsers = true;
-            hideEmptyRoles = true;
-            blockedReplyDisplay = "hideReply";
+            hideBlockedUserReplies = true;
+            ignoreMessages = true;
           };
         };
       };

@@ -233,19 +233,5 @@
       ${pkgs.lib.getExe pkgs.dconf} write /org/gnome/desktop/interface/color-scheme \"default\"
       ${pkgs.lib.getExe' pkgs.glib "gsettings"} set org.gnome.desktop.interface gtk-theme 'Adwaita Dark'
     '';
-
-    # https://discourse.nixos.org/t/apps-installed-via-home-manager-are-not-visible-within-gnome/48252
-    home.activation.copyDesktopFiles = lib.hm.dag.entryAfter [ "installPackages" ] ''
-      if [ ! -d "${config.home.homeDirectory}/.local/share/applications" ]; then
-        mkdir "${config.home.homeDirectory}/.local/share/applications"
-      fi
-
-      if [ -d "${config.home.homeDirectory}/.local/share/applications/nix" ]; then
-        rm -rf "${config.home.homeDirectory}/.local/share/applications/nix"
-      fi
-
-      ln -sf "${config.home.homeDirectory}/.nix-profile/share/applications" \
-        ${config.home.homeDirectory}/.local/share/applications/nix
-    '';
   };
 }

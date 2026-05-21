@@ -15,6 +15,7 @@
 
     compression = "auto,lzma";
     paths = [
+      "/Fuwawa/appdata/gitea"
       "/Fuwawa/photos"
     ];
     encryption = {

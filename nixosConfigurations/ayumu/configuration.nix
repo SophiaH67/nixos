@@ -56,4 +56,6 @@ in
     "~/Pictures"
     "~/.local/share/Steam/steamapps/compatdata/438100/pfx/drive_c/users/steamuser/Pictures/VRChat"
   ];
+
+  soph.system-email.enable = true;
 }

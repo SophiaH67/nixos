@@ -65,6 +65,7 @@
         "immich-uploader",
         "btop",
         "public-ingress",
-        "emir-zwei"
+        "emir-zwei",
+        "system-email"
     ]
 }

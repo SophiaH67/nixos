@@ -80,6 +80,8 @@ with deviceKeys;
     soph-main
   ];
 
+  "system-email-msmtprc.age".publicKeys = [ ayumu mococo ];
+
   # Desktop things
   ## Pfp
   "face.png.age".publicKeys = devices;

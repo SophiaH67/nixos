@@ -176,4 +176,6 @@
 
   virtualisation.libvirtd.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
+
+  soph.system-email.enable = true;
 }

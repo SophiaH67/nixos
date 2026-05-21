@@ -10,6 +10,7 @@
     ./embedded
     ./gaming
     ./secure
+    ./system-email
     ./vr
   ];
 }

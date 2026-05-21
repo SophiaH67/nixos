@@ -23,17 +23,6 @@
           inputs.microvm.nixosModules.microvm
           ../../microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix
         ];
-
-        systemd.services.my-cool-service = {
-          enable = true;
-          after = [ "network.target" ];
-          wantedBy = [ "default.target" ];
-          description = "My Cool Service";
-          serviceConfig = {
-            Type = "simple";
-            ExecStart = "/my/cool/service";
-          };
-        };
       };
     };
   };

@@ -4,7 +4,6 @@
     ./sounds.nix
   ];
   microvm.vsock.cid = 66;
-  microvm.mem = 1024;
   microvm.vcpu = 1;
 
   networking.hostName = "moshimoshi";

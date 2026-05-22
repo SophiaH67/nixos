@@ -83,4 +83,7 @@
     address = "192.168.178.1";
     interface = "eth0";
   };
+
+  # -=-=-=- Microvm.nix misc -=-=-=-
+  microvm.hotplugMem = lib.mkDefault 2049;
 }

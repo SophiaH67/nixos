@@ -2,7 +2,6 @@
 {
   imports = [ ../common.nix ];
   microvm.vsock.cid = 8;
-  microvm.mem = 2049;
   microvm.vcpu = 2;
 
   networking.hostName = "xn--fiq80cm2ax0csxab24ccwtq6au57pnij";

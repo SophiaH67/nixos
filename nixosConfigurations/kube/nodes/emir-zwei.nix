@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ self, ... }:
 {
   imports = [ ../master.nix ];
 
@@ -9,30 +9,15 @@
 
   microvm.vms = {
     microvm-moshimoshi = {
-      config = {
-        imports = [
-          inputs.microvm.nixosModules.microvm
-          ../../microvms/moshimoshi/configuration.nix
-        ];
-      };
+      evaluatedConfig = self.nixosConfigurations.microvm-moshimoshi;
     };
 
     microvm-soph = {
-      config = {
-        imports = [
-          inputs.microvm.nixosModules.microvm
-          ../../microvms/soph/configuration.nix
-        ];
-      };
+      evaluatedConfig = self.nixosConfigurations.microvm-soph;
     };
 
     microvm-public-ingress = {
-      config = {
-        imports = [
-          inputs.microvm.nixosModules.microvm
-          ../../microvms/public-ingress/configuration.nix
-        ];
-      };
+      evaluatedConfig = self.nixosConfigurations.microvm-public-ingress;
     };
   };
 }

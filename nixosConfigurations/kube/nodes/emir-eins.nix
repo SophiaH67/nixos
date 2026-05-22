@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ self, ... }:
 {
   imports = [ ../master.nix ];
 
@@ -9,21 +9,11 @@
 
   microvm.vms = {
     microvm-rina = {
-      config = {
-        imports = [
-          inputs.microvm.nixosModules.microvm
-          ../../microvms/rina/configuration.nix
-        ];
-      };
+      evaluatedConfig = self.nixosConfigurations.microvm-rina;
     };
 
     microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = {
-      config = {
-        imports = [
-          inputs.microvm.nixosModules.microvm
-          ../../microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix
-        ];
-      };
+      evaluatedConfig = self.nixosConfigurations.microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij;
     };
   };
 }

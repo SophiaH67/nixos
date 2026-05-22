@@ -157,4 +157,49 @@ in
     ]
     ++ baseModules;
   };
+
+  microvm-rina = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/rina/configuration.nix
+    ];
+  };
+
+  microvm-moshimoshi = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/moshimoshi/configuration.nix
+    ];
+  };
+
+  microvm-public-ingress = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/public-ingress/configuration.nix
+    ];
+  };
+
+  microvm-soph = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/soph/configuration.nix
+    ];
+  };
+
+  microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = nixpkgs.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      microvm.nixosModules.microvm
+      ./microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix
+    ];
+  };
 }

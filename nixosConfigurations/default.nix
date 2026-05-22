@@ -45,6 +45,18 @@ let
     { soph.base-vm.enable = true; }
   ]
   ++ deployableModules;
+
+  mkMicrovm = (
+    module:
+    nixpkgs.lib.nixosSystem {
+      specialArgs = args;
+      system = "x86_64-linux";
+      modules = [
+        microvm.nixosModules.microvm
+        module
+      ];
+    }
+  );
 in
 {
   rikka = nixpkgs.lib.nixosSystem {
@@ -158,48 +170,13 @@ in
     ++ baseModules;
   };
 
-  microvm-rina = nixpkgs.lib.nixosSystem {
-    specialArgs = args;
-    system = "x86_64-linux";
-    modules = [
-      microvm.nixosModules.microvm
-      ./microvms/rina/configuration.nix
-    ];
-  };
+  microvm-rina = mkMicrovm ./microvms/rina/configuration.nix;
 
-  microvm-moshimoshi = nixpkgs.lib.nixosSystem {
-    specialArgs = args;
-    system = "x86_64-linux";
-    modules = [
-      microvm.nixosModules.microvm
-      ./microvms/moshimoshi/configuration.nix
-    ];
-  };
+  microvm-moshimoshi = mkMicrovm ./microvms/moshimoshi/configuration.nix;
 
-  microvm-public-ingress = nixpkgs.lib.nixosSystem {
-    specialArgs = args;
-    system = "x86_64-linux";
-    modules = [
-      microvm.nixosModules.microvm
-      ./microvms/public-ingress/configuration.nix
-    ];
-  };
+  microvm-public-ingress = mkMicrovm ./microvms/public-ingress/configuration.nix;
 
-  microvm-soph = nixpkgs.lib.nixosSystem {
-    specialArgs = args;
-    system = "x86_64-linux";
-    modules = [
-      microvm.nixosModules.microvm
-      ./microvms/soph/configuration.nix
-    ];
-  };
+  microvm-soph = mkMicrovm ./microvms/soph/configuration.nix;
 
-  microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = nixpkgs.lib.nixosSystem {
-    specialArgs = args;
-    system = "x86_64-linux";
-    modules = [
-      microvm.nixosModules.microvm
-      ./microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix
-    ];
-  };
+  microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = mkMicrovm ./microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix;
 }

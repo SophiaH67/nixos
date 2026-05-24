@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 {
   imports = [ ../common.nix ];
   microvm.vsock.cid = 19;
@@ -29,7 +29,9 @@
           };
 
           "/" = {
-            proxyPass = "http://192.168.178.89:26431";
+            root = self.packages.x86_64-linux.sophia-banner-html;
+            index = "index.html";
+            tryFiles = "$uri $uri/ =404";
           };
         };
       };

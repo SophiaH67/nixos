@@ -14,7 +14,7 @@
         forceSSL = true;
         locations = {
           "/xrpc/" = {
-            proxyPass = "http://192.168.178.89:26430";
+            proxyPass = "http://mococo.dev.sophiah.gay:26430";
             proxyWebsockets = true;
             extraConfig = ''
               client_max_body_size 100m;

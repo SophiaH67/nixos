@@ -178,4 +178,8 @@
   virtualisation.spiceUSBRedirection.enable = true;
 
   soph.system-email.enable = true;
+
+  networking.firewall.extraInputRules = ''
+    ip6 saddr 2a02:810d:6f87:5980::/64 tcp dport 26430 accept
+  '';
 }

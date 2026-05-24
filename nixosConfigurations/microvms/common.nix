@@ -85,5 +85,5 @@
   };
 
   # -=-=-=- Microvm.nix misc -=-=-=-
-  microvm.hotplugMem = lib.mkDefault 2049;
+  microvm.hotplugMem = lib.mkDefault 2048;
 }

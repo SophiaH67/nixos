@@ -61,4 +61,13 @@
     acceptTerms = true;
     defaults.email = "acme@sophiah.gay";
   };
+
+  microvm.shares = [
+    {
+      source = "/Fuwawa/appdata/vm-public-ingress/acme";
+      mountPoint = "/var/lib/acme";
+      tag = "pi-acme";
+      proto = "virtiofs";
+    }
+  ];
 }

@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, lib, ... }:
 {
   imports = [ ../common.nix ];
   microvm.vsock.cid = 19;
@@ -62,12 +62,23 @@
     defaults.email = "acme@sophiah.gay";
   };
 
-  microvm.shares = [
-    {
-      source = "/Fuwawa/appdata/vm-public-ingress/acme";
-      mountPoint = "/var/lib/acme";
-      tag = "pi-acme";
-      proto = "virtiofs";
-    }
-  ];
+  fileSystems."/var/lib/acme" = {
+    depends = [
+      "/persist"
+    ];
+    device = "/persist/acme";
+    fsType = "none";
+    options = [
+      "bind"
+    ];
+  };
+
+  systemd.services.ensureAcmeDir = {
+    description = "Ensure existence of the /persist/acmi dir";
+    script = ''
+      mkir -p /persist/acme
+    '';
+    before = [ "var-lib-acme.mount" ];
+    after = [ "persist.mount" ];
+  };
 }

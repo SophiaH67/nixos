@@ -179,7 +179,7 @@
   environment.etc.cinny.source = pkgs.cinny-unwrapped;
   environment.etc."cinny/config.json".source = ./cinny-config.json;
 
-  virtualisation.libvirtd.enable = true;
+  virtualisation.libvirtd.enable = false;
   virtualisation.spiceUSBRedirection.enable = true;
 
   soph.system-email.enable = true;

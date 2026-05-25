@@ -1,9 +1,8 @@
-{ self, lib, ... }:
+{ self, ... }:
 {
-  imports = [ ../common.nix ];
-  microvm.vsock.cid = 19;
-  microvm.vcpu = 4;
+  imports = [ ../common-nginx.nix ];
 
+  microvm.vsock.cid = 19;
   networking.hostName = "sophiah";
   networking.domain = "gay";
 
@@ -42,43 +41,6 @@
       };
     in
     {
-      enable = true;
-
-      recommendedGzipSettings = true;
-      recommendedOptimisation = true;
-      recommendedProxySettings = true;
-      recommendedTlsSettings = true;
-
       inherit virtualHosts;
     };
-
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-  ];
-
-  security.acme = {
-    acceptTerms = true;
-    defaults.email = "acme@sophiah.gay";
-  };
-
-  fileSystems."/var/lib/acme" = {
-    depends = [
-      "/persist"
-    ];
-    device = "/persist/acme";
-    fsType = "none";
-    options = [
-      "bind"
-    ];
-  };
-
-  systemd.services.ensureAcmeDir = {
-    description = "Ensure existence of the /persist/acmi dir";
-    script = ''
-      mkir -p /persist/acme
-    '';
-    before = [ "var-lib-acme.mount" ];
-    after = [ "persist.mount" ];
-  };
 }

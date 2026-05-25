@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  self,
+  ...
+}:
 {
   imports = [
     ./backup.nix
@@ -179,7 +184,9 @@
 
   soph.system-email.enable = true;
 
-  networking.firewall.extraInputRules = ''
-    ip6 saddr 2a02:810d:6f87:5980::/64 tcp dport 26430 accept
-  '';
+  networking.firewall.extraInputRules = lib.strings.join "" (
+    map (addr: ''
+      ip6 saddr ${addr.address} tcp dport 26430 accept
+    '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
+  );
 }

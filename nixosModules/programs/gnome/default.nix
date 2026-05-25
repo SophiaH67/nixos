@@ -26,6 +26,16 @@
     services.gnome.gnome-online-accounts.enable = true;
     services.gnome.gcr-ssh-agent.enable = false;
 
+    nixpkgs.overlays = [
+      (final: prev: {
+        gnomeExtensions = prev.gnomeExtensions // {
+          argos = prev.gnomeExtensions.argos.overrideAttrs {
+            patches = [ ./argos-update-version.patch ];
+          };
+        };
+      })
+    ];
+
     programs.dconf.enable = true;
 
     environment.systemPackages =

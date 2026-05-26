@@ -47,6 +47,7 @@ in
 
     networking.wireguard = {
       enable = true;
+      useNetworkd = false;
       interfaces.isla0 = {
         listenPort = 51110; # aira
         mtu = 1280;

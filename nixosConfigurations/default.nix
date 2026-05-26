@@ -54,7 +54,8 @@ let
       modules = [
         microvm.nixosModules.microvm
         module
-      ] ++ baseModules;
+      ]
+      ++ baseModules;
     }
   );
 in

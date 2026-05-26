@@ -1,10 +1,12 @@
 {
   imports = [
-    ../common.nix
     ./sounds.nix
   ];
-  microvm.vsock.cid = 66;
   microvm.vcpu = 1;
+  soph.microvm = {
+    enable = true;
+    cid = 66;
+  };
 
   networking.hostName = "moshimoshi";
 

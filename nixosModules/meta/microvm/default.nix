@@ -15,7 +15,7 @@
     description = "Soph MicroVM C-id";
   };
 
-  config = lib.mkIf config.soph.microvm.nginx.enable {
+  config = lib.mkIf config.soph.microvm.enable {
     # -=-=-=- Networking -=-=-=-
     networking.usePredictableInterfaceNames = false;
     microvm.interfaces = [

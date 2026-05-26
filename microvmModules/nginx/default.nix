@@ -13,6 +13,11 @@
     default = false;
     description = "Only allow connections from private ips";
   };
+  options.soph.microvm.nginx.privateClientId = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Only allow connections from private ips";
+  };
 
   config = lib.mkIf config.soph.microvm.nginx.enable {
     security.acme = {
@@ -40,6 +45,19 @@
       after = [ "persist.mount" ];
     };
 
+    services.oauth2-proxy = lib.mkIf (config.soph.microvm.nginx.privateClientId != null) {
+      enable = true;
+      reverseProxy = true;
+      provider = "oidc";
+      loginURL = "https://xn--15qt0w.xn--55q89qy6p.com/authorize";
+      clientID = config.soph.microvm.nginx.privateClientId;
+      oidcIssuerUrl = "https://xn--15qt0w.xn--55q89qy6p.com";
+      # keyFile =
+      #   config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}}-oath2keyfile".path;
+      keyFile = "/tmp/nonexistant";
+      cookie.expire = "1h";
+    };
+
     services.nginx = {
       enable = true;
 
@@ -50,22 +68,23 @@
 
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
-        {
-          enableACME = true;
-          forceSSL = true;
-        }
-        // (
-          if config.soph.microvm.nginx.private then
-            {
-              extraConfig = lib.mkBefore ''
-                allow 2a02:810d:6f87:5900::/56;
-                deny all;
-              '';
-            }
-          else
-            { }
-        )
-        // vhostConfig
+        lib.attrsets.recursiveUpdate (lib.attrsets.recursiveUpdate
+          {
+            enableACME = true;
+            forceSSL = true;
+          }
+          (
+            if config.soph.microvm.nginx.private then
+              {
+                extraConfig = lib.mkBefore ''
+                  allow 2a02:810d:6f87:5900::/56;
+                  deny all;
+                '';
+              }
+            else
+              { }
+          )
+        ) vhostConfig
       ) config.soph.microvm.nginx.virtualHosts;
     };
 

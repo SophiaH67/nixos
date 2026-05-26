@@ -189,4 +189,10 @@
       ip6 saddr ${addr.address} tcp dport 26430 accept
     '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
   );
+
+   microvm.vms = {
+    microvm-roboco = {
+      evaluatedConfig = self.nixosConfigurations.microvm-roboco;
+    };
+  };
 }

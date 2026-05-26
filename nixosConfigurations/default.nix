@@ -172,6 +172,8 @@ in
     ++ baseModules;
   };
 
+  microvm-roboco = mkMicrovm ./microvms/roboco/configuration.nix;
+
   microvm-rina = mkMicrovm ./microvms/rina/configuration.nix;
 
   microvm-moshimoshi = mkMicrovm ./microvms/moshimoshi/configuration.nix;

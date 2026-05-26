@@ -190,7 +190,7 @@
     '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
   );
 
-   microvm.vms = {
+  microvm.vms = {
     microvm-roboco = {
       evaluatedConfig = self.nixosConfigurations.microvm-roboco;
     };

@@ -1,6 +1,5 @@
 {
   imports = [
-    ./anime-game
     ./chromium
     ./gnome
     ./kodi

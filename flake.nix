@@ -33,10 +33,6 @@
     nixpkgs-xr.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs-xr.inputs.treefmt-nix.follows = "treefmt-nix";
 
-    aagl.url = "github:ezKEa/aagl-gtk-on-nix";
-    aagl.inputs.nixpkgs.follows = "nixpkgs";
-    aagl.inputs.rust-overlay.follows = "rust-overlay";
-
     librepods.url = "github:kavishdevar/librepods?ref=linux/rust";
     librepods.inputs.nixpkgs.follows = "nixpkgs";
 

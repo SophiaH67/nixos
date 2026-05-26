@@ -1,7 +1,5 @@
 { ... }:
 {
-  imports = [ ../common-nginx.nix ];
-
   networking.hostName = "roboco";
   networking.domain = "dev";
 

@@ -93,6 +93,10 @@ in
       };
     };
 
+    networking.extraHosts = lib.strings.concatStringsSep "\n" (
+      map (peer: "${mkIp peer} ${peer}.isla") peers
+    );
+
     users.groups.isla-sshable = { };
 
     services.openssh.settings.AllowGroups = [ "isla-sshable" ];

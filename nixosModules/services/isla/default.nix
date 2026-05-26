@@ -35,10 +35,7 @@ in
     networking.firewall.allowedUDPPorts = [ config.networking.wireguard.interfaces.isla0.listenPort ];
     networking.firewall.interfaces.isla0 = {
       allowedTCPPorts =
-        [ ]
-        ++ config.services.openssh.ports
-        ++ lib.optional config.services.prometheus.exporters.node.enable config.services.prometheus.exporters.node.port
-        ++ lib.optional config.services.unbound.enable 53;
+        [ ] ++ config.services.openssh.ports ++ lib.optional config.services.unbound.enable 53;
       allowedUDPPorts = [ ] ++ lib.optional config.services.unbound.enable 53;
     };
     services.fail2ban.ignoreIP = map mkIp peers;

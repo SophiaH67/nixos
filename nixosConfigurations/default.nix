@@ -14,7 +14,6 @@ let
     home-manager.nixosModules.home-manager
     agenix.nixosModules.default
     nuschtos-modules.nixosModule
-    microvm.nixosModules.microvm
   ];
 
   devModules = [
@@ -54,6 +53,8 @@ let
       system = "x86_64-linux";
       modules = [
         module
+        microvm.nixosModules.microvm
+        ../microvmModules
       ]
       ++ baseModules;
     }

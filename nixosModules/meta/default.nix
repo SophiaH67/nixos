@@ -9,7 +9,6 @@
     ./drawing
     ./embedded
     ./gaming
-    ./microvm
     ./secure
     ./system-email
     ./vr

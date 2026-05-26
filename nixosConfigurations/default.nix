@@ -157,6 +157,7 @@ in
       ./mococo/configuration.nix
       ./mococo/hardware-configuration.nix
       ./mococo/users.nix
+      microvm.nixosModules.host
     ]
     ++ deployableModules;
   };

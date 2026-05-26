@@ -7,6 +7,7 @@
   options.soph.microvm.nginx.enable = lib.mkEnableOption "Soph MicroVM Nginx";
   options.soph.microvm.nginx.virtualHosts = lib.mkOption {
     description = "virtualHosts to wrap and add";
+    default = {};
   };
   options.soph.microvm.nginx.private = lib.mkOption {
     type = lib.types.bool;

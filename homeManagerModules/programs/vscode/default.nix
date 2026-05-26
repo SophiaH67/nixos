@@ -72,7 +72,7 @@
             wakatime.vscode-wakatime
             ms-python.black-formatter
             bradlc.vscode-tailwindcss
-            # ms-python.python
+            ms-python.python
             davidanson.vscode-markdownlint
             rust-lang.rust-analyzer
             golang.go

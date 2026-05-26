@@ -163,6 +163,7 @@
       };
 
       "org/gnome/settings-daemon/plugins/power" = {
+        ambient-enabled = false;
         power-button-action = "interactive";
       };
 

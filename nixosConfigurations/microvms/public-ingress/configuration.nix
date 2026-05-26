@@ -1,10 +1,14 @@
 { self, ... }:
 {
-  imports = [ ../common-nginx.nix ];
-
-  microvm.vsock.cid = 19;
   networking.hostName = "sophiah";
   networking.domain = "gay";
+
+  soph.microvm = {
+    enable = true;
+    cid = 19;
+
+    nginx.enable = true;
+  };
 
   services.nginx =
     let

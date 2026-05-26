@@ -1,7 +1,11 @@
 { ... }:
 {
-  imports = [ ../common.nix ];
-  microvm.vsock.cid = 67;
+  soph.microvm = {
+    enable = true;
+    cid = 67;
+
+    nginx.enable = true;
+  };
   microvm.hotplugMem = 4096;
   microvm.vcpu = 4;
 

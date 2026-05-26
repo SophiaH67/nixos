@@ -1,7 +1,11 @@
 { config, ... }:
 {
-  imports = [ ../common.nix ];
-  microvm.vsock.cid = 8;
+  soph.microvm = {
+    enable = true;
+    cid = 8;
+
+    nginx.enable = true;
+  };
   microvm.vcpu = 2;
 
   networking.hostName = "xn--fiq80cm2ax0csxab24ccwtq6au57pnij";

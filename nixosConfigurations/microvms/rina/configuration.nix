@@ -3,9 +3,14 @@ let
   fedi-host = "f3d1.r1n4.eu";
 in
 {
-  imports = [ ../common.nix ];
-  microvm.vsock.cid = 14;
   microvm.vcpu = 3;
+
+  soph.microvm = {
+    enable = true;
+    cid = 14;
+
+    nginx.enable = true;
+  };
 
   networking.hostName = "r1n4";
   networking.domain = "eu";

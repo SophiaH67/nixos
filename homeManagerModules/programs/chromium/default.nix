@@ -66,8 +66,8 @@
           # refined github
           (createChromiumExtension {
             id = "hlepfoohegkhhmjieoechaddaejaokhf";
-            sha256 = "sha256-O7Z0d6VRO3QK7cVY+3VvsM8h+FyiXIaEllpLH4tJIRg=";
-            version = "26.5.20";
+            sha256 = "sha256-X5b2m36PksOBzCtFNGOQ2YEY1axap+ggRtAhJ56xkJc=";
+            version = "26.5.24";
           })
           # vimium
           (createChromiumExtension {

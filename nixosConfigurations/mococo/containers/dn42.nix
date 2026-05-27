@@ -29,7 +29,6 @@
 
         age.secrets."dn42-wgpriv" = {
           file = ../../../secrets/dn42-wgpriv.age;
-          mode = "444";
         };
 
         networking = {

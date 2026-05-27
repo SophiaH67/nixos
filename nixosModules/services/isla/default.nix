@@ -26,7 +26,6 @@ in
   config = lib.mkIf config.sophices.isla.enable {
     age.secrets."isla-${config.networking.hostName}-wgpriv" = {
       file = ../../../secrets/isla-${config.networking.hostName}-wgpriv.age;
-      mode = "444";
     };
 
     networking.search = [ "isla" ];

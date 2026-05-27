@@ -48,6 +48,10 @@
             name = "Open Slopware";
             url = "https://codeberg.org/small-hack/open-slopware";
           }
+          {
+            name = "Fahrgastrechte";
+            url = "https://int.bahn.de/en/buchung/fahrgastrechte?einstiegtyp=BC100";
+          }
         ];
         BookmarkBarEnabled = true;
 

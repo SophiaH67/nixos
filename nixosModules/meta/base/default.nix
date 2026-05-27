@@ -17,7 +17,7 @@ let
         && (builtins.hasAttr name deviceKeys)
       ) (builtins.attrNames self.nixosConfigurations);
     in
-    map (name: self.nixosConfigurations.${name}.config.networking.hostName) sshEnabled;
+    map (name: name) sshEnabled;
 in
 {
   imports = [

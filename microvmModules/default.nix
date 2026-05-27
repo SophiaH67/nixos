@@ -73,27 +73,30 @@
       }
     ];
 
-    networking.interfaces.eth0 = {
-      ipv6.addresses = [
-        {
-          address = "2a02:810d:6f87:5980:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
-          prefixLength = 64;
-        }
-      ];
-      ipv4.addresses = [
-        {
-          address = "10.51.128.${toString (150 + (config.microvm.vsock.cid or 0))}";
-          prefixLength = 24;
-        }
-      ];
-    };
-    networking.defaultGateway6 = {
-      address = "fe80::62b5:8dff:fe35:2b08";
-      interface = "eth0";
-    };
-    networking.defaultGateway = {
-      address = "10.51.128.1";
-      interface = "eth0";
+    networking = {
+      useDHCP = false;
+      interfaces.eth0 = {
+        ipv6.addresses = [
+          {
+            address = "2a02:810d:6f87:5980:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
+            prefixLength = 64;
+          }
+        ];
+        ipv4.addresses = [
+          {
+            address = "10.51.128.${toString (150 + (config.microvm.vsock.cid or 0))}";
+            prefixLength = 24;
+          }
+        ];
+      };
+      defaultGateway6 = {
+        address = "fe80::62b5:8dff:fe35:2b08";
+        interface = "eth0";
+      };
+      defaultGateway = {
+        address = "10.51.128.1";
+        interface = "eth0";
+      };
     };
 
     # -=-=-=- Microvm.nix misc -=-=-=-

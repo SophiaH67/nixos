@@ -13,7 +13,7 @@
 
     enableTun = true;
 
-    macvlans = [ "eno1" ];
+    macvlans = [ "br0" ];
 
     config =
       {
@@ -37,7 +37,7 @@
             enable = true;
           };
 
-          interfaces.mv-eno1.useDHCP = true;
+          interfaces.mv-br0.useDHCP = true;
 
           wireguard = {
             enable = true;

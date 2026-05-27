@@ -6,7 +6,6 @@
   soph.microvm = {
     enable = true;
     cid = 20;
-    mococo = true;
 
     nginx = {
       enable = true;

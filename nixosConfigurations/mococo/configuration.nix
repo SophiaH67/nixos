@@ -97,7 +97,7 @@
       "ve-*"
       "ve-+"
     ];
-    externalInterface = "eno1";
+    externalInterface = "br0";
     enableIPv6 = true;
   };
 
@@ -189,6 +189,36 @@
       ip6 saddr ${addr.address} tcp dport 26430 accept
     '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
   );
+
+  networking.bridges = {
+    br0 = {
+      interfaces = [ "eno1" ];
+    };
+  };
+  networking = {
+    interfaces.br0 = {
+      ipv6.addresses = [
+        {
+          address = "2a02:810d:6f87:5980:1ac0:4dff:fed9:df52";
+          prefixLength = 64;
+        }
+      ];
+      ipv4.addresses = [
+        {
+          address = "10.51.128.5";
+          prefixLength = 24;
+        }
+      ];
+    };
+    defaultGateway6 = {
+      address = "fe80::6f4:1cff:febd:55bb";
+      interface = "br0";
+    };
+    defaultGateway = {
+      address = "10.51.128.1";
+      interface = "br0";
+    };
+  };
 
   microvm.vms = {
     microvm-roboco = {

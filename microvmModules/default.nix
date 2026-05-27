@@ -93,7 +93,7 @@
       ];
       ipv4.addresses = [
         {
-          address = "192.168.178.${toString (150 + (config.microvm.vsock.cid or 0))}";
+          address = "10.51.128.${toString (150 + (config.microvm.vsock.cid or 0))}";
           prefixLength = 24;
         }
       ];
@@ -103,7 +103,7 @@
       interface = "eth0";
     };
     networking.defaultGateway = {
-      address = "192.168.178.1";
+      address = "10.51.128.1";
       interface = "eth0";
     };
 

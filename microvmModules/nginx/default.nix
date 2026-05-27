@@ -67,7 +67,8 @@
       oidcIssuerUrl = "https://xn--15qt0w.xn--55q89qy6p.com";
       email.domains = [ "*" ];
       cookie.expire = "1h";
-      cookie.secretFile = config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path;
+      cookie.secretFile =
+        config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path;
     };
 
     services.nginx = {

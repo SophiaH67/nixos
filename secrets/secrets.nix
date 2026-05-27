@@ -111,4 +111,5 @@ with deviceKeys;
 
   # Microvm
   "microvm-77b20d53-938b-4de2-99df-2bd2bd63d751-oauth2keyfile.age".publicKeys = [ microvm-roboco ];
+  "microvm-77b20d53-938b-4de2-99df-2bd2bd63d751-cookiesecret.age".publicKeys = [ microvm-roboco ];
 }

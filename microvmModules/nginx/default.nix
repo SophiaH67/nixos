@@ -46,6 +46,12 @@
       after = [ "persist.mount" ];
     };
 
+    age.secrets = lib.mkIf (config.soph.microvm.nginx.privateClientId != null) {
+      "microvm-${config.soph.microvm.nginx.privateClientId}-oauth2keyfile" = {
+        file = ../../secrets/microvm-${config.soph.microvm.nginx.privateClientId}-oauth2keyfile.age;
+      };
+    };
+
     services.oauth2-proxy = lib.mkIf (config.soph.microvm.nginx.privateClientId != null) {
       enable = true;
       reverseProxy = true;
@@ -53,9 +59,8 @@
       loginURL = "https://xn--15qt0w.xn--55q89qy6p.com/authorize";
       clientID = config.soph.microvm.nginx.privateClientId;
       oidcIssuerUrl = "https://xn--15qt0w.xn--55q89qy6p.com";
-      # keyFile =
-      #   config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}}-oath2keyfile".path;
-      keyFile = "/tmp/nonexistant";
+      keyFile =
+        config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-oauth2keyfile".path;
       cookie.expire = "1h";
     };
 

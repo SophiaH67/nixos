@@ -3,7 +3,6 @@
 let
   inherit (inputs)
     nixpkgs
-    nixpkgs-soph
     home-manager
     agenix
     nuschtos-modules
@@ -49,7 +48,7 @@ let
 
   mkMicrovm = (
     module:
-    nixpkgs-soph.lib.nixosSystem {
+    nixpkgs.lib.nixosSystem {
       specialArgs = args;
       system = "x86_64-linux";
       modules = [

@@ -79,11 +79,6 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
-      commonHttpConfig = ''
-        allow 2a02:810d:6f87:5964::/64;
-        deny all;
-      '';
-
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
         (lib.attrsets.recursiveUpdate
@@ -95,7 +90,7 @@
             locations = lib.mapAttrs (
               nameName: locationConfig:
               (lib.attrsets.recursiveUpdate locationConfig {
-                prependConfig = lib.mkIf config.soph.microvm.nginx.private ''
+                extraConfig = lib.mkIf config.soph.microvm.nginx.private ''
                   allow 2a02:810d:6f87:5964::/64;
                   deny all;
                 '';

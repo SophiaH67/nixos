@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 {
   networking.hostName = "roboco";
   networking.domain = "dev";
@@ -39,7 +39,9 @@
         "roboco.dev" = {
           locations = {
             "/" = {
-              return = "200 'Harooobooooo~'";
+              root = self.packages.x86_64-linux.sophia-banner-html;
+              index = "index.html";
+              tryFiles = "$uri $uri/ =404";
             };
           };
         };

@@ -123,9 +123,9 @@
     };
   };
 
-  systemd.services.matrix-synapse.requires = [ "docker.service" ];
+  # systemd.services.matrix-synapse.requires = [ "docker.service" ];
   services.matrix-synapse = {
-    enable = true;
+    enable = false;
     configurePostgres = true;
     configureRedisLocally = true;
     enableRegistrationScript = false;

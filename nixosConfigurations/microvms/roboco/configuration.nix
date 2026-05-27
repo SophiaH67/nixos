@@ -15,27 +15,31 @@
         "qbittorrent.roboco.dev" = {
           locations = {
             "/" = {
-
+              return = "200 'Harooobooooo~'";
             };
           };
         };
 
         "sonarr.roboco.dev" = {
           locations = {
-            "/" = { };
+            "/" = {
+              return = "200 'Harooobooooo~'";
+            };
           };
         };
 
         "radarr.roboco.dev" = {
           locations = {
-            "/" = { };
+            "/" = {
+              return = "200 'Harooobooooo~'";
+            };
           };
         };
 
         "roboco.dev" = {
           locations = {
             "/" = {
-
+              return = "200 'Harooobooooo~'";
             };
           };
         };

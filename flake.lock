@@ -613,6 +613,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-soph": {
+      "locked": {
+        "lastModified": 1779913545,
+        "narHash": "sha256-TYLbDtHUlgedqRguU2SMOomDOQGiTxVrHKxy6jT1hgw=",
+        "owner": "SophiaH67",
+        "repo": "nixpkgs",
+        "rev": "a187ee49dba2ccfe18d97fc4400f1426267ab7f5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SophiaH67",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-xr": {
       "inputs": {
         "flake-compat": "flake-compat_5",
@@ -799,6 +815,7 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-soph": "nixpkgs-soph",
         "nixpkgs-xr": "nixpkgs-xr",
         "nuschtos-modules": "nuschtos-modules",
         "robotnix": "robotnix",

@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs-soph.url = "github:SophiaH67/nixpkgs?ref=master";
 
     home-manager.url = "github:SophiaH67/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";

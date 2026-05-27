@@ -79,25 +79,30 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
+      commonHttpConfig = ''
+        allow 2a02:810d:6f87:5964::/64;
+        deny all;
+      '';
+
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
-        lib.attrsets.recursiveUpdate (lib.attrsets.recursiveUpdate
-          {
+        (lib.attrsets.recursiveUpdate
+          (lib.attrsets.recursiveUpdate {
             enableACME = true;
             forceSSL = true;
-          }
-          (
-            if config.soph.microvm.nginx.private then
-              {
-                extraConfig = lib.mkBefore ''
-                  allow 2a02:810d:6f87:5900::/56;
+          } vhostConfig)
+          {
+            locations = lib.mapAttrs (
+              nameName: locationConfig:
+              (lib.attrsets.recursiveUpdate locationConfig {
+                prependConfig = lib.mkIf config.soph.microvm.nginx.private ''
+                  allow 2a02:810d:6f87:5964::/64;
                   deny all;
                 '';
-              }
-            else
-              { }
-          )
-        ) vhostConfig
+              })
+            ) vhostConfig.locations;
+          }
+        )
       ) config.soph.microvm.nginx.virtualHosts;
     };
 

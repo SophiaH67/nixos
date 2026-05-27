@@ -39,11 +39,13 @@
     ];
     microvm.vsock.ssh.enable = true;
     microvm.vsock.cid = config.soph.microvm.cid;
-    microvm.binScripts.tap-up = lib.mkAfter (
-      lib.concatMapStringsSep "\n" (interface: ''
-        ${lib.getExe' pkgs.iproute2 "ip"} link set dev '${interface.id}' master 'br0'
-      '') (config.microvm.interfaces or [ ])
-    );
+    microvm.binScripts = lib.mkIf (!config.soph.microvm.mococo) {
+      tap-up = lib.mkAfter (
+        lib.concatMapStringsSep "\n" (interface: ''
+          ${lib.getExe' pkgs.iproute2 "ip"} link set dev '${interface.id}' master 'br0'
+        '') (config.microvm.interfaces or [ ])
+      );
+    };
 
     # -=-=-=- Login -=-=-=-
     services.openssh.enable = true;

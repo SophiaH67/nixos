@@ -51,13 +51,8 @@
     };
   };
 
-  virtualisation.docker = {
-    enable = true;
-    enableOnBoot = true;
-    autoPrune.enable = true;
-    storageDriver = "overlay2";
-    daemon.settings.data-root = lib.mkForce "/persist/docker";
-  };
+  sophices.docker.enable = true;
+  virtualisation.docker.daemon.settings.data-root = lib.mkForce "/persist/docker";
 
   systemd.services.docker-compose-up = {
     description = "Run docker compose up with a compose file";

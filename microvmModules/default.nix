@@ -106,5 +106,6 @@
       };
     };
     systemd.network.networks."40-eth0".networkConfig.IPv6AcceptRA = false;
+    networking.nftables.enable = true;
   };
 }

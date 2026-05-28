@@ -105,6 +105,12 @@
             sha256 = "sha256-D4p5GDZFFIRrbhCT6g7Gu+4c2qaQJzI7jG4Z0FoFyK0=";
             version = "0.1.8";
           })
+          # Noscript
+          (createChromiumExtension {
+            id = "doojmbjmlfjjnbmnoijecmcbfeoakpjm";
+            sha256 = "sha256-x+hP/iCoVv8LdqO2o+mFNWNPzHcQsZXURNgxh9gUxMs=";
+            version = "13.6.18";
+          })
         ];
     };
   };

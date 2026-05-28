@@ -59,6 +59,10 @@
     services.oauth2-proxy = lib.mkIf (config.soph.microvm.nginx.privateClientId != null) {
       enable = true;
       reverseProxy = true;
+      approvalPrompt = "auto";
+      extraConfig = {
+        code-challenge-method = "S256";
+      };
       provider = "oidc";
       loginURL = "https://xn--15qt0w.xn--55q89qy6p.com/authorize";
       clientID = config.soph.microvm.nginx.privateClientId;
@@ -70,6 +74,11 @@
       cookie.secretFile =
         config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path;
     };
+
+    # For some reason master-slave communication over v4 works but not over v6
+    networking.extraHosts = lib.mkIf (
+      config.soph.microvm.nginx.privateClientId != null
+    ) "10.51.128.5 xn--15qt0w.xn--55q89qy6p.com";
 
     services.nginx = {
       enable = true;
@@ -87,15 +96,77 @@
             forceSSL = true;
           } vhostConfig)
           {
-            locations = lib.mapAttrs (
-              nameName: locationConfig:
-              (lib.attrsets.recursiveUpdate locationConfig {
-                extraConfig = lib.mkIf config.soph.microvm.nginx.private ''
-                  allow 2a02:810d:6f87:5964::/64;
-                  deny all;
-                '';
-              })
-            ) vhostConfig.locations;
+            locations =
+              lib.attrsets.recursiveUpdate
+                (lib.mapAttrs (
+                  nameName: locationConfig:
+                  (lib.attrsets.recursiveUpdate locationConfig {
+                    extraConfig = lib.mkIf config.soph.microvm.nginx.private (
+                      ''
+                        allow 2a02:810d:6f87:5964::/64;
+                        deny all;
+                      ''
+                      + (
+                        if (config.soph.microvm.nginx.privateClientId != null) then
+                          ''
+                            # https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx?_highlight=ng#configuring-for-use-with-the-nginx-auth_request-directive
+                            auth_request /oauth2/auth;
+                            error_page 401 = @oauth2_signin;
+
+                            auth_request_set $auth_cookie $upstream_http_set_cookie;
+                            add_header Set-Cookie $auth_cookie;
+
+                            auth_request_set $auth_cookie_name_upstream_1 $upstream_cookie_auth_cookie_name_1;
+
+                            if ($auth_cookie ~* "(; .*)") {
+                              set $auth_cookie_name_0 $auth_cookie;
+                              set $auth_cookie_name_1 "auth_cookie_name_1=$auth_cookie_name_upstream_1$1";
+                            }
+
+                            # Send both Set-Cookie headers now if there was a second part
+                            if ($auth_cookie_name_upstream_1) {
+                              add_header Set-Cookie $auth_cookie_name_0;
+                              add_header Set-Cookie $auth_cookie_name_1;
+                            }
+                          ''
+                        else
+                          ""
+                      )
+                    );
+                  })
+                ) vhostConfig.locations)
+                (
+                  if (config.soph.microvm.nginx.privateClientId != null) then
+                    {
+                      "/oauth2/" = {
+                        proxyPass = "http://127.0.0.1:4180";
+                        extraConfig = ''
+                          allow 2a02:810d:6f87:5964::/64;
+                          deny all;
+
+                          proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+                        '';
+                      };
+
+                      "/oauth2/auth" = {
+                        proxyPass = "http://127.0.0.1:4180";
+                        extraConfig = ''
+                          allow 2a02:810d:6f87:5964::/64;
+                          deny all;
+
+                          proxy_set_header X-Forwarded-Uri  $request_uri;
+                          proxy_set_header Content-Length   "";
+                          proxy_pass_request_body           off;
+                        '';
+                      };
+
+                      "@oauth2_signin" = {
+                        return = "302 /oauth2/sign_in?rd=$scheme://$host$request_uri";
+                      };
+                    }
+                  else
+                    { }
+                );
           }
         )
       ) config.soph.microvm.nginx.virtualHosts;

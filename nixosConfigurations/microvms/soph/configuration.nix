@@ -6,7 +6,6 @@
 
     nginx.enable = true;
   };
-  microvm.hotplugMem = 4096;
   microvm.vcpu = 4;
 
   networking.hostName = "soph";

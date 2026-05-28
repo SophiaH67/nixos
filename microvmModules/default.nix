@@ -14,6 +14,11 @@
     type = lib.types.number;
     description = "Soph MicroVM C-id";
   };
+  options.soph.microvm.storage = lib.mkOption {
+    type = lib.types.number;
+    description = "Soph MicroVM Storage (MB)";
+    default = 1024;
+  };
 
   config = lib.mkIf config.soph.microvm.enable {
     # -=-=-=- Networking -=-=-=-
@@ -33,6 +38,7 @@
         ${lib.getExe' pkgs.iproute2 "ip"} link set dev '${interface.id}' master 'br0'
       '') (config.microvm.interfaces or [ ])
     );
+    microvm.registerWithMachined = true;
 
     # -=-=-=- Login -=-=-=-
     services.openssh.enable = true;
@@ -48,6 +54,7 @@
       {
         source = "/nix/store";
         mountPoint = "/nix/.ro-store";
+        readOnly = true;
         tag = "ro-store";
         proto = "virtiofs";
       }
@@ -56,7 +63,7 @@
       {
         image = "/persist/${config.networking.hostName}-persist.qcow2";
         mountPoint = "/persist";
-        size = lib.mkDefault 1024;
+        size = config.soph.microvm.storage;
         imageType = "qcow2";
       }
     ];
@@ -90,7 +97,7 @@
         ];
       };
       defaultGateway6 = {
-        address = "fe80::62b5:8dff:fe35:2b08";
+        address = "fe80::6f4:1cff:febd:55bb";
         interface = "eth0";
       };
       defaultGateway = {
@@ -98,8 +105,6 @@
         interface = "eth0";
       };
     };
-
-    # -=-=-=- Microvm.nix misc -=-=-=-
-    microvm.hotplugMem = lib.mkDefault 2048;
+    systemd.network.networks."40-eth0".networkConfig.IPv6AcceptRA = false;
   };
 }

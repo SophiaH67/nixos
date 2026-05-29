@@ -49,6 +49,10 @@
             url = "https://codeberg.org/small-hack/open-slopware";
           }
           {
+            name = "S-Bahn München Status";
+            url = "https://bsky.app/profile/s-bahn-muenchen.de";
+          }
+          {
             name = "Fahrgastrechte";
             url = "https://int.bahn.de/en/buchung/fahrgastrechte?einstiegtyp=BC100";
           }

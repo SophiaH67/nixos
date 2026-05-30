@@ -27,7 +27,7 @@
         "sonarr.roboco.dev" = {
           locations = {
             "/" = {
-              return = "200 'Harooobooooo~'";
+              proxyPass = "http://127.0.0.1:8989";
             };
           };
         };
@@ -35,7 +35,7 @@
         "radarr.roboco.dev" = {
           locations = {
             "/" = {
-              return = "200 'Harooobooooo~'";
+              proxyPass = "http://127.0.0.1:7878";
             };
           };
         };
@@ -58,7 +58,10 @@
     description = "Run docker compose up with a compose file";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/qbittorrent/docker-compose.yml up -d";
+      ExecStart = pkgs.writeShellScriptBin "docker-compose-up" ''
+        ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/qbittorrent/docker-compose.yml up -d
+        ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/arr/docker-compose.yml up -d
+      '';
       RemainAfterExit = "yes";
     };
     wantedBy = [ "multi-user.target" ];
@@ -68,7 +71,15 @@
     {
       source = "/Fuwawa/config/docker-compose/qbittorrent";
       mountPoint = "/Fuwawa/config/docker-compose/qbittorrent";
+      readOnly = true;
       tag = "config-qbittorrent";
+      proto = "virtiofs";
+    }
+    {
+      source = "/Fuwawa/config/docker-compose/arr";
+      mountPoint = "/Fuwawa/config/docker-compose/arr";
+      readOnly = true;
+      tag = "config-arr";
       proto = "virtiofs";
     }
 
@@ -80,6 +91,24 @@
       proto = "virtiofs";
     }
     {
+      source = "/Fuwawa/appdata/sonarr";
+      mountPoint = "/Fuwawa/appdata/sonarr";
+      tag = "appdata-sonarr";
+      proto = "virtiofs";
+    }
+    {
+      source = "/Fuwawa/appdata/radarr";
+      mountPoint = "/Fuwawa/appdata/radarr";
+      tag = "appdata-radarr";
+      proto = "virtiofs";
+    }
+    {
+      source = "/Fuwawa/appdata/lidarr";
+      mountPoint = "/Fuwawa/appdata/lidarr";
+      tag = "appdata-lidarr";
+      proto = "virtiofs";
+    }
+    {
       source = "/Fuwawa/appdata/qbit2";
       mountPoint = "/Fuwawa/appdata/qbit2";
       tag = "appdata-qbit2";
@@ -87,16 +116,16 @@
     }
 
     {
-      source = "/Fuwawa/media/torrents";
-      mountPoint = "/Fuwawa/media/torrents";
+      source = "/Fuwawa/media";
+      mountPoint = "/Fuwawa/media";
       tag = "media-torrents";
       proto = "virtiofs";
     }
     {
-      source = "/mnt/user/media/torrents";
-      mountPoint = "/mnt/user/media/torrents";
+      source = "/mnt/user/media";
+      mountPoint = "/mnt/user/media";
       readOnly = true;
-      tag = "user-media-torrents";
+      tag = "user-media";
       proto = "virtiofs";
     }
   ];

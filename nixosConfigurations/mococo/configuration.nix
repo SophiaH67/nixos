@@ -110,7 +110,7 @@
   services.snowflake-proxy.enable = true;
 
   services.matrix-tuwunel = {
-    enable = true;
+    enable = false;
     settings = {
       global = {
         max_request_size = 1024 * 1024 * 1024; # 1 GiB

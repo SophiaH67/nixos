@@ -46,7 +46,10 @@
 
     users.users.root = {
       hashedPassword = "$y$j9T$eOhLDBsaxbTWjecwf4JsB/$rC35fLav.QiMeutzGxQlvmDNYC5NiXXZBkqi15qAOG0";
-      openssh.authorizedKeys.keyFiles = [ ../secrets/id_ed25519_sk.pub ];
+      openssh.authorizedKeys.keyFiles = [
+        ../secrets/id_ed25519_sk.pub
+        ../secrets/t2.id_ed25519_sk.pub
+      ];
     };
 
     # -=-=-=- Persistence -=-=-=-

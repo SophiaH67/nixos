@@ -58,7 +58,7 @@
     description = "Run docker compose up with a compose file";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = pkgs.writeShellScriptBin "docker-compose-up" ''
+      ExecStart = pkgs.writeShellScript "docker-compose-up" ''
         ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/qbittorrent/docker-compose.yml up -d
         ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/arr/docker-compose.yml up -d
       '';
@@ -126,7 +126,7 @@
       mountPoint = "/mnt/user/media";
       readOnly = true;
       tag = "user-media";
-      proto = "virtiofs";
+      proto = "9p";
     }
   ];
 }

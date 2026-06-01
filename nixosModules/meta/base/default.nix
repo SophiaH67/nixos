@@ -169,7 +169,9 @@ in
       sbctl
       usbutils
       binutils
+      openrsync
     ];
+    environment.defaultPackages = lib.mkForce [ ];
 
     # -=-=- Locale -=-=-
     console.keyMap = "us";

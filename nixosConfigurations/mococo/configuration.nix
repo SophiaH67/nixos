@@ -2,12 +2,19 @@
   lib,
   pkgs,
   self,
+  inputs,
   ...
 }:
 {
   imports = [
     ./backup.nix
     ./containers
+  ];
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      redis = inputs.nixpkgs-stable.legacyPackages.x86_64-linux.redis;
+    })
   ];
 
   soph.base.enable = true;

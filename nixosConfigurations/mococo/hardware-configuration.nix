@@ -86,7 +86,7 @@
 
   swapDevices = [
     {
-      device = "/dev/disk/by-id/ata-WDC_WDS500G2B0A_20439B442903-part1";
+      device = "/dev/disk/by-id/ata-WDC_WDS500G2B0A-00SM50_21410T453214-part3";
       randomEncryption.enable = true;
       options = [ "discard" ];
     }

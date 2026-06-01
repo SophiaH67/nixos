@@ -171,6 +171,7 @@ in
       usbutils
       binutils
       openrsync
+      waypipe
     ];
     environment.defaultPackages = lib.mkForce [ ];
 

@@ -13,7 +13,7 @@
 
   nixpkgs.overlays = [
     (final: prev: {
-      redis = inputs.nixpkgs-stable.legacyPackages.x86_64-linux.redis;
+      redis = inputs.nixpkgs-master.legacyPackages.x86_64-linux.redis;
     })
   ];
 

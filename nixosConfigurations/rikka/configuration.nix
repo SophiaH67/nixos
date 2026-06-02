@@ -118,4 +118,6 @@
   soph.base.enable = true;
 
   home-manager.users.sophia.soph.dev-vr.enable = true;
+
+  networking.useNetworkd = true;
 }

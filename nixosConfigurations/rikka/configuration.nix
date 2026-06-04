@@ -45,7 +45,7 @@
   networking.extraHosts = ''
     127.0.0.1     fritz.box
     # Generated from asking 172.18.0.1 on an ice
-    10.101.64.121 login.wifionice.de
+    100.64.1.2 login.wifionice.de
     172.18.1.110  iceportal.de
     172.18.1.110  zugportal.de
     172.18.1.110  www.iceportal.de
@@ -83,7 +83,7 @@
 
           ${lib.getExe pkgs.curlWithGnuTls} --connect-to railnet.oebb.at:443:172.19.5.2:443 'https://railnet.oebb.at/en/connecttoweb' -H 'Content-Type: application/x-www-form-urlencoded' -H 'Origin: https://railnet.oebb.at' --data-raw '_token=SVlTuLVs9GQmlQW7xfg0w9OqsRKLyWqYSgndjx63&_ceid=1245&checkit=on&form_type=registration'
         elif [ "$WIFI_NAME" == "WIFIonICE" ]; then
-          ${lib.getExe pkgs.curlWithGnuTls} https://login.wifionice.de/cna/logon -H 'Content-type: application/json' --data-raw '{}'
+          ${lib.getExe pkgs.curlWithGnuTls} https://login.wifionice.de/auth_register_online -H 'Content-Type: application/x-www-form-urlencoded' --data-raw 'enc_url=&tncs=true'
         else
           logger "Connected to \"$WIFI_NAME\", not any db wifi. Ignoring..."
         fi

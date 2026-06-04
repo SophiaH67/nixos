@@ -52,6 +52,7 @@
     172.18.1.100 filme-serien.iceportal.de
     172.18.1.100 api.filme-serien.iceportal.de
     172.18.1.100 assets.filme-serien.iceportal.de
+    10.1.0.2 wifi.sncf
   '';
 
   networking.networkmanager.dispatcherScripts = [
@@ -82,6 +83,9 @@
           logger "ÖBB WiFi detected. Asking politely in Austrian!"
 
           ${lib.getExe pkgs.curlWithGnuTls} --connect-to railnet.oebb.at:443:172.19.5.2:443 'https://railnet.oebb.at/en/connecttoweb' -H 'Content-Type: application/x-www-form-urlencoded' -H 'Origin: https://railnet.oebb.at' --data-raw '_token=SVlTuLVs9GQmlQW7xfg0w9OqsRKLyWqYSgndjx63&_ceid=1245&checkit=on&form_type=registration'
+        elif [ "$WIFI_NAME" == "_SNCF_WIFI_INOUI" ]; then
+          logger "Smelling stinky bread; bypassing..."
+          ${lib.getExe pkgs.curlWithGnuTls} 'https://wifi.sncf/router/api/connection/activate/auto' -H 'content-type: application/json' --data-raw '{"without21NetConnection":false}'
         elif [ "$WIFI_NAME" == "WIFIonICE" ]; then
           ${lib.getExe pkgs.curlWithGnuTls} https://login.wifionice.de/auth_register_online -H 'Content-Type: application/x-www-form-urlencoded' --data-raw 'enc_url=&tncs=true'
         else

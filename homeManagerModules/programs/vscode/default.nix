@@ -77,6 +77,7 @@
             rust-lang.rust-analyzer
             golang.go
             ms-python.debugpy
+            zxh404.vscode-proto3
           ]
           ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
             {

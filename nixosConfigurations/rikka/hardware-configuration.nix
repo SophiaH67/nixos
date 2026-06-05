@@ -14,6 +14,7 @@
   ];
 
   networking.networkmanager.enable = true;
+  systemd.services.systemd-networkd-wait-online.enable = lib.mkForce false;
   systemd.services.NetworkManager-wait-online.enable = false;
 
   boot.initrd.availableKernelModules = [

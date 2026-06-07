@@ -237,6 +237,10 @@
                   url = "https://archive.org/download/GeorgeOrwells1984/1984_djvu.txt";
                   sha256 = "sha256-9R1PTa8yDtkfH+4rU5BF62ee73irhd3VYX1QB5KU+ZU=";
                 })
+                (builtins.fetchurl {
+                  url = "https://archive.org/download/Eromangasenseipdfvol1/Ero%20Manga%20Sensei%20Vol%2001_djvu.txt";
+                  sha256 = "sha256-9R1PTa8yatkfH+4rU5BF62ee73irhd3VYX1QB5KU+ZU=";
+                })
               ];
               "wordlists" = [
                 (builtins.fetchurl {

@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   ...
 }:
@@ -236,11 +237,14 @@
                   url = "https://archive.org/download/GeorgeOrwells1984/1984_djvu.txt";
                   sha256 = "sha256-9R1PTa8yDtkfH+4rU5BF62ee73irhd3VYX1QB5KU+ZU=";
                 })
-                (builtins.fetchurl {
-                  url = "https://archive.org/download/Eromangasenseipdfvol1/Ero%20Manga%20Sensei%20Vol%2001_djvu.txt";
-                  name = "eromanga-vol01.txt";
-                  sha256 = "sha256-y0yFzyGCG9WhZO25scIc/djklGc7qLXHFDgF39QdWQw=";
-                })
+                (pkgs.runCommand "eromanga-sensei-filtered.txt" {
+                  src = builtins.fetchurl {
+                    url = "https://archive.org/download/Eromangasenseipdfvol1/Ero%20Manga%20Sensei%20Vol%2001_djvu.txt";
+                    name = "eromanga-vol01.txt";
+                    sha256 = "sha256-y0yFzyGCG9WhZO25scIc/djklGc7qLXHFDgF39QdWQw=";
+                  };
+                  nativeBuildInputs = with pkgs; [ gnugrep ];
+                } ''cat $src | grep -v Page | grep -v ■ | grep -v 2013 | grep -v "Volume 01" | grep "\S" > $out'')
               ];
               "wordlists" = [
                 (builtins.fetchurl {

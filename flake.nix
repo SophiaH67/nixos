@@ -59,6 +59,11 @@
 
     microvm.url = "github:microvm-nix/microvm.nix";
     microvm.inputs.nixpkgs.follows = "nixpkgs";
+
+    nixocaine.url = "git+https://git.madhouse-project.org/iocaine/nixocaine.git";
+
+    ai-robots-txt.url = "github:ai-robots-txt/ai.robots.txt";
+    ai-robots-txt.flake = false;
   };
 
   outputs =

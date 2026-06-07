@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  inputs,
   ...
 }:
 {
@@ -19,6 +20,8 @@
     default = null;
     description = "Only allow connections from private ips";
   };
+
+  imports = [ inputs.nixocaine.nixosModules.default ];
 
   config = lib.mkIf config.soph.microvm.nginx.enable {
     security.acme = {
@@ -176,5 +179,35 @@
       80
       443
     ];
+
+    services.iocaine = {
+      enable = true;
+      config = {
+        server.default = {
+          bind = "127.0.0.1:f";
+          mode = "http";
+          use.handler-from = "default";
+        };
+        handler.default = {
+          config = {
+            "ai-robots-txt-path" = "${inputs.ai-robots-txt}/robots.json";
+            sources = {
+              "training-corpus" = [
+                (builtins.fetchurl {
+                  url = "https://archive.org/download/GeorgeOrwells1984/1984_djvu.txt";
+                  sha256 = "sha256-9R1PTa8yDtkfH+4rU5BF62ee73irhd3VYX1QB5KU+ZU=";
+                })
+              ];
+              "wordlists" = [
+                (builtins.fetchurl {
+                  url = "https://git.savannah.gnu.org/cgit/miscfiles.git/plain/web2";
+                  sha256 = "sha256-KSmJWrP+x4xpY+vly7NJP+T8nhHroJWlInh7ivxTqGM=";
+                })
+              ];
+            };
+          };
+        };
+      };
+    };
   };
 }

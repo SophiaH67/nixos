@@ -67,6 +67,7 @@
         "public-ingress",
         "emir-zwei",
         "system-email",
-        "roboco"
+        "roboco",
+        "nginx"
     ]
 }

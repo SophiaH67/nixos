@@ -91,16 +91,15 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
-      appendConfig = ''
-        recursive_error_pages on
-      '';
-
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
         (lib.attrsets.recursiveUpdate
           (lib.attrsets.recursiveUpdate {
             enableACME = true;
             forceSSL = true;
+            extraConfig = ''
+              recursive_error_pages on
+            '';
           } vhostConfig)
           {
             locations =

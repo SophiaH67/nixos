@@ -239,7 +239,8 @@
                 })
                 (builtins.fetchurl {
                   url = "https://archive.org/download/Eromangasenseipdfvol1/Ero%20Manga%20Sensei%20Vol%2001_djvu.txt";
-                  sha256 = "sha256-9R1PTa8yatkfH+4rU5BF62ee73irhd3VYX1QB5KU+ZU=";
+                  name = "eromanga-vol01.txt";
+                  sha256 = "sha256-y0yFzyGCG9WhZO25scIc/djklGc7qLXHFDgF39QdWQw=";
                 })
               ];
               "wordlists" = [

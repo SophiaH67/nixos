@@ -224,7 +224,7 @@
       enable = true;
       config = {
         server.default = {
-          bind = "127.0.0.1:f";
+          bind = "127.0.0.1:42069";
           mode = "http";
           use.handler-from = "default";
         };

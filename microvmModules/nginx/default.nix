@@ -91,6 +91,10 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
+      appendConfig = ''
+        recursive_error_pages on
+      '';
+
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
         (lib.attrsets.recursiveUpdate
@@ -101,74 +105,110 @@
           {
             locations =
               lib.attrsets.recursiveUpdate
-                (lib.mapAttrs (
-                  nameName: locationConfig:
-                  (lib.attrsets.recursiveUpdate locationConfig {
-                    extraConfig = lib.mkIf config.soph.microvm.nginx.private (
-                      ''
-                        allow 2a02:810d:6f87:5964::/64;
-                        deny all;
-                      ''
-                      + (
-                        if (config.soph.microvm.nginx.privateClientId != null) then
-                          ''
-                            # https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx?_highlight=ng#configuring-for-use-with-the-nginx-auth_request-directive
-                            auth_request /oauth2/auth;
-                            error_page 401 = @oauth2_signin;
+                (lib.attrsets.recursiveUpdate
+                  (builtins.listToAttrs (
+                    map (
+                      locationName:
+                      let
+                        locationConfig = vhostConfig.locations.${locationName};
+                      in
+                      {
+                        name = "@fallback-${builtins.hashString "sha1" name}";
+                        value = (
+                          lib.attrsets.recursiveUpdate locationConfig {
+                            extraConfig =
+                              ""
+                              + (
+                                if config.soph.microvm.nginx.private then
+                                  (
+                                    ''
+                                      allow 2a02:810d:6f87:5964::/64;
+                                      deny all;
+                                    ''
+                                    + (
+                                      if (config.soph.microvm.nginx.privateClientId != null) then
+                                        ''
+                                          # https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx?_highlight=ng#configuring-for-use-with-the-nginx-auth_request-directive
+                                          auth_request /oauth2/auth;
+                                          error_page 401 = @oauth2_signin;
 
-                            auth_request_set $auth_cookie $upstream_http_set_cookie;
-                            add_header Set-Cookie $auth_cookie;
+                                          auth_request_set $auth_cookie $upstream_http_set_cookie;
+                                          add_header Set-Cookie $auth_cookie;
 
-                            auth_request_set $auth_cookie_name_upstream_1 $upstream_cookie_auth_cookie_name_1;
+                                          auth_request_set $auth_cookie_name_upstream_1 $upstream_cookie_auth_cookie_name_1;
 
-                            if ($auth_cookie ~* "(; .*)") {
-                              set $auth_cookie_name_0 $auth_cookie;
-                              set $auth_cookie_name_1 "auth_cookie_name_1=$auth_cookie_name_upstream_1$1";
-                            }
+                                          if ($auth_cookie ~* "(; .*)") {
+                                            set $auth_cookie_name_0 $auth_cookie;
+                                            set $auth_cookie_name_1 "auth_cookie_name_1=$auth_cookie_name_upstream_1$1";
+                                          }
 
-                            # Send both Set-Cookie headers now if there was a second part
-                            if ($auth_cookie_name_upstream_1) {
-                              add_header Set-Cookie $auth_cookie_name_0;
-                              add_header Set-Cookie $auth_cookie_name_1;
-                            }
-                          ''
-                        else
-                          ""
-                      )
-                    );
-                  })
-                ) vhostConfig.locations)
+                                          # Send both Set-Cookie headers now if there was a second part
+                                          if ($auth_cookie_name_upstream_1) {
+                                            add_header Set-Cookie $auth_cookie_name_0;
+                                            add_header Set-Cookie $auth_cookie_name_1;
+                                          }
+                                        ''
+                                      else
+                                        ""
+                                    )
+                                  )
+                                else
+                                  ""
+                              );
+                          }
+                        );
+                      }
+                    ) (builtins.attrNames vhostConfig.locations)
+                  ))
+                  (
+                    if (config.soph.microvm.nginx.privateClientId != null) then
+                      {
+                        "/oauth2/" = {
+                          proxyPass = "http://127.0.0.1:4180";
+                          extraConfig = ''
+                            allow 2a02:810d:6f87:5964::/64;
+                            deny all;
+
+                            proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+                          '';
+                        };
+
+                        "/oauth2/auth" = {
+                          proxyPass = "http://127.0.0.1:4180";
+                          extraConfig = ''
+                            allow 2a02:810d:6f87:5964::/64;
+                            deny all;
+
+                            proxy_set_header X-Forwarded-Uri  $request_uri;
+                            proxy_set_header Content-Length   "";
+                            proxy_pass_request_body           off;
+                          '';
+                        };
+
+                        "@oauth2_signin" = {
+                          return = "302 /oauth2/sign_in?rd=$scheme://$host$request_uri";
+                        };
+                      }
+                    else
+                      { }
+                  )
+                )
                 (
-                  if (config.soph.microvm.nginx.privateClientId != null) then
-                    {
-                      "/oauth2/" = {
-                        proxyPass = "http://127.0.0.1:4180";
+                  builtins.listToAttrs (
+                    map (locationName: {
+                      name = locationName;
+                      value = {
                         extraConfig = ''
-                          allow 2a02:810d:6f87:5964::/64;
-                          deny all;
+                          proxy_cache off;
+                          proxy_intercept_errors on;
+                          proxy_set_header Host $host;
+                          proxy_pass $upstream_location;
 
-                          proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+                          error_page 421 = ${"@fallback-${builtins.hashString "sha1" name}"};
                         '';
                       };
-
-                      "/oauth2/auth" = {
-                        proxyPass = "http://127.0.0.1:4180";
-                        extraConfig = ''
-                          allow 2a02:810d:6f87:5964::/64;
-                          deny all;
-
-                          proxy_set_header X-Forwarded-Uri  $request_uri;
-                          proxy_set_header Content-Length   "";
-                          proxy_pass_request_body           off;
-                        '';
-                      };
-
-                      "@oauth2_signin" = {
-                        return = "302 /oauth2/sign_in?rd=$scheme://$host$request_uri";
-                      };
-                    }
-                  else
-                    { }
+                    }) (builtins.attrNames vhostConfig.locations)
+                  )
                 );
           }
         )

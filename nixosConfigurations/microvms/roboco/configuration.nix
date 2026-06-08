@@ -43,7 +43,7 @@
         "roboco.dev" = {
           locations = {
             "/" = {
-              return = "200 'Harooobooooo~'";
+              proxyPass = "http://127.0.0.1:9999";
             };
           };
         };

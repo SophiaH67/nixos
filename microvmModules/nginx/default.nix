@@ -100,7 +100,16 @@
             forceSSL = true;
             extraConfig = ''
               recursive_error_pages on
-            '';
+            ''
+            + (lib.strings.join "\n" (
+              map (locationName: ''
+                map $request_method $upstream_location_${builtins.hashString "sha1" locationName} {
+                  GET      http://127.0.0.1:42069;
+                  HEAD     http://127.0.0.1:42069;
+                  default  ${vhostConfig.locations.${locationName}.proxyPass};
+                }
+              '') (builtins.attrNames vhostConfig.locations)
+            ));
           }
           {
             locations =
@@ -113,7 +122,7 @@
                         locationConfig = vhostConfig.locations.${locationName};
                       in
                       {
-                        name = "@fallback-${builtins.hashString "sha1" name}";
+                        name = "@fallback-${builtins.hashString "sha1" locationName}";
                         value = (
                           lib.attrsets.recursiveUpdate locationConfig {
                             extraConfig =
@@ -199,18 +208,12 @@
                       name = locationName;
                       value = {
                         extraConfig = ''
-                          map $request_method $upstream_location {
-                            GET      http://127.0.0.1:42069;
-                            HEAD     http://127.0.0.1:42069;
-                            default  ${vhostConfig.locations.${locationName}.proxyPass};
-                          }
-
                           proxy_cache off;
                           proxy_intercept_errors on;
                           proxy_set_header Host $host;
-                          proxy_pass $upstream_location;
+                          proxy_pass $upstream_location_${builtins.hashString "sha1" locationName};
 
-                          error_page 421 = ${"@fallback-${builtins.hashString "sha1" name}"};
+                          error_page 421 = @fallback-${builtins.hashString "sha1" locationName};
                         '';
                       };
                     }) (builtins.attrNames vhostConfig.locations)

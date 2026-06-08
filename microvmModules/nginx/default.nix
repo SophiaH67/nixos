@@ -92,7 +92,7 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
-      prependConfig = lib.strings.join "\n" (
+      appendHttpConfig = lib.strings.join "\n" (
         map (
           vhostName:
           (lib.strings.join "\n" (

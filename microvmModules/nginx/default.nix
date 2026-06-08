@@ -116,7 +116,7 @@
             enableACME = true;
             forceSSL = true;
             extraConfig = ''
-              recursive_error_pages on
+              recursive_error_pages on;
             '';
           }
           {

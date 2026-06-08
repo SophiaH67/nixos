@@ -111,6 +111,12 @@
             sha256 = "sha256-x+hP/iCoVv8LdqO2o+mFNWNPzHcQsZXURNgxh9gUxMs=";
             version = "13.6.18";
           })
+          # User-Agent Switcher and Manager
+          (createChromiumExtension {
+            id = "bhchdcejhohfmigjafbampogmaanbfkg";
+            sha256 = "sha256-oKSxB1tJLYHWOEvRFq9+apmWkQ+dZGsng31q/RNoUIg=";
+            version = "0.6.7";
+          })
         ];
     };
   };

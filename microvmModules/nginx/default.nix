@@ -92,7 +92,9 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
-      appendHttpConfig = lib.strings.join "\n" (
+      appendHttpConfig = ''
+        variables_hash_bucket_size 512;
+        '' +  (lib.strings.join "\n" (
         map (
           vhostName:
           (lib.strings.join "\n" (
@@ -107,7 +109,7 @@
             '') (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)
           ))
         ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts)
-      );
+      ));
 
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:

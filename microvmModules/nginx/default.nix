@@ -95,13 +95,13 @@
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
         (lib.attrsets.recursiveUpdate
-          (lib.attrsets.recursiveUpdate {
+          {
             enableACME = true;
             forceSSL = true;
             extraConfig = ''
               recursive_error_pages on
             '';
-          } vhostConfig)
+          }
           {
             locations =
               lib.attrsets.recursiveUpdate
@@ -199,6 +199,12 @@
                       name = locationName;
                       value = {
                         extraConfig = ''
+                          map $request_method $upstream_location {
+                            GET      http://127.0.0.1:42069;
+                            HEAD     http://127.0.0.1:42069;
+                            default  ${vhostConfig.locations.${locationName}.proxyPass};
+                          }
+
                           proxy_cache off;
                           proxy_intercept_errors on;
                           proxy_set_header Host $host;

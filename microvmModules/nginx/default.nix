@@ -92,6 +92,23 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
 
+      prependConfig = lib.strings.join "\n" (
+        map (
+          vhostName:
+          (lib.strings.join "\n" (
+            map (locationName: ''
+              map $request_method $upstream_location_${builtins.hashString "sha1" (vhostName + locationName)} {
+                GET      http://127.0.0.1:42069;
+                HEAD     http://127.0.0.1:42069;
+                default  ${
+                  config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${locationName}.proxyPass
+                };
+              }
+            '') (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)
+          ))
+        ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts)
+      );
+
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
         (lib.attrsets.recursiveUpdate
@@ -100,16 +117,7 @@
             forceSSL = true;
             extraConfig = ''
               recursive_error_pages on
-            ''
-            + (lib.strings.join "\n" (
-              map (locationName: ''
-                map $request_method $upstream_location_${builtins.hashString "sha1" locationName} {
-                  GET      http://127.0.0.1:42069;
-                  HEAD     http://127.0.0.1:42069;
-                  default  ${vhostConfig.locations.${locationName}.proxyPass};
-                }
-              '') (builtins.attrNames vhostConfig.locations)
-            ));
+            '';
           }
           {
             locations =
@@ -211,7 +219,7 @@
                           proxy_cache off;
                           proxy_intercept_errors on;
                           proxy_set_header Host $host;
-                          proxy_pass $upstream_location_${builtins.hashString "sha1" locationName};
+                          proxy_pass $upstream_location_${builtins.hashString "sha1" (name + locationName)};
 
                           error_page 421 = @fallback-${builtins.hashString "sha1" locationName};
                         '';

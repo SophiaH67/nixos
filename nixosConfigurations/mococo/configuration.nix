@@ -231,5 +231,9 @@
     microvm-roboco = {
       evaluatedConfig = self.nixosConfigurations.microvm-roboco;
     };
+
+    microvm-stats-soph-zip = {
+      evaluatedConfig = self.nixosConfigurations.microvm-stats-soph-zip;
+    };
   };
 }

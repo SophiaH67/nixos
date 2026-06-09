@@ -94,7 +94,8 @@
 
       appendHttpConfig = ''
         variables_hash_bucket_size 512;
-        '' +  (lib.strings.join "\n" (
+      ''
+      + (lib.strings.join "\n" (
         map (
           vhostName:
           (lib.strings.join "\n" (

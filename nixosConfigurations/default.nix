@@ -173,15 +173,15 @@ in
     ++ baseModules;
   };
 
-  microvm-roboco = mkMicrovm ./microvms/roboco/configuration.nix;
+  microvm-roboco = mkMicrovm ./microvms/roboco.dev/configuration.nix;
 
   microvm-rina = mkMicrovm ./microvms/rina/configuration.nix;
 
   microvm-moshimoshi = mkMicrovm ./microvms/moshimoshi/configuration.nix;
 
-  microvm-public-ingress = mkMicrovm ./microvms/public-ingress/configuration.nix;
+  microvm-public-ingress = mkMicrovm ./microvms/sophiah.gay/configuration.nix;
 
-  microvm-soph = mkMicrovm ./microvms/soph/configuration.nix;
+  microvm-soph = mkMicrovm ./microvms/soph.zip/configuration.nix;
 
   microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = mkMicrovm ./microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix;
 }

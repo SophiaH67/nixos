@@ -1,5 +1,8 @@
 { self, config, ... }:
 {
+  networking.hostName = "stats";
+  networking.domain = "soph.zip";
+
   soph.microvm = {
     enable = true;
     cid = 23;
@@ -19,9 +22,6 @@
       };
     };
   };
-
-  networking.hostName = "stats";
-  networking.domain = "soph.zip";
 
   services.prometheus = {
     enable = true;

@@ -27,7 +27,7 @@
         last-opened-database = "file:///home/sophia/KeePassXC/Sophwords.kdbx";
         last-opened-list = [ "file:///home/sophia/KeePassXC/Sophwords.kdbx" ];
         remember-composite-key = false;
-        save-automatically = true;
+        save-automatically = false;
       };
     };
 

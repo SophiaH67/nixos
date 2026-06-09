@@ -21,6 +21,11 @@
     default = null;
     description = "Only allow connections from private ips";
   };
+  options.soph.microvm.nginx.iocaine.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Enable iocaine";
+  };
 
   imports = [ inputs.nixocaine.nixosModules.default ];
 
@@ -95,22 +100,27 @@
       appendHttpConfig = ''
         variables_hash_bucket_size 512;
       ''
-      + (lib.strings.join "\n" (
-        map (
-          vhostName:
+      + (
+        if config.soph.microvm.nginx.iocaine.enable then
           (lib.strings.join "\n" (
-            map (locationName: ''
-              map $request_method $upstream_location_${builtins.hashString "sha1" (vhostName + locationName)} {
-                GET      http://127.0.0.1:42069;
-                HEAD     http://127.0.0.1:42069;
-                default  ${
-                  config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${locationName}.proxyPass
-                };
-              }
-            '') (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)
+            map (
+              vhostName:
+              (lib.strings.join "\n" (
+                map (locationName: ''
+                  map $request_method $upstream_location_${builtins.hashString "sha1" (vhostName + locationName)} {
+                    GET      http://127.0.0.1:42069;
+                    HEAD     http://127.0.0.1:42069;
+                    default  ${
+                      config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${locationName}.proxyPass
+                    };
+                  }
+                '') (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)
+              ))
+            ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts)
           ))
-        ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts)
-      ));
+        else
+          ""
+      );
 
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
@@ -133,7 +143,11 @@
                         locationConfig = vhostConfig.locations.${locationName};
                       in
                       {
-                        name = "@fallback-${builtins.hashString "sha1" locationName}";
+                        name =
+                          if config.soph.microvm.nginx.iocaine.enable then
+                            "@fallback-${builtins.hashString "sha1" locationName}"
+                          else
+                            locationName;
                         value = (
                           lib.attrsets.recursiveUpdate locationConfig {
                             extraConfig =
@@ -214,21 +228,24 @@
                   )
                 )
                 (
-                  builtins.listToAttrs (
-                    map (locationName: {
-                      name = locationName;
-                      value = {
-                        extraConfig = ''
-                          proxy_cache off;
-                          proxy_intercept_errors on;
-                          proxy_set_header Host $host;
-                          proxy_pass $upstream_location_${builtins.hashString "sha1" (name + locationName)};
+                  if config.soph.microvm.nginx.iocaine.enable then
+                    (builtins.listToAttrs (
+                      map (locationName: {
+                        name = locationName;
+                        value = {
+                          extraConfig = ''
+                            proxy_cache off;
+                            proxy_intercept_errors on;
+                            proxy_set_header Host $host;
+                            proxy_pass $upstream_location_${builtins.hashString "sha1" (name + locationName)};
 
-                          error_page 421 = @fallback-${builtins.hashString "sha1" locationName};
-                        '';
-                      };
-                    }) (builtins.attrNames vhostConfig.locations)
-                  )
+                            error_page 421 = @fallback-${builtins.hashString "sha1" locationName};
+                          '';
+                        };
+                      }) (builtins.attrNames vhostConfig.locations)
+                    ))
+                  else
+                    { }
                 );
           }
         )
@@ -241,7 +258,7 @@
     ];
 
     services.iocaine = {
-      enable = true;
+      enable = config.soph.microvm.nginx.iocaine.enable;
       config = {
         server.default = {
           bind = "127.0.0.1:42069";

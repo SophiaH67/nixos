@@ -1,4 +1,4 @@
-{
+rec {
   # Device host keys
   rikka = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFOHVN3nsJvlslN8PfU7A3ebu0+XA7Djuqrbgw6dP0t/";
   ayumu = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA6LJmt81a+56iVbbBYiteX5qUE8Ha43gSnx1oOQH8c+";
@@ -11,4 +11,7 @@
   emir-zwei = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdm/2geT7+PxYUSQeiOLGpchxaihM5Bxu88QKLZVoZT";
 
   microvm-roboco = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILVYgBYH+2s0d+vQ5piUEASTr3KCUNis0i4FCusH+ZUA";
+  microvm-stats-soph-zip = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnhijlC8zOJ4Juok/QCImhpXuMlCqlEDflkCkhSFUEA";
+
+  stats = microvm-stats-soph-zip;
 }

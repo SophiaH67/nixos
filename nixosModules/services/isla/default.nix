@@ -22,6 +22,10 @@ in
     default = builtins.pathExists ../../../secrets/isla-${config.networking.hostName}-wgpriv.age;
     description = "Enable Isla. Defaults to yes if a private key was found for this host";
   };
+  options.sophices.isla.ip = lib.mkOption {
+    type = lib.types.str;
+    default = (mkIp config.networking.hostName);
+  };
 
   config = lib.mkIf config.sophices.isla.enable {
     age.secrets."isla-${config.networking.hostName}-wgpriv" = {
@@ -49,7 +53,7 @@ in
         mtu = 1280;
         dynamicEndpointRefreshSeconds = 300;
         ips = [
-          "${(mkIp config.networking.hostName)}/128"
+          "${(config.sophices.isla.ip)}/128"
         ];
         privateKeyFile = config.age.secrets."isla-${config.networking.hostName}-wgpriv".path;
         type = "amneziawg";
@@ -87,7 +91,7 @@ in
       local-zone = ''"isla." static'';
       local-data = map (peer: ''"${peer}.isla. AAAA ${mkIp peer}"'') peers;
       server = {
-        interface = [ (mkIp config.networking.hostName) ];
+        interface = [ config.sophices.isla.ip ];
         access-control = map (peer: "${mkIp peer}/128 allow") peers;
       };
     };

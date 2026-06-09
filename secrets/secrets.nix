@@ -108,8 +108,15 @@ with deviceKeys;
   "isla-schwi-wgpriv.age".publicKeys = [ schwi ];
   "isla-emir-eins-wgpriv.age".publicKeys = [ emir-eins ];
   "isla-emir-zwei-wgpriv.age".publicKeys = [ emir-zwei ];
+  "isla-stats-wgpriv.age".publicKeys = [ microvm-stats-soph-zip ];
 
   # Microvm
   "microvm-77b20d53-938b-4de2-99df-2bd2bd63d751-oauth2keyfile.age".publicKeys = [ microvm-roboco ];
   "microvm-77b20d53-938b-4de2-99df-2bd2bd63d751-cookiesecret.age".publicKeys = [ microvm-roboco ];
+  "microvm-49755caf-2105-4e02-b4b3-73208447522f-oauth2keyfile.age".publicKeys = [
+    microvm-stats-soph-zip
+  ];
+  "microvm-49755caf-2105-4e02-b4b3-73208447522f-cookiesecret.age".publicKeys = [
+    microvm-stats-soph-zip
+  ];
 }

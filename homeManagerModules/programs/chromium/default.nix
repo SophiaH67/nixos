@@ -117,6 +117,12 @@
             sha256 = "sha256-oKSxB1tJLYHWOEvRFq9+apmWkQ+dZGsng31q/RNoUIg=";
             version = "0.6.7";
           })
+          # Shinigami Eyes
+          (createChromiumExtension {
+            id = "ijcpiojgefnkmcadacmacogglhjdjphj";
+            sha256 = "sha256-/Bz+SpCNM5gEMsSRyYe92CxH1amvSrRpvMZ0RyU8YFU=";
+            version = "1.0.38";
+          })
         ];
     };
   };

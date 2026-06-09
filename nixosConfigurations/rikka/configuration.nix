@@ -124,4 +124,6 @@
   home-manager.users.sophia.soph.dev-vr.enable = true;
 
   networking.useNetworkd = true;
+  systemd.services.systemd-networkd-wait-online.enable = lib.mkForce false;
+  systemd.services.NetworkManager-wait-online.enable = false;
 }

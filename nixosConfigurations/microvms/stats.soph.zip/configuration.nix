@@ -15,6 +15,9 @@
       virtualHosts = {
         "stats.soph.zip" = {
           locations = {
+            "/" = {
+              proxyPass = "http://localhost:${toString config.services.grafana.settings.server.http_port}";
+            };
             "/prometheus" = {
               proxyPass = "http://127.0.0.1:${toString config.services.prometheus.port}";
             };

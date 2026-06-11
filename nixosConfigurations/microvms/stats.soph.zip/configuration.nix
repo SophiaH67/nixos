@@ -9,6 +9,7 @@
 
     nginx = {
       enable = true;
+      private = true;
       privateClientId = "49755caf-2105-4e02-b4b3-73208447522f";
 
       virtualHosts = {

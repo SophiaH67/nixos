@@ -112,6 +112,7 @@
                     HEAD     http://127.0.0.1:42069;
                     default  ${
                       config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${locationName}.proxyPass
+                        or "http://127.0.0.1:42069"
                     };
                   }
                 '') (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)

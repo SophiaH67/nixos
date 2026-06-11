@@ -6,6 +6,7 @@
   soph.microvm = {
     enable = true;
     cid = 23;
+    varlibStorage = 8192;
 
     nginx = {
       enable = true;

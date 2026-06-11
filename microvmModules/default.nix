@@ -17,7 +17,12 @@
   options.soph.microvm.storage = lib.mkOption {
     type = lib.types.number;
     description = "Soph MicroVM Storage (MB)";
-    default = 1024;
+    default = 128;
+  };
+  options.soph.microvm.varlibStorage = lib.mkOption {
+    type = lib.types.number;
+    description = "Soph varLib MicroVM Storage (MB) (0 = disabled)";
+    default = 0;
   };
 
   config = lib.mkIf config.soph.microvm.enable {
@@ -73,8 +78,17 @@
         size = config.soph.microvm.storage;
         imageType = "qcow2";
       }
-    ];
+    ]
+    ++ lib.optional (config.soph.microvm.varlibStorage != 0) {
+      image = "/persist/${config.networking.hostName}-varlib.qcow2";
+      mountPoint = "/var/lib";
+      size = config.soph.microvm.varlibStorage;
+      imageType = "qcow2";
+    };
     fileSystems."/persist".neededForBoot = lib.mkForce true;
+    fileSystems."/var/lib".neededForBoot = lib.mkIf (config.soph.microvm.varlibStorage != 0) (
+      lib.mkForce true
+    );
     services.openssh.hostKeys = [
       {
         path = "/persist/etc/ssh/ssh_host_ed25519_key";

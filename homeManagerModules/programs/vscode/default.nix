@@ -25,6 +25,7 @@
           git.autofetch = true;
           git.replaceTagsWhenPull = true;
           git.autoStash = true;
+          git.blame.ignoreWhitespace = true;
           editor.cursorSmoothCaretAnimation = "on";
           files.autoSave = "afterDelay";
           terminal.integrated.enableMultiLinePasteWarning = false;
@@ -61,7 +62,7 @@
             yoavbls.pretty-ts-errors
             pkief.material-icon-theme
             esbenp.prettier-vscode
-            eamodio.gitlens
+            waderyan.gitblame
             jnoortheen.nix-ide
             llvm-vs-code-extensions.vscode-clangd
             llvm-vs-code-extensions.lldb-dap

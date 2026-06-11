@@ -119,4 +119,5 @@ with deviceKeys;
   "microvm-49755caf-2105-4e02-b4b3-73208447522f-cookiesecret.age".publicKeys = [
     microvm-stats-soph-zip
   ];
+  "stats-grafana-secret-key.age".publicKeys = [ microvm-stats-soph-zip ];
 }

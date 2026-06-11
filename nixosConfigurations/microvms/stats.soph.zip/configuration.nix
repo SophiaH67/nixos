@@ -63,14 +63,16 @@
     ];
   };
 
+  age.secrets."stats-grafana-secret-key" = {
+    file = ../../../secrets/stats-grafana-secret-key.age;
+    mode = "444";
+  };
+
+  age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".mode = "444";
+
   services.grafana = {
     enable = true;
     configurePostgres = true;
-    oauth = {
-      enable = true;
-      adminGroup = "grafana_admin";
-      userGroup = "grafana";
-    };
     settings = {
       "auth.generic_oauth" = {
         enabled = true;
@@ -92,17 +94,25 @@
         role_attribute_strict = true;
         scopes = "openid email groups profile";
         token_url = "https://xn--15qt0w.xn--55q89qy6p.com/api/oidc/token";
+
+      };
+      security = {
+        admin_password = "password"; # Since oauth-only login, shouldn't matter
+        secret_key = "$__file{${config.age.secrets."stats-grafana-secret-key".path}}";
       };
     };
 
-    datasources.settings.datasources = [
-      {
-        name = "Prometheus";
-        type = "prometheus";
-        url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
-        isDefault = true;
-        editable = false;
-      }
-    ];
+    provision = {
+      enable = true;
+      datasources.settings.datasources = [
+        {
+          name = "Prometheus";
+          type = "prometheus";
+          url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
+          isDefault = true;
+          editable = false;
+        }
+      ];
+    };
   };
 }

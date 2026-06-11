@@ -85,9 +85,16 @@
       size = config.soph.microvm.varlibStorage;
       imageType = "qcow2";
     };
-    fileSystems."/persist".neededForBoot = lib.mkForce true;
-    fileSystems."/var/lib".neededForBoot = lib.mkIf (config.soph.microvm.varlibStorage != 0) (
-      lib.mkForce true
+    fileSystems = {
+      "/persist".neededForBoot = lib.mkForce true;
+    }
+    // (
+      if (config.soph.microvm.varlibStorage != 0) then
+        {
+          "/var/lib".neededForBoot = lib.mkForce true;
+        }
+      else
+        { }
     );
     services.openssh.hostKeys = [
       {

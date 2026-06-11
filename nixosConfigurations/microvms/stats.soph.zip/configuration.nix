@@ -18,6 +18,7 @@
           locations = {
             "/" = {
               proxyPass = "http://localhost:${toString config.services.grafana.settings.server.http_port}";
+              proxyWebsockets = true;
             };
             "/prometheus" = {
               proxyPass = "http://127.0.0.1:${toString config.services.prometheus.port}";
@@ -58,6 +59,49 @@
                 ]) nodeExporterConfigurations);
             }
           ];
+      }
+    ];
+  };
+
+  services.grafana = {
+    enable = true;
+    configurePostgres = true;
+    oauth = {
+      enable = true;
+      adminGroup = "grafana_admin";
+      userGroup = "grafana";
+    };
+    settings = {
+      "auth.generic_oauth" = {
+        enabled = true;
+        allow_assign_grafana_admin = true;
+        allow_sign_up = true;
+        api_url = "https://xn--15qt0w.xn--55q89qy6p.com/api/oidc/userinfo";
+        auth_url = "https://xn--15qt0w.xn--55q89qy6p.com/authorize";
+        auto_login = true;
+        client_id = "77b20d53-938b-4de2-99df-2bd2bd63d751";
+        client_secret = "$__file{${
+          config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path
+        }}";
+        disable_login_form = true;
+        icon = "signin";
+        name = "公民身份识别系统";
+        oauth_allow_insecure_email_lookup = true;
+        use_refresh_token = true;
+        role_attribute_path = "contains(groups[*], 'grafana_admin') && 'GrafanaAdmin' || contains(groups[*], 'grafana') && 'Editor'";
+        role_attribute_strict = true;
+        scopes = "openid email groups profile";
+        token_url = "https://xn--15qt0w.xn--55q89qy6p.com/api/oidc/token";
+      };
+    };
+
+    datasources.settings.datasources = [
+      {
+        name = "Prometheus";
+        type = "prometheus";
+        url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
+        isDefault = true;
+        editable = false;
       }
     ];
   };

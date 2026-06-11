@@ -22,9 +22,7 @@
     "usb_storage"
     "sd_mod"
   ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+  boot.initrd.kernelModules = [ "kvm-intel" ];
   boot.kernelParams = [ "usbcore.autosuspend=-1" ];
 
   fileSystems."/" = {

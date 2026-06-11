@@ -10,11 +10,15 @@ let
   peers =
     let
       islaEnabled = builtins.filter (
-        name: self.nixosConfigurations.${name}.config.sophices.isla.enable or false
+        name: (self.nixosConfigurations.${name}.config.sophices.isla.enable or false)
       ) (builtins.attrNames self.nixosConfigurations);
     in
-    map (name: self.nixosConfigurations.${name}.config.networking.hostName) islaEnabled;
-  filteredPeers = builtins.filter (h: h != config.networking.hostName) peers;
+    map (name: {
+      hostName = self.nixosConfigurations.${name}.config.networking.hostName;
+      configName = name;
+    }) islaEnabled;
+  filteredPeers = builtins.filter (h: h.hostName != config.networking.hostName) peers;
+  peersHostnames = map (h: h.hostName) peers;
 in
 {
   options.sophices.isla.enable = lib.mkOption {
@@ -33,7 +37,9 @@ in
     };
 
     networking.search = [ "isla" ];
-    networking.nameservers = lib.mkIf config.soph.base.enable (lib.mkOrder 2000 (map mkIp peers));
+    networking.nameservers = lib.mkIf config.soph.base.enable (
+      lib.mkOrder 2000 (map mkIp peersHostnames)
+    );
 
     networking.firewall.allowedUDPPorts = [ config.networking.wireguard.interfaces.isla0.listenPort ];
     networking.firewall.interfaces.isla0 = {
@@ -41,7 +47,7 @@ in
         [ ] ++ config.services.openssh.ports ++ lib.optional config.services.unbound.enable 53;
       allowedUDPPorts = [ ] ++ lib.optional config.services.unbound.enable 53;
     };
-    services.fail2ban.ignoreIP = map mkIp peers;
+    services.fail2ban.ignoreIP = map mkIp peersHostnames;
 
     boot.extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
 
@@ -71,37 +77,33 @@ in
           H4 = 3373861210;
         };
         peers = map (peer: {
-          name = peer;
+          name = peer.hostName;
           allowedIPs = [
-            "${(mkIp peer)}/128"
+            "${(mkIp peer.hostName)}/128"
           ];
-          publicKey = builtins.readFile ../../../secrets/isla-${peer}-wgpub;
+          publicKey = builtins.readFile ../../../secrets/isla-${peer.hostName}-wgpub;
 
           endpoint =
             let
-              domainConfig = self.nixosConfigurations.${peer}.config.networking.domain or null;
+              domainConfig = self.nixosConfigurations.${peer.configName}.config.networking.domain or null;
               domain = if domainConfig == null then "dev.sophiah.gay" else domainConfig;
             in
-            "${peer}.${domain}:${toString config.networking.wireguard.interfaces.isla0.listenPort}";
+            "${peer.hostName}.${domain}:${toString config.networking.wireguard.interfaces.isla0.listenPort}";
         }) filteredPeers;
       };
     };
 
     services.unbound.settings = {
       local-zone = ''"isla." static'';
-      local-data = map (peer: ''"${peer}.isla. AAAA ${mkIp peer}"'') peers;
+      local-data = map (peer: ''"${peer}.isla. AAAA ${mkIp peer}"'') peersHostnames;
       server = {
         interface = [ config.sophices.isla.ip ];
-        access-control = map (peer: "${mkIp peer}/128 allow") peers;
+        access-control = map (peer: "${mkIp peer}/128 allow") peersHostnames;
       };
     };
 
     networking.extraHosts = lib.strings.concatStringsSep "\n" (
-      map (peer: "${mkIp peer} ${peer}.isla") peers
+      map (peer: "${mkIp peer} ${peer}.isla") peersHostnames
     );
-
-    users.groups.isla-sshable = { };
-
-    services.openssh.settings.AllowGroups = [ "isla-sshable" ];
   };
 }

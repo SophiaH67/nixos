@@ -28,9 +28,6 @@ in
     users.users.isla-builder = {
       isSystemUser = true;
       group = "isla-builder";
-      extraGroups = [
-        "isla-sshable"
-      ];
 
       useDefaultShell = true;
 

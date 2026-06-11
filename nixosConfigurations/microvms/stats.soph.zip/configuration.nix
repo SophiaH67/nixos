@@ -15,7 +15,7 @@
         "stats.soph.zip" = {
           locations = {
             "/prometheus" = {
-              proxyPass = "http://127.0.0.1:${toString config.services.prometheus.port}/";
+              proxyPass = "http://127.0.0.1:${toString config.services.prometheus.port}";
             };
           };
         };
@@ -26,6 +26,7 @@
   services.prometheus = {
     enable = true;
     globalConfig.scrape_interval = "10s";
+    webExternalUrl = "https://stats.soph.zip/prometheus/";
     scrapeConfigs = [
       {
         job_name = "node";

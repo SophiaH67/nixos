@@ -39,6 +39,10 @@
       '') (config.microvm.interfaces or [ ])
     );
     microvm.registerWithMachined = true;
+    networking.nameservers = [
+      "2620:fe::9"
+      "149.112.112.112"
+    ];
 
     # -=-=-=- Login -=-=-=-
     services.openssh.enable = true;
@@ -110,7 +114,5 @@
     };
     systemd.network.networks."40-eth0".networkConfig.IPv6AcceptRA = false;
     networking.nftables.enable = true;
-
-    users.users.root.extraGroups = lib.mkIf config.sophices.isla.enable [ "isla-sshable " ];
   };
 }

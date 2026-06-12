@@ -10,10 +10,12 @@
   microvm.vms = {
     microvm-rina = {
       evaluatedConfig = self.nixosConfigurations.microvm-rina;
+      restartIfChanged = true;
     };
 
     microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = {
       evaluatedConfig = self.nixosConfigurations.microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij;
+      restartIfChanged = true;
     };
   };
 }

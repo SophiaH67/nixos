@@ -230,10 +230,12 @@
   microvm.vms = {
     microvm-roboco = {
       evaluatedConfig = self.nixosConfigurations.microvm-roboco;
+      restartIfChanged = true;
     };
 
     microvm-stats-soph-zip = {
       evaluatedConfig = self.nixosConfigurations.microvm-stats-soph-zip;
+      restartIfChanged = true;
     };
   };
 }

@@ -275,6 +275,14 @@
                   url = "https://archive.org/download/GeorgeOrwells1984/1984_djvu.txt";
                   sha256 = "sha256-9R1PTa8yDtkfH+4rU5BF62ee73irhd3VYX1QB5KU+ZU=";
                 })
+                (builtins.fetchurl {
+                  url = "https://s3.madhouse-project.org/mirror/bee-movie.txt";
+                  hash = "sha256-P1EfUDemilKKsOtjzZJZrPfH7IhyU4CWNBu3ulBRxn4=";
+                })
+                (pkgs.fetchurl {
+                  url = "https://ia803102.us.archive.org/2/items/Manifesto_201807/Manifesto_djvu.txt";
+                  hash = "sha256-Uxz78qm5l4wN/9iIof0jMQ7qcXJ8Ld0Nxh1hiPLwf+0=";
+                })
                 (pkgs.runCommand "eromanga-sensei-filtered.txt" {
                   src = builtins.fetchurl {
                     url = "https://archive.org/download/Eromangasenseipdfvol1/Ero%20Manga%20Sensei%20Vol%2001_djvu.txt";

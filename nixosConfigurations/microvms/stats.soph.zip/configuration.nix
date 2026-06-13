@@ -69,6 +69,26 @@
           }
         ];
       }
+      {
+        job_name = "iocaine";
+        static_configs =
+          let
+            iocaineConfigurationNames = builtins.filter (
+              name: (self.nixosConfigurations.${name}.config.soph.microvm.nginx.iocaine.enable or false)
+            ) (builtins.attrNames self.nixosConfigurations);
+          in
+          [
+            {
+              targets = map (
+                iocaineConfigurationName:
+                let
+                  iocaineConfiguration = self.nixosConfigurations.${iocaineConfigurationName}.config;
+                in
+                "${(builtins.elemAt iocaineConfiguration.networking.interfaces.eth0.ipv6.addresses 0).address}:42042"
+              ) iocaineConfigurationNames;
+            }
+          ];
+      }
     ];
   };
 

@@ -58,6 +58,17 @@
             }
           ];
       }
+      {
+        job_name = "caddy";
+        scheme = "https";
+        static_configs = [
+          {
+            targets = [
+              "xn--55q89qy6p.com:443"
+            ];
+          }
+        ];
+      }
     ];
   };
 

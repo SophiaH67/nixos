@@ -273,6 +273,8 @@
       ip6 saddr { 2a02:810d:6f87:5980:31c3::23 } tcp dport 42042 accept
     '';
 
+    # iocaine keeps very basic state and metrics
+    soph.microvm.varlibStorage = lib.mkDefault 64;
     services.iocaine = {
       enable = config.soph.microvm.nginx.iocaine.enable;
       config = {
@@ -285,7 +287,7 @@
         server.metrics = {
           bind = "[::]:42042";
           mode = "prometheus";
-          persist-path = "/persist/qmk-metrics.json";
+          persist-path = "qmk-metrics.json";
           persist-interval = "1h";
         };
         handler.default = {

@@ -76,14 +76,14 @@
       mountPoint = "/Fuwawa/config/docker-compose/qbittorrent";
       readOnly = true;
       tag = "config-qbittorrent";
-      proto = "virtiofs";
+      proto = "9p";
     }
     {
       source = "/Fuwawa/config/docker-compose/arr";
       mountPoint = "/Fuwawa/config/docker-compose/arr";
       readOnly = true;
       tag = "config-arr";
-      proto = "virtiofs";
+      proto = "9p";
     }
 
     {

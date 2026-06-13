@@ -1,5 +1,5 @@
 {
-  description = "A very basic flake";
+  description = "Soph's Infra";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";

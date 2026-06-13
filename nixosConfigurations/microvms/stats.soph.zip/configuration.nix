@@ -18,6 +18,7 @@
           locations = {
             "/" = {
               proxyPass = "http://localhost:${toString config.services.grafana.settings.server.http_port}";
+              iocaine.enable = false;
               proxyWebsockets = true;
             };
             "/prometheus" = {

@@ -14,6 +14,7 @@
             "/xrpc/" = {
               proxyPass = "http://mococo.dev.sophiah.gay:26430";
               proxyWebsockets = true;
+              iocaine.enable = false;
               extraConfig = ''
                 client_max_body_size 100m;
               '';

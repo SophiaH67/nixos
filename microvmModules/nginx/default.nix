@@ -100,28 +100,31 @@
       appendHttpConfig = ''
         variables_hash_bucket_size 512;
       ''
-      + (
-        if config.soph.microvm.nginx.iocaine.enable then
+      + (lib.strings.join "\n" (
+        map (
+          vhostName:
           (lib.strings.join "\n" (
-            map (
-              vhostName:
-              (lib.strings.join "\n" (
-                map (locationName: ''
-                  map $request_method $upstream_location_${builtins.hashString "sha1" (vhostName + locationName)} {
-                    GET      http://127.0.0.1:42069;
-                    HEAD     http://127.0.0.1:42069;
-                    default  ${
-                      config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${locationName}.proxyPass
-                        or "http://127.0.0.1:42069"
-                    };
-                  }
-                '') (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)
-              ))
-            ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts)
+            map
+              (locationName: ''
+                map $request_method $upstream_location_${builtins.hashString "sha1" (vhostName + locationName)} {
+                  GET      http://127.0.0.1:42069;
+                  HEAD     http://127.0.0.1:42069;
+                  default  ${
+                    config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${locationName}.proxyPass
+                      or "http://127.0.0.1:42069"
+                  };
+                }
+              '')
+              (
+                builtins.filter (
+                  location:
+                  config.soph.microvm.nginx.virtualHosts.${vhostName}.locations.${location}.iocaine.enable
+                    or config.soph.microvm.nginx.iocaine.enable
+                ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts.${vhostName}.locations)
+              )
           ))
-        else
-          ""
-      );
+        ) (builtins.attrNames config.soph.microvm.nginx.virtualHosts)
+      ));
 
       virtualHosts = lib.mapAttrs (
         name: vhostConfig:
@@ -145,12 +148,12 @@
                       in
                       {
                         name =
-                          if config.soph.microvm.nginx.iocaine.enable then
+                          if (locationConfig.iocaine.enable or config.soph.microvm.nginx.iocaine.enable) then
                             "@fallback-${builtins.hashString "sha1" locationName}"
                           else
                             locationName;
                         value = (
-                          lib.attrsets.recursiveUpdate locationConfig {
+                          lib.attrsets.recursiveUpdate (removeAttrs locationConfig [ "iocaine" ]) {
                             extraConfig =
                               ""
                               + (
@@ -231,10 +234,11 @@
                       { }
                   )
                 )
+
                 (
-                  if config.soph.microvm.nginx.iocaine.enable then
-                    (builtins.listToAttrs (
-                      map (locationName: {
+                  builtins.listToAttrs (
+                    map
+                      (locationName: {
                         name = locationName;
                         value = {
                           extraConfig = ''
@@ -246,10 +250,14 @@
                             error_page 421 = @fallback-${builtins.hashString "sha1" locationName};
                           '';
                         };
-                      }) (builtins.attrNames vhostConfig.locations)
-                    ))
-                  else
-                    { }
+                      })
+                      (
+                        builtins.filter (
+                          location:
+                          vhostConfig.locations.${location}.iocaine.enable or config.soph.microvm.nginx.iocaine.enable
+                        ) (builtins.attrNames vhostConfig.locations)
+                      )
+                  )
                 );
           }
         )

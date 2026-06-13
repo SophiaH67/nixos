@@ -115,7 +115,7 @@
         {
           name = "Prometheus";
           type = "prometheus";
-          url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
+          url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}/prometheus/";
           isDefault = true;
           editable = false;
         }

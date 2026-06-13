@@ -43,8 +43,11 @@ in
 
     networking.firewall.allowedUDPPorts = [ config.networking.wireguard.interfaces.isla0.listenPort ];
     networking.firewall.interfaces.isla0 = {
-      allowedTCPPorts =
-        [ ] ++ config.services.openssh.ports ++ lib.optional config.services.unbound.enable 53;
+      allowedTCPPorts = [
+        config.services.prometheus.exporters.node.port
+      ]
+      ++ config.services.openssh.ports
+      ++ lib.optional config.services.unbound.enable 53;
       allowedUDPPorts = [ ] ++ lib.optional config.services.unbound.enable 53;
     };
     services.fail2ban.ignoreIP = map mkIp peersHostnames;
@@ -105,5 +108,13 @@ in
     networking.extraHosts = lib.strings.concatStringsSep "\n" (
       map (peer: "${mkIp peer} ${peer}.isla") peersHostnames
     );
+
+    services.prometheus.exporters.node = {
+      enable = true;
+      port = 51116;
+      enabledCollectors = [
+        "systemd"
+      ];
+    };
   };
 }

@@ -269,6 +269,10 @@
       443
     ];
 
+    networking.firewall.extraInputRules = ''
+      ip6 saddr { 2a02:810d:6f87:5980:31c3::23 } tcp dport 42042 accept
+    '';
+
     services.iocaine = {
       enable = config.soph.microvm.nginx.iocaine.enable;
       config = {
@@ -276,6 +280,13 @@
           bind = "127.0.0.1:42069";
           mode = "http";
           use.handler-from = "default";
+          use.metrics = "metrics";
+        };
+        server.metrics = {
+          bind = "[::]:42042";
+          mode = "prometheus";
+          persist-path = "/persist/qmk-metrics.json";
+          persist-interval = "1h";
         };
         handler.default = {
           config = {

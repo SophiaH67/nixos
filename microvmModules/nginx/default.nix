@@ -294,14 +294,10 @@
                   url = "https://ia803102.us.archive.org/2/items/Manifesto_201807/Manifesto_djvu.txt";
                   sha256 = "sha256-Uxz78qm5l4wN/9iIof0jMQ7qcXJ8Ld0Nxh1hiPLwf+0=";
                 })
-                (pkgs.runCommand "eromanga-sensei-filtered.txt" {
-                  src = builtins.fetchurl {
-                    url = "https://archive.org/download/Eromangasenseipdfvol1/Ero%20Manga%20Sensei%20Vol%2001_djvu.txt";
-                    name = "eromanga-vol01.txt";
-                    sha256 = "sha256-y0yFzyGCG9WhZO25scIc/djklGc7qLXHFDgF39QdWQw=";
-                  };
-                  nativeBuildInputs = with pkgs; [ gnugrep ];
-                } ''cat $src | grep -v Page | grep -v ■ | grep -v 2013 | grep -v "Volume 01" | grep "\S" > $out'')
+                (builtins.fetchurl {
+                  url = "https://archive.org/download/ost-english-brave_new_world_aldous_huxley/Brave_New_World_Aldous_Huxley_djvu.txt";
+                  sha256 = "sha256-6WkaO/3zQIezGzJDp4QjglikiTZTxgo0P4MEff2mdcY=";
+                })
               ];
               "wordlists" = [
                 (builtins.fetchurl {

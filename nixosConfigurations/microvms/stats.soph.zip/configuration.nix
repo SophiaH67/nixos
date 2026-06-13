@@ -68,23 +68,24 @@
     mode = "444";
   };
 
-  age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".mode = "444";
+  age.secrets."microvm-2a5f8e55-f6f6-4583-bfd5-6d077eabbe42-oauth2keyfile" = {
+    mode = "444";
+    file = ../../../secrets/microvm-2a5f8e55-f6f6-4583-bfd5-6d077eabbe42-oauth2keyfile.age;
+  };
 
   services.grafana = {
     enable = true;
     configurePostgres = true;
     settings = {
-      "auth.generic_oauth" = {
+      "auth.generic_oauth" = rec {
         enabled = true;
         allow_assign_grafana_admin = true;
         allow_sign_up = true;
         api_url = "https://xn--15qt0w.xn--55q89qy6p.com/api/oidc/userinfo";
         auth_url = "https://xn--15qt0w.xn--55q89qy6p.com/authorize";
         auto_login = true;
-        client_id = "77b20d53-938b-4de2-99df-2bd2bd63d751";
-        client_secret = "$__file{${
-          config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path
-        }}";
+        client_id = "2a5f8e55-f6f6-4583-bfd5-6d077eabbe42";
+        client_secret = "$__file{${config.age.secrets."microvm-${client_id}-oauth2keyfile".path}}";
         disable_login_form = true;
         icon = "signin";
         name = "公民身份识别系统";

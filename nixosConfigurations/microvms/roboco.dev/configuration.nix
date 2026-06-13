@@ -67,6 +67,9 @@
     wantedBy = [ "multi-user.target" ];
   };
 
+  networking.extraHosts = ''
+    127.0.0.1 jackett
+  '';
   microvm.shares = [
     {
       source = "/Fuwawa/config/docker-compose/qbittorrent";
@@ -112,6 +115,12 @@
       source = "/Fuwawa/appdata/qbit2";
       mountPoint = "/Fuwawa/appdata/qbit2";
       tag = "appdata-qbit2";
+      proto = "virtiofs";
+    }
+    {
+      source = "/Fuwawa/appdata/jackett";
+      mountPoint = "/Fuwawa/appdata/jackett";
+      tag = "appdata-jackett";
       proto = "virtiofs";
     }
 

@@ -73,6 +73,7 @@
     file = ../../../secrets/microvm-2a5f8e55-f6f6-4583-bfd5-6d077eabbe42-oauth2keyfile.age;
   };
 
+  services.postgresql.enable = true;
   services.grafana = {
     enable = true;
     configurePostgres = true;

@@ -1,6 +1,5 @@
 { config, pkgs, ... }:
 {
-  sophices.tailscale.enable = true;
   sophrams.chromium.enable = true;
 
   networking.hostName = "yuuna";

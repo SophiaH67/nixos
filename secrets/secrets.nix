@@ -45,7 +45,6 @@ in
 with deviceKeys;
 {
   "secret1.age".publicKeys = everyone;
-  "tailscale-device.age".publicKeys = devices;
   "atuin-key.age".publicKeys = personal-devices ++ [
     soph-main
     soph-work

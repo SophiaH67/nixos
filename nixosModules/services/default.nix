@@ -10,7 +10,6 @@
     ./renovate
     ./skeb-scraper
     ./ssh
-    ./tailscale
     ./tor
     ./yuri
   ];

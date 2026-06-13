@@ -94,8 +94,6 @@
     ];
   };
 
-  services.tailscale.extraDaemonFlags = [ "--statedir=/persist/tailscale" ];
-
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   networking.nat = {

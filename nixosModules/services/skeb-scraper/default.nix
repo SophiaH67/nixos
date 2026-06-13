@@ -15,7 +15,5 @@
         config.age.secrets."skeb-scraper.env".path
       ];
     };
-
-    sophices.tailscale.enable = true;
   };
 }

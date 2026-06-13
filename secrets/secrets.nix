@@ -109,6 +109,8 @@ with deviceKeys;
   "isla-emir-eins-wgpriv.age".publicKeys = [ emir-eins ];
   "isla-emir-zwei-wgpriv.age".publicKeys = [ emir-zwei ];
   "isla-stats-wgpriv.age".publicKeys = [ microvm-stats-soph-zip ];
+  # Yuri
+  "yuri-rikka-wgpriv.age".publicKeys = [ rikka ];
 
   # Microvm
   "microvm-77b20d53-938b-4de2-99df-2bd2bd63d751-oauth2keyfile.age".publicKeys = [ microvm-roboco ];

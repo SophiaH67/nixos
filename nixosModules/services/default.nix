@@ -12,5 +12,6 @@
     ./ssh
     ./tailscale
     ./tor
+    ./yuri
   ];
 }

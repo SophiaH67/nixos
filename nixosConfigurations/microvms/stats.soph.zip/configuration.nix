@@ -3,6 +3,8 @@
   networking.hostName = "stats";
   networking.domain = "soph.zip";
 
+  microvm.mem = 2049;
+
   soph.microvm = {
     enable = true;
     cid = 23;

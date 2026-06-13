@@ -120,7 +120,7 @@
     {
       source = "/Fuwawa/appdata/jackett";
       mountPoint = "/Fuwawa/appdata/jackett";
-      tag = "appdata-jackett";
+      tag = "appdata-jack";
       proto = "virtiofs";
     }
 

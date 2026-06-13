@@ -36,6 +36,7 @@
     enable = true;
     globalConfig.scrape_interval = "10s";
     webExternalUrl = "https://stats.soph.zip/prometheus/";
+    listenAddress = "127.0.0.1";
     scrapeConfigs = [
       {
         job_name = "node";

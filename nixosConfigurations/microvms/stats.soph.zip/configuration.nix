@@ -94,7 +94,6 @@
         role_attribute_strict = true;
         scopes = "openid email groups profile";
         token_url = "https://xn--15qt0w.xn--55q89qy6p.com/api/oidc/token";
-
       };
       security = {
         admin_password = "password"; # Since oauth-only login, shouldn't matter

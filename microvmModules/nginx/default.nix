@@ -158,6 +158,7 @@
                                   (
                                     ''
                                       allow 2a02:810d:6f87:5964::/64;
+                                      allow 2a02:810d:6f87:5951::/64;
                                       deny all;
                                     ''
                                     + (
@@ -202,6 +203,7 @@
                           proxyPass = "http://127.0.0.1:4180";
                           extraConfig = ''
                             allow 2a02:810d:6f87:5964::/64;
+                            allow 2a02:810d:6f87:5951::/64;
                             deny all;
 
                             proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
@@ -212,6 +214,7 @@
                           proxyPass = "http://127.0.0.1:4180";
                           extraConfig = ''
                             allow 2a02:810d:6f87:5964::/64;
+                            allow 2a02:810d:6f87:5951::/64;
                             deny all;
 
                             proxy_set_header X-Forwarded-Uri  $request_uri;

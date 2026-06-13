@@ -92,6 +92,8 @@ in
               domain = if domainConfig == null then "dev.sophiah.gay" else domainConfig;
             in
             "${peer.hostName}.${domain}:${toString config.networking.wireguard.interfaces.isla0.listenPort}";
+
+          persistentKeepalive = lib.mkIf (peer.hostName == "stats") (67 / 2);
         }) filteredPeers;
       };
     };

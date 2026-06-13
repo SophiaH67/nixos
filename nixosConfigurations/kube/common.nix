@@ -12,4 +12,6 @@
       size = 32 * 1024;
     }
   ];
+
+  networking.useNetworkd = true;
 }

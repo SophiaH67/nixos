@@ -277,11 +277,11 @@
                 })
                 (builtins.fetchurl {
                   url = "https://s3.madhouse-project.org/mirror/bee-movie.txt";
-                  hash = "sha256-P1EfUDemilKKsOtjzZJZrPfH7IhyU4CWNBu3ulBRxn4=";
+                  sha256 = "sha256-P1EfUDemilKKsOtjzZJZrPfH7IhyU4CWNBu3ulBRxn4=";
                 })
-                (pkgs.fetchurl {
+                (builtins.fetchurl {
                   url = "https://ia803102.us.archive.org/2/items/Manifesto_201807/Manifesto_djvu.txt";
-                  hash = "sha256-Uxz78qm5l4wN/9iIof0jMQ7qcXJ8Ld0Nxh1hiPLwf+0=";
+                  sha256 = "sha256-Uxz78qm5l4wN/9iIof0jMQ7qcXJ8Ld0Nxh1hiPLwf+0=";
                 })
                 (pkgs.runCommand "eromanga-sensei-filtered.txt" {
                   src = builtins.fetchurl {

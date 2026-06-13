@@ -29,6 +29,15 @@ in
       };
     };
 
+    networking.dhcpcd = {
+      enable = true;
+      persistent = true;
+      wait = "both";
+      allowInterfaces = [
+        "br0"
+      ];
+    };
+
     users.mutableUsers = false;
 
     environment.systemPackages = [

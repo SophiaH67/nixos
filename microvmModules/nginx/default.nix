@@ -49,7 +49,7 @@
     systemd.services.ensureAcmeDir = {
       description = "Ensure existence of the acme dir";
       script = ''
-        mkir -p /persist/acme
+        mkdir -p /persist/acme
       '';
       before = [ "var-lib-acme.mount" ];
       after = [ "persist.mount" ];

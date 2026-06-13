@@ -97,6 +97,14 @@
         scopes = "openid email groups profile";
         token_url = "https://xn--15qt0w.xn--55q89qy6p.com/api/oidc/token";
       };
+      server = {
+        http_addr = "127.0.0.1";
+        http_port = 3000;
+        enforce_domain = true;
+        enable_gzip = true;
+        domain = "stats.soph.zip";
+        root_url = "https://stats.soph.zip/";
+      };
       security = {
         admin_password = "password"; # Since oauth-only login, shouldn't matter
         secret_key = "$__file{${config.age.secrets."stats-grafana-secret-key".path}}";

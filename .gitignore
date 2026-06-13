@@ -1,4 +1,5 @@
 *.qcow2
+*.sock
 result
 master
 worker

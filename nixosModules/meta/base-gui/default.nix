@@ -1,20 +1,16 @@
 {
   config,
   lib,
-  inputs,
   pkgs,
   self,
   ...
 }:
 {
-  imports = [
-    inputs.disko.nixosModules.disko
-    inputs.nixos-generators.nixosModules.all-formats
-  ];
-
   options.soph.base-gui.enable = lib.mkEnableOption "Soph Nixos Base-Gui";
 
   config = lib.mkIf config.soph.base-gui.enable {
+    soph.base.enable = true;
+
     sophrams.gnome.enable = true;
     sophrams.gnome.autoLogin = "sophia";
 

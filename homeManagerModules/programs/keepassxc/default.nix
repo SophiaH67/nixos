@@ -28,6 +28,7 @@
         last-opened-list = [ "file:///home/sophia/KeePassXC/Sophwords.kdbx" ];
         remember-composite-key = false;
         save-automatically = false;
+        database-lock-timeout = 30;
       };
     };
 

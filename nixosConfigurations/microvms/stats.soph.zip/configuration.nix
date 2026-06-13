@@ -39,25 +39,19 @@
         job_name = "node";
         static_configs =
           let
-            nodeExporterConfigurations = builtins.filter (
-              name:
-              (
-                (self.nixosConfigurations.${name}.config.sophices.isla.enable or false)
-                && (self.nixosConfigurations.${name}.config.services.prometheus.exporters.node.enable or false)
-              )
+            nodeExporterConfigurationNames = builtins.filter (
+              name: (self.nixosConfigurations.${name}.config.services.prometheus.exporters.node.enable or false)
             ) (builtins.attrNames self.nixosConfigurations);
-
           in
           [
             {
-              targets =
-                [ ]
-                ++ (map (nodeExporterConfiguration: [
-                  "${toString self.nixosConfigurations.${nodeExporterConfiguration}.config.sophices.isla.ip}:${
-                    toString
-                      self.nixosConfigurations.${nodeExporterConfiguration}.config.services.prometheus.exporters.node.port
-                  }"
-                ]) nodeExporterConfigurations);
+              targets = map (
+                nodeExporterConfigurationName:
+                let
+                  nodeExporterConfiguration = self.nixosConfigurations.${nodeExporterConfigurationName}.config;
+                in
+                "${nodeExporterConfiguration.networking.hostName}.isla:${toString nodeExporterConfiguration.services.prometheus.exporters.node.port}"
+              ) nodeExporterConfigurationNames;
             }
           ];
       }

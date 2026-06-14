@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  pkgs,
+  self,
   inputs,
   ...
 }:
@@ -269,10 +269,14 @@
       443
     ];
 
-    networking.firewall.extraInputRules = ''
-      ip6 saddr { 2a02:810d:6f87:5980:31c3::23 } tcp dport 42042 accept
-      ip6 saddr { 2a02:810d:6f87:5980:31c3::23 } tcp dport ${toString config.services.prometheus.exporters.nginx.port} accept
-    '';
+    networking.firewall.extraInputRules =
+      let
+        statsIp = self.nixosConfigurations.microvm-stats-soph-zip.config.soph.microvm.ip;
+      in
+      ''
+        ip6 saddr { ${statsIp} } tcp dport 42042 accept
+        ip6 saddr { ${statsIp} } tcp dport ${toString config.services.prometheus.exporters.nginx.port} accept
+      '';
 
     # iocaine keeps very basic state and metrics
     soph.microvm.varlibStorage = lib.mkDefault 64;

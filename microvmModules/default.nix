@@ -24,6 +24,11 @@
     description = "Soph varLib MicroVM Storage (MB) (0 = disabled)";
     default = 0;
   };
+  options.soph.microvm.ip = lib.mkOption {
+    type = lib.types.str;
+    description = "IP Address of VM";
+    default = "2a02:810d:6f87:5980:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
+  };
 
   config = lib.mkIf config.soph.microvm.enable {
     # -=-=-=- Networking -=-=-=-
@@ -113,7 +118,7 @@
       interfaces.eth0 = {
         ipv6.addresses = [
           {
-            address = "2a02:810d:6f87:5980:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
+            address = config.soph.microvm.ip;
             prefixLength = 64;
           }
         ];

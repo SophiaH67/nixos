@@ -38,7 +38,7 @@
           # Misc
           {
             name = "Fedi";
-            url = "https://chaos.social";
+            url = "https://fedi.soph.zip/main/friends";
           }
           {
             name = "Yuri";

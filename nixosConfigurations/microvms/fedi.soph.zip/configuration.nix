@@ -57,6 +57,12 @@
 
         "Pleroma.Upload".base_url = "https://fedi.soph.zip/media/";
 
+        ":media_preview_proxy" = {
+          enabled = true;
+          thumbnail_max_width = 1920;
+          thumbnail_max_height = 1080;
+        };
+
         # ":mrf_steal_emoji" = {
         #   hosts = [
         #     "zug.network"

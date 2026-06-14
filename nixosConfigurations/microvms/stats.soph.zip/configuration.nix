@@ -84,8 +84,28 @@
                 let
                   iocaineConfiguration = self.nixosConfigurations.${iocaineConfigurationName}.config;
                 in
-                "${(builtins.elemAt iocaineConfiguration.networking.interfaces.eth0.ipv6.addresses 0).address}:42042"
+                "[${(builtins.elemAt iocaineConfiguration.networking.interfaces.eth0.ipv6.addresses 0).address}]:42042"
               ) iocaineConfigurationNames;
+            }
+          ];
+      }
+      {
+        job_name = "nginx";
+        static_configs =
+          let
+            nginxConfigurationNames = builtins.filter (
+              name: (self.nixosConfigurations.${name}.config.services.prometheus.exporters.nginx.enable or false)
+            ) (builtins.attrNames self.nixosConfigurations);
+          in
+          [
+            {
+              targets = map (
+                nginxConfigurationName:
+                let
+                  nginxConfiguration = self.nixosConfigurations.${nginxConfigurationName}.config;
+                in
+                "[${(builtins.elemAt nginxConfiguration.networking.interfaces.eth0.ipv6.addresses 0).address}]:${toString nginxConfiguration.services.prometheus.exporters.nginx.port}"
+              ) nginxConfigurationNames;
             }
           ];
       }

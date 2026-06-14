@@ -271,6 +271,7 @@
 
     networking.firewall.extraInputRules = ''
       ip6 saddr { 2a02:810d:6f87:5980:31c3::23 } tcp dport 42042 accept
+      ip6 saddr { 2a02:810d:6f87:5980:31c3::23 } tcp dport ${toString config.services.prometheus.exporters.nginx.port} accept
     '';
 
     # iocaine keeps very basic state and metrics
@@ -319,5 +320,12 @@
         };
       };
     };
+
+    services.prometheus.exporters.nginx = {
+      enable = true;
+      listenAddress = "[::]";
+      constLabels = [ "hostname=${config.networking.fqdn}" ];
+    };
+    services.nginx.statusPage = true;
   };
 }

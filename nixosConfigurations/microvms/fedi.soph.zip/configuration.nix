@@ -14,7 +14,9 @@
             "/" = {
               proxyWebsockets = true;
               recommendedProxySettings = true;
-              proxyPass = "http://127.0.0.1:${config.services.akkoma.settings.server.port}";
+              proxyPass = "http://unix:${
+                config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
+              }";
             };
           };
         };
@@ -52,6 +54,8 @@
         "Pleroma.Web.WebFinger" = {
           domain = "soph.zip";
         };
+
+        "Pleroma.Upload".base_url = "https://fedi.soph.zip/media/";
 
         # ":mrf_steal_emoji" = {
         #   hosts = [

@@ -18,7 +18,7 @@
       restartIfChanged = true;
     };
 
-     microvm-fedi-soph-zip = {
+    microvm-fedi-soph-zip = {
       evaluatedConfig = self.nixosConfigurations.microvm-fedi-soph-zip;
       restartIfChanged = true;
     };

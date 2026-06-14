@@ -186,4 +186,6 @@ in
   microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij = mkMicrovm ./microvms/xn--fiq80cm2ax0csxab24ccwtq6au57pnij/configuration.nix;
 
   microvm-stats-soph-zip = mkMicrovm ./microvms/stats.soph.zip/configuration.nix;
+
+  microvm-xn--55q89qy6p-com = mkMicrovm ./microvms/xn--55q89qy6p.com/configuration.nix;
 }

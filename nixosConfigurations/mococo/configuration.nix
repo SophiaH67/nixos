@@ -235,5 +235,10 @@
       evaluatedConfig = self.nixosConfigurations.microvm-stats-soph-zip;
       restartIfChanged = true;
     };
+
+    microvm-xn--55q89qy6p-com = {
+      evaluatedConfig = self.nixosConfigurations.microvm-xn--55q89qy6p-com;
+      restartIfChanged = true;
+    };
   };
 }

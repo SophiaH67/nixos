@@ -1,0 +1,57 @@
+{ pkgs, lib, ... }:
+{
+  networking.hostName = "xn--55q89qy6p";
+  networking.domain = "com";
+
+  microvm.mem = 2048;
+  microvm.vcpu = 4;
+
+  networking.firewall.allowedTCPPorts = [ 22 ];
+  environment.systemPackages = [ pkgs.lsof ];
+
+  services.openssh.ports = [ 23 ];
+  soph.microvm = {
+    enable = true;
+    cid = 21;
+    storage = 8192;
+    ip = "2a02:810d:6f87:5980::b0c1";
+
+    nginx = {
+      enable = true;
+      iocaine.enable = false; # first without, then later turn it on for stats reasons
+      virtualHosts = {
+        "xn--55q89qy6p.com" = {
+          locations = {
+            "/" = {
+              proxyPass = "http://127.0.0.1:3000";
+            };
+          };
+        };
+      };
+    };
+  };
+
+  sophices.docker.enable = true;
+  virtualisation.docker.daemon.settings.data-root = lib.mkForce "/persist/docker";
+
+  systemd.services.docker-compose-up = {
+    description = "Run docker compose up with a compose file";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = pkgs.writeShellScript "docker-compose-up" ''
+        ${lib.getExe pkgs.docker-compose} -f ${./docker-compose.yml} up -d
+      '';
+      RemainAfterExit = "yes";
+    };
+    wantedBy = [ "multi-user.target" ];
+  };
+
+  microvm.shares = [
+    {
+      source = "/Fuwawa/appdata/gitea";
+      mountPoint = "/Fuwawa/appdata/gitea";
+      tag = "appdata-gitea";
+      proto = "virtiofs";
+    }
+  ];
+}

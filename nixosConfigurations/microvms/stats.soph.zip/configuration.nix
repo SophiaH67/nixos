@@ -1,4 +1,8 @@
-{ self, config, ... }:
+{
+  self,
+  config,
+  ...
+}:
 {
   networking.hostName = "stats";
   networking.domain = "soph.zip";
@@ -57,17 +61,6 @@
               ) nodeExporterConfigurationNames;
             }
           ];
-      }
-      {
-        job_name = "caddy";
-        scheme = "https";
-        static_configs = [
-          {
-            targets = [
-              "xn--55q89qy6p.com:443"
-            ];
-          }
-        ];
       }
       {
         job_name = "iocaine";

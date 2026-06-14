@@ -17,5 +17,10 @@
       evaluatedConfig = self.nixosConfigurations.microvm-xn--fiq80cm2ax0csxab24ccwtq6au57pnij;
       restartIfChanged = true;
     };
+
+     microvm-fedi-soph-zip = {
+      evaluatedConfig = self.nixosConfigurations.microvm-fedi-soph-zip;
+      restartIfChanged = true;
+    };
   };
 }

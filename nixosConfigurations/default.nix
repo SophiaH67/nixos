@@ -187,5 +187,7 @@ in
 
   microvm-stats-soph-zip = mkMicrovm ./microvms/stats.soph.zip/configuration.nix;
 
+  microvm-fedi-soph-zip = mkMicrovm ./microvms/fedi.soph.zip/configuration.nix;
+
   microvm-xn--55q89qy6p-com = mkMicrovm ./microvms/xn--55q89qy6p.com/configuration.nix;
 }

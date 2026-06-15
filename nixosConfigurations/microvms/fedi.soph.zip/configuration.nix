@@ -1,4 +1,9 @@
-{ self, config, ... }:
+{
+  self,
+  lib,
+  config,
+  ...
+}:
 {
   soph.microvm = {
     enable = true;
@@ -64,6 +69,11 @@
           export_prometheus_metrics = true;
         };
 
+        ":mrf".policies = map lib.mkRaw [
+          "Pleroma.Web.ActivityPub.MRF.SimplePolicy"
+          "Pleroma.Web.ActivityPub.MRF.StealEmojiPolicy"
+        ];
+
         "Pleroma.Web.Endpoint" = {
           url.host = "fedi.soph.zip";
         };
@@ -93,6 +103,7 @@
             "meow.catgirl.dog"
           ];
           download_unknown_size = true;
+          size_limit = 100000;
         };
       };
     };

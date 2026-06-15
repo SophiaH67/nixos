@@ -103,8 +103,9 @@
           ];
       }
       {
-        job_name = "nginx";
+        job_name = "akkoma";
         scheme = "https";
+        metrics_path = "/api/v1/akkoma/metrics";
         static_configs = [
           {
             targets = [ "fedi.soph.zip:443" ];

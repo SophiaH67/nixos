@@ -3,7 +3,7 @@
   networking.hostName = "xn--55q89qy6p";
   networking.domain = "com";
 
-  microvm.mem = 2048;
+  microvm.mem = 2049;
   microvm.vcpu = 4;
 
   networking.firewall.allowedTCPPorts = [ 22 ];

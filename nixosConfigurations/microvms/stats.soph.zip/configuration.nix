@@ -102,6 +102,15 @@
             }
           ];
       }
+      {
+        job_name = "nginx";
+        scheme = "https";
+        static_configs = [
+          {
+            targets = [ "fedi.soph.zip:443" ];
+          }
+        ];
+      }
     ];
   };
 

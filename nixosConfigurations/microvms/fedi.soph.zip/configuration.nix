@@ -51,6 +51,7 @@
           description = "More detailed description goes... wait.. oh! Hi! Good morning!";
           email = "admin@soph.zip";
           registration_open = false;
+          export_prometheus_metrics = true;
         };
 
         "Pleroma.Web.Endpoint" = {

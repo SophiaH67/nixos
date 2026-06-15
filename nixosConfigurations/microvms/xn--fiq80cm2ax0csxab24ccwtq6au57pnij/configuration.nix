@@ -7,6 +7,7 @@
     nginx.enable = true;
   };
   microvm.vcpu = 2;
+  microvm.mem = 2049;
 
   networking.hostName = "xn--fiq80cm2ax0csxab24ccwtq6au57pnij";
   networking.domain = "xn--55q89qy6p.com";

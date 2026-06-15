@@ -106,6 +106,7 @@
         job_name = "akkoma";
         scheme = "https";
         metrics_path = "/api/v1/akkoma/metrics";
+        authorization.credentials = "HlZPxbw5y0nfjS7-jWyndCKckMtssjk59QkeCBcn7z4";
         static_configs = [
           {
             targets = [ "fedi.soph.zip:443" ];

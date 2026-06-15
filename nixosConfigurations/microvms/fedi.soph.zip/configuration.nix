@@ -1,4 +1,4 @@
-{ config, ... }:
+{ self, config, ... }:
 {
   soph.microvm = {
     enable = true;
@@ -8,29 +8,35 @@
     nginx = {
       enable = true;
       iocaine.enable = false; # websockets
-      virtualHosts = {
-        "fedi.soph.zip" = {
-          locations = {
-            "/" = {
-              proxyWebsockets = true;
-              recommendedProxySettings = true;
-              proxyPass = "http://unix:${
-                config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
-              }";
+      virtualHosts =
+        let
+          akkomaLocationConfig = {
+            proxyWebsockets = true;
+            recommendedProxySettings = true;
+            proxyPass = "http://unix:${
+              config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
+            }";
+          };
+        in
+        {
+          "fedi.soph.zip" = {
+            locations = {
+              "/" = akkomaLocationConfig;
+              "/api/v1/akkoma/metrics" = akkomaLocationConfig // {
+                extraConfig = ''
+                  allow ${self.nixosConfigurations.microvm-stats-soph-zip.config.soph.microvm.ip};
+                  deny all;
+                '';
+              };
             };
           };
-        };
 
-        "media.soph.zip" = {
-          locations = {
-            "/" = {
-              proxyPass = "http://unix:${
-                config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
-              }";
+          "media.soph.zip" = {
+            locations = {
+              "/proxy/" = akkomaLocationConfig;
             };
           };
         };
-      };
     };
   };
 

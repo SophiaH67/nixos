@@ -22,9 +22,13 @@
         };
 
         "media.soph.zip" = {
-          proxyPass = "http://unix:${
-            config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
-          }";
+          locations = {
+            "/" = {
+              proxyPass = "http://unix:${
+                config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
+              }";
+            };
+          };
         };
       };
     };

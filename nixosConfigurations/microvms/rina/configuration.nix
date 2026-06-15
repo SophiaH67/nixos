@@ -4,6 +4,7 @@ let
 in
 {
   microvm.vcpu = 3;
+  microvm.mem = 2049;
 
   soph.microvm = {
     enable = true;

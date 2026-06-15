@@ -1,6 +1,6 @@
 {
   self,
-  lib,
+  pkgs,
   config,
   ...
 }:
@@ -69,7 +69,7 @@
           export_prometheus_metrics = true;
         };
 
-        ":mrf".policies = map lib.mkRaw [
+        ":mrf".policies = map ((pkgs.formats.elixirConf { }).lib.mkRaw) [
           "Pleroma.Web.ActivityPub.MRF.SimplePolicy"
           "Pleroma.Web.ActivityPub.MRF.StealEmojiPolicy"
         ];

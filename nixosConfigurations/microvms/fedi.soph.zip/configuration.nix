@@ -125,6 +125,8 @@
           download_unknown_size = true;
           size_limit = 100000;
         };
+
+        ":frontend_configurations"."frontend_configurations".pleroma_fe.theme = "electric-poles";
       };
     };
   };

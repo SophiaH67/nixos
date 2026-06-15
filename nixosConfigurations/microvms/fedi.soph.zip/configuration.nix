@@ -4,6 +4,22 @@
   config,
   ...
 }:
+let
+  stealFromPleroma = (
+    packName:
+    pkgs.stdenvNoCC.mkDerivation {
+      name = "pleroma-stickerpack-${packName}";
+
+      src = pkgs.fetchgit {
+        url = "https://git.envs.net/envs/pleroma-custom.git";
+        rev = "3169b2344aaea5ef9a770246772f43a9ffdf32ea";
+        hash = "sha256-i83TnSanlaHzglpf3JTVIG7SGHzy/dMGGN+EI7T0snA=";
+      };
+
+      installPhase = "mkdir -p $out && cp -r $src/static/emoji/${packName}/* $out/";
+    }
+  );
+in
 {
   soph.microvm = {
     enable = true;
@@ -61,6 +77,8 @@
     enable = true;
     extraStatic = {
       "emoji/blobs.gg" = pkgs.blobs_gg;
+      "emoji/celeste_hearts" = stealFromPleroma "celeste_hearts";
+
       "static/themes/electric-poles.json" = builtins.fetchurl {
         url = "https://plthemes.vulpes.one/themes/electric-poles/electric-poles.json";
         sha256 = "sha256-5CQk6tlTVbl2gRwh8Sq0daIscKcBTKGbfTIPtpmDyAY=";

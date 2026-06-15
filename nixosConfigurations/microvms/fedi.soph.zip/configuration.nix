@@ -20,6 +20,12 @@
             };
           };
         };
+
+        "media.soph.zip" = {
+          proxyPass = "http://unix:${
+            config.services.akkoma.config.":pleroma"."Pleroma.Web.Endpoint".http.ip
+          }";
+        };
       };
     };
   };
@@ -61,6 +67,11 @@
           enabled = true;
           thumbnail_max_width = 1920;
           thumbnail_max_height = 1080;
+        };
+
+        ":media_proxy" = {
+          enabled = true;
+          base_url = "https://media.soph.zip";
         };
 
         # ":mrf_steal_emoji" = {

@@ -85,12 +85,15 @@
           base_url = "https://media.soph.zip";
         };
 
-        # ":mrf_steal_emoji" = {
-        #   hosts = [
-        #     "zug.network"
-        #   ];
-        #   download_unknown_size = true;
-        # };
+        ":mrf_steal_emoji" = {
+          hosts = [
+            "zug.network"
+            "social.asbestos.restaurant"
+            "fedi.mldchan.dev"
+            "meow.catgirl.dog"
+          ];
+          download_unknown_size = true;
+        };
       };
     };
   };

@@ -59,6 +59,26 @@
 
   services.akkoma = {
     enable = true;
+    extraStatic = {
+      "emoji/blobs.gg" = pkgs.blobs_gg;
+      "static/themes/electric-poles.json" = builtins.fetchurl {
+        url = "https://plthemes.vulpes.one/themes/electric-poles/electric-poles.json";
+        sha256 = "sha256-5CQk6tlTVbl2gRwh8Sq0daIscKcBTKGbfTIPtpmDyAY=";
+      };
+      "static/styles.json" = pkgs.stdenvNoCC.mkDerivation {
+        name = "styles.json";
+
+        src = pkgs.akkoma-fe;
+
+        dontUnpack = true;
+
+        installPhase = ''
+          cat $src/static/styles.json | head -5 > $out
+          echo "\"electric-poles\": \"/static/themes/electric-poles.json\"," >> $out
+          cat $src/static/styles.json | tail -n +6 >> $out
+        '';
+      };
+    };
     config = {
       ":pleroma" = {
         ":instance" = {

@@ -109,7 +109,6 @@ in
 
         ":mrf".policies = map ((pkgs.formats.elixirConf { }).lib.mkRaw) [
           "Pleroma.Web.ActivityPub.MRF.SimplePolicy"
-          "Pleroma.Web.ActivityPub.MRF.StealEmojiPolicy"
         ];
 
         "Pleroma.Web.Endpoint" = {
@@ -131,17 +130,6 @@ in
         ":media_proxy" = {
           enabled = true;
           base_url = "https://media.soph.zip";
-        };
-
-        ":mrf_steal_emoji" = {
-          hosts = [
-            "zug.network"
-            "social.asbestos.restaurant"
-            "fedi.mldchan.dev"
-            "meow.catgirl.dog"
-          ];
-          download_unknown_size = true;
-          size_limit = 100000;
         };
 
         ":frontend_configurations"."frontend_configurations".pleroma_fe.theme = "electric-poles";

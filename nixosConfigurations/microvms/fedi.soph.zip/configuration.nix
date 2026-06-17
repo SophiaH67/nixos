@@ -73,6 +73,11 @@ in
     enable = true;
   };
 
+  services.libretranslate = {
+    enable = true;
+    disableWebUI = true;
+  };
+
   services.akkoma = {
     enable = true;
     extraStatic = {
@@ -136,6 +141,14 @@ in
         };
 
         ":frontend_configurations"."frontend_configurations".pleroma_fe.theme = "electric-poles";
+
+        ":translator" = {
+          ":enabled" = true;
+          ":module" = (pkgs.formats.elixirConf { }).lib.mkRaw "Pleroma.Akkoma.Translators.LibreTranslate";
+        };
+        ":libre_translate" = {
+          ":url" = "http://127.0.0.1:${toString config.services.libretranslate.port}";
+        };
       };
     };
   };

@@ -10,6 +10,4 @@ services:
       - /Fuwawa/appdata/gitea:/data
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-    ports:
-      - 127.0.0.1:3000:3000
-      - 22:22
+    network_mode: host

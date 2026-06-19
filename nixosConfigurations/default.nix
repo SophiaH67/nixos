@@ -3,6 +3,7 @@
 let
   inherit (inputs)
     nixpkgs
+    nixpkgs-stable
     home-manager
     agenix
     nuschtos-modules
@@ -139,7 +140,7 @@ in
     ++ exMachinaModules;
   };
 
-  kiara = nixpkgs.lib.nixosSystem {
+  kiara = nixpkgs-stable.lib.nixosSystem {
     specialArgs = args;
     system = "aarch64-linux";
     modules = [

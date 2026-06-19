@@ -24,6 +24,14 @@
           };
         };
 
+        "jackett.roboco.dev" = {
+          locations = {
+            "/" = {
+              proxyPass = "http://127.0.0.1:9117";
+            };
+          };
+        };
+
         "sonarr.roboco.dev" = {
           locations = {
             "/" = {

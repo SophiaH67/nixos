@@ -84,6 +84,11 @@
         config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path;
     };
 
+    # Use kiara for snid
+    networking.extraHosts = lib.mkIf (
+      config.soph.microvm.nginx.privateClientId != null
+    ) "152.53.209.71 xn--15qt0w.xn--55q89qy6p.com";
+
     services.nginx = {
       enable = true;
 

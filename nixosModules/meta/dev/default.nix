@@ -25,5 +25,8 @@
         defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
       };
     };
+
+    environment.enableDebugInfo = true;
+    services.nixseparatedebuginfod2.enable = true;
   };
 }

@@ -39,7 +39,21 @@ in
 
   systemd.services.forward-22 = mkForward 22;
   systemd.services.forward-80 = mkForward 80;
-  systemd.services.forward-443 = mkForward 443;
+  # systemd.services.forward-443 = mkForward 443;
+  systemd.services.forward-443 = {
+    description = "Forward traffic from IPv4 to IPv6";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    script = "${lib.getExe pkgs.snid} -listen tcp:0.0.0.0:443 -mode tcp -backend-cidr 2a02:810d:6f87:5980::/64";
+
+    serviceConfig = {
+      User = "nobody";
+      Group = "nogroup";
+      AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+      Restart = "always";
+      RestartSec = 5;
+    };
+  };
 
   networking.firewall.allowedTCPPorts = [
     22

@@ -84,11 +84,6 @@
         config.age.secrets."microvm-${config.soph.microvm.nginx.privateClientId}-cookiesecret".path;
     };
 
-    # For some reason master-slave communication over v4 works but not over v6
-    networking.extraHosts = lib.mkIf (
-      config.soph.microvm.nginx.privateClientId != null
-    ) "10.51.128.5 xn--15qt0w.xn--55q89qy6p.com";
-
     services.nginx = {
       enable = true;
 

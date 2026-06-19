@@ -292,8 +292,6 @@
         server.metrics = {
           bind = "[::]:42042";
           mode = "prometheus";
-          persist-path = "qmk-metrics.json";
-          persist-interval = "1h";
         };
         handler.default = {
           config = {

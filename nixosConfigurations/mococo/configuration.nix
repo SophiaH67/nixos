@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   self,
@@ -240,5 +241,10 @@
       evaluatedConfig = self.nixosConfigurations.microvm-xn--55q89qy6p-com;
       restartIfChanged = true;
     };
+  };
+
+  sophices.tor = {
+    enable = true;
+    enableIslaRelay = true;
   };
 }

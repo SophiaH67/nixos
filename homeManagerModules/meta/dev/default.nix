@@ -34,6 +34,7 @@
       bsdiff
       ghidra
       (qdiskinfo.override { themeBundle = qdiskinfo.themeBundles.aoi; })
+      deploy-rs
     ];
 
     sophrams.vscode.enable = true;

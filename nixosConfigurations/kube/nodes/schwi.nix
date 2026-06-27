@@ -54,6 +54,8 @@
     after = [ "pipewire.service" ];
     wantedBy = [ "default.target" ];
     postStart = ''
+      sleep 5
+
       LEFT_SPEAKER=alsa_output.usb-0ac8_Zgmicro_AUDIO_962810000000-00.iec958-stereo
       RIGHT_SPEAKER=alsa_output.usb-0ac8_Zgmicro_AUDIO_962810000000-00.2.iec958-stereo
 

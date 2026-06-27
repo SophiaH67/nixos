@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [ ../master.nix ];
 
@@ -41,4 +41,27 @@
   networking.hostName = "schwi";
   networking.domain = "ex-machina.sophiah.gay";
   services.gnome.gnome-remote-desktop.enable = true;
+
+  systemd.user.services.soph-loopback-interface = {
+    description = "Soph loopback interface";
+    serviceConfig = {
+      ExecStart = pkgs.writeShellScript "soph-loopback-interface" ''
+        ${lib.getExe pkgs.pipewire "pw-loopback"} -m '[ FL FR]' --capture-props='media.class=Audio/Sink node.name=soph-sink'
+      '';
+      RemainAfterExit = "yes";
+    };
+    requires = [ "pipewire.service" ];
+    after = [ "pipewire.service" ];
+    wantedBy = [ "default.target" ];
+    postStart = ''
+      LEFT_SPEAKER=alsa_output.usb-0ac8_Zgmicro_AUDIO_962810000000-00.iec958-stereo
+      RIGHT_SPEAKER=alsa_output.usb-0ac8_Zgmicro_AUDIO_962810000000-00.2.iec958-stereo
+
+      pw-link soph-sink:monitor_FL $LEFT_SPEAKER:playback_FL
+      pw-link soph-sink:monitor_FL $LEFT_SPEAKER:playback_FR
+
+      pw-link soph-sink:monitor_FR $RIGHT_SPEAKER:playback_FL
+      pw-link soph-sink:monitor_FR $RIGHT_SPEAKER:playback_FR
+    '';
+  };
 }

@@ -39,6 +39,7 @@
     serviceConfig = {
       Type = "oneshot";
       ExecStart = pkgs.writeShellScript "docker-compose-up" ''
+        ${lib.getExe pkgs.docker-compose} -f ${./docker-compose.yml} pull
         ${lib.getExe pkgs.docker-compose} -f ${./docker-compose.yml} up -d
       '';
       RemainAfterExit = "yes";

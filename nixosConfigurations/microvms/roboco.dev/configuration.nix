@@ -67,6 +67,8 @@
     serviceConfig = {
       Type = "oneshot";
       ExecStart = pkgs.writeShellScript "docker-compose-up" ''
+        ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/qbittorrent/docker-compose.yml pull
+        ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/arr/docker-compose.yml pull
         ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/qbittorrent/docker-compose.yml up -d
         ${lib.getExe pkgs.docker-compose} -f /Fuwawa/config/docker-compose/arr/docker-compose.yml up -d
       '';

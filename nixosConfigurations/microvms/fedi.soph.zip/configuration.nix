@@ -112,6 +112,7 @@ in
           description = "More detailed description goes... wait.. oh! Hi! Good morning!";
           email = "admin@soph.zip";
           registration_open = false;
+          account_approval_required = true;
           export_prometheus_metrics = true;
         };
 

@@ -118,5 +118,24 @@ in
         "systemd"
       ];
     };
+
+    nixpkgs.overlays = [
+      (kfinal: kprev: {
+        linuxPackages_latest = kprev.linuxPackages_latest.extend (
+          lpfinal: lpprev: {
+            amneziawg = kprev.linuxPackages_latest.amneziawg.overrideAttrs (old: {
+              patches = (old.patches or [ ]) ++ [
+                (kprev.pkgs.fetchpatch2 {
+                  name = "tmp-fix-for-new-kernel-without-ipv6-stub.patch";
+                  url = "https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/commit/2a764691e22f15770aa1551ecae12c0431dbd651.patch?full_index=1";
+                  stripLen = 1;
+                  hash = "sha256-0BcCDBu5XHk1kTrx/24Nwq15n01tCRqnQfBkEvzJmxs=";
+                })
+              ];
+            });
+          }
+        );
+      })
+    ];
   };
 }

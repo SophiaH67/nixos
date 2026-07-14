@@ -126,4 +126,6 @@
   networking.useNetworkd = true;
   systemd.services.systemd-networkd-wait-online.enable = lib.mkForce false;
   systemd.services.NetworkManager-wait-online.enable = false;
+
+  services.flatpak.enable = true;
 }

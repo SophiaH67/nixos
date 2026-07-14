@@ -30,7 +30,7 @@ jobs:
       image: xn--55q89qy6p.com/soph/ci-base:latest
     strategy:
       matrix:
-        flake: [schwi, emir-eins, emir-zwei, kiara, mococo]
+        flake: [schwi, emir-eins, emir-zwei, mococo]
     steps:
       - name: Copy ssh keys from secrets
         run: |
@@ -43,12 +43,10 @@ jobs:
           echo "emir-zwei.ex-machina.sophiah.gay ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdm/2geT7+PxYUSQeiOLGpchxaihM5Bxu88QKLZVoZT" >> ~/.ssh/known_hosts
           echo "schwi.ex-machina.sophiah.gay ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKPHtJcY8q0xm/J8AkGbX+kx91zXpo8H893mUGqJblgh" >> ~/.ssh/known_hosts
           echo "yuuna ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEsn1taHd1G7MLs5uI4tYsWgpYRA+d6/MdDhGtcOiGEt" >> ~/.ssh/known_hosts
-          echo "kiara.dev.sophiah.gay ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILlNATR/R/C+caVM73rI7g+cuunXgL/mZ+ly7R2IpRa6" >> ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
       - uses: actions/checkout@v6
-      - if: matrix.flake != 'kiara'
-        name: Build
+      - name: Build
         run: nix-shell -p nixos-rebuild-ng --run "nixos-rebuild build --flake .#${{ matrix.flake }} --max-jobs 1"
       - if: github.ref == 'refs/heads/main' && matrix.flake != 'mococo'
         name: Deploy
-        run: nix --extra-experimental-features "nix-command flakes" run github:szlend/deploy-rs\?ref=fix-show-derivation-parsing .#${{ matrix.flake }} -- --skip-checks --ssh-opts "-6" --ssh-user forgejo ${{ matrix.flake == 'kiara' && '--remote-build' || '' }} -- --max-jobs 1
+        run: nix --extra-experimental-features "nix-command flakes" run github:szlend/deploy-rs\?ref=fix-show-derivation-parsing .#${{ matrix.flake }} -- --skip-checks --ssh-opts "-6" --ssh-user forgejo -- --max-jobs 1

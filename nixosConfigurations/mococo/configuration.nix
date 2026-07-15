@@ -247,4 +247,15 @@
     enable = true;
     enableIslaRelay = true;
   };
+
+  services.openthread-border-router = {
+    enable = true;
+    radio = {
+      device = "/dev/serial/by-id/usb-dresden_elektronik_Thread_RCP__ConBee_II__DE2706725-if00";
+      baudRate = 115200;
+      flowControl = true;
+    };
+    web.listenAddress = "::";
+    rest.listenAddress = "::";
+  };
 }

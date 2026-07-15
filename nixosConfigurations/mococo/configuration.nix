@@ -255,7 +255,8 @@
       baudRate = 115200;
       flowControl = true;
     };
-    web.listenAddress = "::";
+    web.enable = false;
     rest.listenAddress = "::";
+    backboneInterfaces = [ "br0" ];
   };
 }

@@ -37,6 +37,7 @@
     ];
 
     programs.dconf.enable = true;
+    programs.evolution.enable = true;
 
     environment.systemPackages =
       with pkgs.gnomeExtensions;

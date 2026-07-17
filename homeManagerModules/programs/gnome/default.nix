@@ -22,10 +22,6 @@
       ];
     };
 
-    home.packages = with pkgs; [
-      evolution
-    ];
-
     xdg.configFile."goa-1.0/accounts.conf" = {
       force = true;
       text = ''
@@ -173,6 +169,14 @@
 
       "org/gnome/calendar" = {
         active-view = "week";
+      };
+
+      "org/gnome/desktop/search-providers" = {
+        sort-order = [
+          "org.gnome.Settings.desktop"
+          "org.gnome.Contacts.desktop"
+          "org.gnome.Nautilus.desktop"
+        ];
       };
 
       # Gnome Extensions

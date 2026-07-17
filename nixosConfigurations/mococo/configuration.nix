@@ -259,4 +259,8 @@
     rest.listenAddress = "::";
     backboneInterfaces = [ "br0" ];
   };
+
+  environment.systemPackages = [
+    pkgs.nvtopPackages.nvidia
+  ];
 }

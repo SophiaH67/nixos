@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 {
@@ -15,7 +14,6 @@
       discord.enable = false;
       equibop.enable = false;
       vesktop.enable = true;
-      vesktop.package = pkgs.vesktop.override { electron_40 = pkgs.electron_42; };
       config = {
         enableReactDevtools = true;
         autoUpdate = true;

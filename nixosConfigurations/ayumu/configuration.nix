@@ -41,7 +41,10 @@ in
 
   sophices.plymouth.enable = true;
 
-  virtualisation.libvirtd.enable = true;
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+  };
   programs.virt-manager.enable = true;
 
   soph.dev.enable = true;
@@ -64,4 +67,5 @@ in
     wantedBy = [ "graphical.target" ]; # for starting the unit automatically at boot
   };
   networking.firewall.allowedTCPPorts = [ 3389 ];
+  services.flatpak.enable = true;
 }

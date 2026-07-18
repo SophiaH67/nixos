@@ -16,11 +16,5 @@
     ];
 
     programs.calls.enable = true;
-
-    nixpkgs.overlays = [
-      (final: prev: {
-        vesktop = inputs.nixpkgs-master.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vesktop;
-      })
-    ];
   };
 }

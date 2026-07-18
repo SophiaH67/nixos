@@ -1,6 +1,8 @@
 {
   config,
   lib,
+  inputs,
+  pkgs,
   ...
 }:
 {
@@ -14,6 +16,7 @@
       discord.enable = false;
       equibop.enable = false;
       vesktop.enable = true;
+      vesktop.package = inputs.nixpkgs-master.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vesktop;
       config = {
         enableReactDevtools = true;
         autoUpdate = true;

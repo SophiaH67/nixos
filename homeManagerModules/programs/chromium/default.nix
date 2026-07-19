@@ -123,6 +123,12 @@
             sha256 = "sha256-/Bz+SpCNM5gEMsSRyYe92CxH1amvSrRpvMZ0RyU8YFU=";
             version = "1.0.38";
           })
+          # Buster
+          (createChromiumExtension {
+            id = "mpbjkejclgfgadiemmefgebjfooflfhl";
+            sha256 = "sha256-u2uOMy9VJ1BwEuxJRGJhYPbU2D8YKSEA+6j7hKtuF9w=";
+            version = "3.4.0";
+          })
         ];
     };
   };

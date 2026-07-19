@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -8,5 +9,7 @@
 
   config = lib.mkIf config.soph.comms.enable {
     sophrams.email.enable = lib.mkDefault true;
+
+    home.packages = with pkgs; [ dino ];
   };
 }

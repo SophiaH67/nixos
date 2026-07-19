@@ -106,12 +106,6 @@
               sha256 = "Jssmb5owrgNWlmLFSKCgqMJKp3sPpOrlEUBwzZSSpbM=";
             }
             {
-              name = "sqlite-viewer";
-              publisher = "qwtel";
-              version = "26.2.5";
-              sha256 = "mPzgci1hgjCmdylQd6co/WLsJJGFl8FRjXsWWoqB5oQ=";
-            }
-            {
               name = "vscode-ini";
               publisher = "leezgion";
               version = "0.2.0";

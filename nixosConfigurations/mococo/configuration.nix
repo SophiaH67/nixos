@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   self,
@@ -15,6 +14,14 @@
   nixpkgs.overlays = [
     (final: prev: {
       redis = inputs.nixpkgs-master.legacyPackages.x86_64-linux.redis;
+      matrix-synapse-unwrapped = prev.matrix-synapse-unwrapped.overrideAttrs (prevAttrs: {
+        patches = (prevAttrs.patches or []) ++ [
+          (pkgs.fetchpatch {
+            url = "https://patch-diff.githubusercontent.com/raw/element-hq/synapse/pull/19723.patch";
+            hash = "sha256-p9IMyatYOn4BiccUTD8YFEUfz5Tx9NpsU6g8wKRkqRU=";
+          })
+        ];
+      });
     })
   ];
 

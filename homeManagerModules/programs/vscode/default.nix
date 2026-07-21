@@ -53,6 +53,7 @@
           razor.languageServer.directory = "${pkgs.rzls}/lib/rzls";
           omnisharp.path = "${pkgs.omnisharp-roslyn + "/bin/OmniSharp"}";
           conventionalCommits.gitmoji = true;
+          update.showReleaseNotes = false;
         };
         extensions =
           with pkgs.vscode-extensions;

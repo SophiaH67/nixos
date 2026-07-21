@@ -601,11 +601,11 @@
         "nixpkgs-nixcord": "nixpkgs-nixcord"
       },
       "locked": {
-        "lastModified": 1784628818,
-        "narHash": "sha256-YqMOrDO6hSUIll+E1b4RuWAb/jhV7e0kHSiywVya3gE=",
+        "lastModified": 1784630207,
+        "narHash": "sha256-opeCee9BVDRJDyloh/eKH9kJqVsN8BuOl5ieDD7O26w=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "2b8eb8a1e5e382ad3cfb4c4a62ac4e3588ed9394",
+        "rev": "e48527ce01de63ac4e5cc1b4178164baae30e518",
         "type": "github"
       },
       "original": {
@@ -756,11 +756,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1784628443,
-        "narHash": "sha256-4Ztw87nz9iSaxfh/3mqXs4B/YXjx8+PnxBRdUi1akYk=",
+        "lastModified": 1784631020,
+        "narHash": "sha256-dYxM90RJ0/kgPN+DNZYbCx7F4MrCMbH6AASSk9QU/oE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3d2613bc58a1f5b7805467a63a825e1d7bc9b7a9",
+        "rev": "1c0905fe7e32f7d7f4ffe35db6d0f93782cb7a9e",
         "type": "github"
       },
       "original": {

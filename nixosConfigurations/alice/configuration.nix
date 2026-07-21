@@ -87,6 +87,8 @@
     gcc-arm-embedded
     terraform
     nuget-to-json
+    gdb
+    lldb
   ];
 
   # For building aarch64

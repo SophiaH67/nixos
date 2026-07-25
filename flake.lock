@@ -754,22 +754,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-master": {
-      "locked": {
-        "lastModified": 1784824476,
-        "narHash": "sha256-BFn2m4cKKVoRupa83aGD0NKBWpFaaehUWdEZzjiQn4I=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "7e3bc8bcc999733ade87baa5a098cfc11c45a774",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "master",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-nixcord": {
       "locked": {
         "lastModified": 1784432872,
@@ -1043,7 +1027,6 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_4",
-        "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",
         "nuschtos-modules": "nuschtos-modules",

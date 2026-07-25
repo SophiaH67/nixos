@@ -13,7 +13,6 @@
 
   nixpkgs.overlays = [
     (final: prev: {
-      redis = inputs.nixpkgs-master.legacyPackages.x86_64-linux.redis;
       matrix-synapse-unwrapped = prev.matrix-synapse-unwrapped.overrideAttrs (prevAttrs: {
         patches = (prevAttrs.patches or [ ]) ++ [
           (pkgs.fetchpatch {

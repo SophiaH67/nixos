@@ -2,7 +2,6 @@
   lib,
   pkgs,
   self,
-  inputs,
   ...
 }:
 {
@@ -17,7 +16,7 @@
         patches = (prevAttrs.patches or [ ]) ++ [
           (pkgs.fetchpatch {
             url = "https://patch-diff.githubusercontent.com/raw/element-hq/synapse/pull/19723.patch";
-            hash = "sha256-p9IMyatYOn4BiccUTD8YFEUfz5Tx9NpsU6g8wKRkqRU=";
+            hash = "sha256-03Tg21w9WHQ7vTCGez53EcS4fuciTK3Mvu+d/+Xn8Ww=";
           })
         ];
       });

@@ -45,7 +45,7 @@
   networking.extraHosts = ''
     127.0.0.1     fritz.box
     # Generated from asking 172.18.0.1 on an ice
-    10.101.64.121 login.wifionice.de
+    100.64.1.2 login.wifionice.de
     172.18.1.110  iceportal.de
     172.18.1.110  zugportal.de
     172.18.1.110  www.iceportal.de
@@ -53,6 +53,7 @@
     172.18.1.100 api.filme-serien.iceportal.de
     172.18.1.100 assets.filme-serien.iceportal.de
     10.1.0.2 wifi.sncf
+    10.97.0.1 dsbwifi.dk
   '';
 
   networking.networkmanager.dispatcherScripts = [
@@ -88,6 +89,8 @@
           ${lib.getExe pkgs.curlWithGnuTls} 'https://wifi.sncf/router/api/connection/activate/auto' -H 'content-type: application/json' --data-raw '{"without21NetConnection":false}'
         elif [ "$WIFI_NAME" == "WIFIonICE" ]; then
           ${lib.getExe pkgs.curlWithGnuTls} https://login.wifionice.de/auth_register_online -H 'Content-Type: application/x-www-form-urlencoded' --data-raw 'enc_url=&tncs=true'
+        elif [ "$WIFI_NAME" == "DSB_Wi-Fi" ]; then
+          ${lib.getExe pkgs.curlWithGnuTls} 'https://dsbwifi.dk/login.php' --data-raw 'language=dk'
         else
           logger "Connected to \"$WIFI_NAME\", not any db wifi. Ignoring..."
         fi

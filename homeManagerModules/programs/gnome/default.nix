@@ -90,6 +90,36 @@
       '';
     };
 
+    xdg.configFile."argos/10-ceske-drahy.5s.sh" = {
+      force = true;
+      executable = true;
+      # See comment above
+      text = ''
+        #!/usr/bin/env bash
+        nmcli connection show --active | grep "CDWiFi" > /dev/null 
+        if  [ $? -eq 0 ];
+        then
+          output=$(${pkgs.lib.getExe pkgs.curlWithGnuTls} -s --insecure https://cdwifi.cz/portal/api/vehicle/realtime?localTime=$(($(${lib.getExe' pkgs.coreutils "date"} +%s) * 1000)))
+
+          if [ $(echo $output | wc -c) -gt 1 ];
+          then	
+            speed=$(echo $output | ${pkgs.lib.getExe pkgs.jq} --raw-output ".speed")
+            gps_lat=$(echo $output | ${pkgs.lib.getExe pkgs.jq} --raw-output ".gpsLat")
+            gps_lng=$(echo $output | ${pkgs.lib.getExe pkgs.jq} --raw-output ".gpsLng")
+        	 
+            echo "$speed km/h"
+            echo "---"
+            echo "GPS Lat: $gps_lat"
+            echo "GPS Lng: $gps_lng"
+          else
+            echo "---"
+          fi
+        else
+          echo "---"
+        fi
+      '';
+    };
+
     dconf.settings = {
       # Gnome backend settings
       "org/gnome/mutter" = {

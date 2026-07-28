@@ -54,6 +54,7 @@
     172.18.1.100 assets.filme-serien.iceportal.de
     10.1.0.2 wifi.sncf
     10.97.0.1 dsbwifi.dk
+    10.200.0.10 cdwifi.cz
   '';
 
   networking.networkmanager.dispatcherScripts = [
@@ -91,6 +92,8 @@
           ${lib.getExe pkgs.curlWithGnuTls} https://login.wifionice.de/auth_register_online -H 'Content-Type: application/x-www-form-urlencoded' --data-raw 'enc_url=&tncs=true'
         elif [ "$WIFI_NAME" == "DSB_Wi-Fi" ]; then
           ${lib.getExe pkgs.curlWithGnuTls} 'https://dsbwifi.dk/login.php' --data-raw 'language=dk'
+        elif [ "$WIFI_NAME" == "CDWiFi" ]; then
+          ${lib.getExe pkgs.curlWithGnuTls} --insecure 'https://cdwifi.cz/portal/api/vehicle/gateway/user/authenticate?category=internet&url=https%3A%2F%2Fcdwifi.cz%2Fportal%2Fapi%2Fvehicle%2Fgateway%2Fuser%2Fsuccess&onerror=https%3A%2F%2Fcdwifi.cz%2Fportal%2Fapi%2Fvehicle%2Fgateway%2Fuser%2Ferror'
         else
           logger "Connected to \"$WIFI_NAME\", not any db wifi. Ignoring..."
         fi

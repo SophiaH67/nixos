@@ -91,6 +91,11 @@
       };
     };
 
-    sophices.immich-uploader.enable = true;
+    sophices.immich-uploader = {
+      enable = true;
+      folders = [
+        "~/Pictures"
+      ];
+    };
   };
 }

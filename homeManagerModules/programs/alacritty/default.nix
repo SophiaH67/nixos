@@ -18,7 +18,8 @@
           {
             key = "Backspace";
             mods = "Control";
-            chars = "\\u0017";
+            # https://github.com/molarmanful/nix-cfg/blob/master/modules/wrappers/alacritty/default.nix#L98
+            chars = builtins.fromJSON ''"\u0017"'';
           }
         ];
       };

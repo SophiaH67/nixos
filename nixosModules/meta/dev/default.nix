@@ -28,5 +28,6 @@
 
     environment.enableDebugInfo = true;
     services.nixseparatedebuginfod2.enable = true;
+    programs.ccache.enable = true;
   };
 }

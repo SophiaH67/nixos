@@ -21,7 +21,7 @@
       }"
     ];
     systemd.user.timers.immich-uploader = {
-      Unit.Description = "Upload folders to immich (timer).";
+      Unit.Description = "Upload folders to immich (timer)";
       Timer.OnCalendar = [
         "*:0/15"
       ];
@@ -38,6 +38,35 @@
         ExecStart = pkgs.writeShellScript "immich-uploader" ''
           ${lib.getExe pkgs.immich-cli} upload -r ${lib.strings.join " " config.sophices.immich-uploader.folders}
         '';
+      };
+    };
+    systemd.user.services.immich-zv-e10-ingest = {
+      Unit = {
+        Description = "Ingest zv-e10 images";
+        Requires = "run-media-sophia-359C\\x2d8BAE.mount";
+        After = "run-media-sophia-359C\\x2d8BAE.mount";
+      };
+      Install = {
+        WantedBy = [ "run-media-sophia-359C\\x2d8BAE.mount" ];
+      };
+      Service = {
+        Type = "oneshot";
+        Environment = [
+          "PATH=${
+            lib.makeBinPath (
+              with pkgs;
+              [
+                findutils
+                gnugrep
+                coreutils
+                imagemagick
+                immich-cli
+                libnotify
+              ]
+            )
+          }"
+        ];
+        ExecStart = pkgs.writeShellScript "immich-zv-e10-ingest" (builtins.readFile ./ingest-zv-e10.sh);
       };
     };
   };

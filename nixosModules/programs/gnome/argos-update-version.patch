@@ -1,13 +1,12 @@
 diff --git a/argos@pew.worldwidemann.com/metadata.json b/argos@pew.worldwidemann.com/metadata.json
-index 8ff2fa1..61decf0 100644
+index 4b8501c..61decf0 100644
 --- a/argos@pew.worldwidemann.com/metadata.json
 +++ b/argos@pew.worldwidemann.com/metadata.json
-@@ -8,6 +8,8 @@
-     "46",
+@@ -9,6 +9,7 @@
      "47",
      "48",
--    "49"
-+    "49",
+     "49",
+-    "50"
 +    "50",
 +    "50.1"
    ]

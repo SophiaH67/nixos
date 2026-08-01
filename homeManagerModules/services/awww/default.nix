@@ -18,6 +18,8 @@
       ];
     };
 
+    systemd.user.services.awww.Install.WantedBy = lib.mkForce [ ];
+
     services.darkman.darkModeScripts.aww = ''
       WAYLAND_DISPLAY=wayland-1 ${lib.getExe pkgs.awww} img ${nixos-config.sophrams.wallpaper.file-dark}
     '';

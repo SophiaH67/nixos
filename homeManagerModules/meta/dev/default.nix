@@ -38,6 +38,7 @@
     ];
 
     sophrams.vscode.enable = true;
+    sophrams.volute.enable = true;
     sophrams.firefox.enable = true;
     sophrams.gpg.enable = true;
   };

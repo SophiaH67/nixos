@@ -16,6 +16,7 @@
     ./nvim
     ./prismlauncher
     ./tmux
+    ./volute
     ./vscode
     ./zsh
   ];

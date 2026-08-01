@@ -191,6 +191,7 @@ in
     };
 
     # -=-=- Nix -=-=-
+    soph.deslop.enable = true;
     virtualisation.vmVariant = {
       virtualisation.tpm.enable = true;
       virtualisation.memorySize = 3072;

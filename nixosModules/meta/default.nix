@@ -5,6 +5,7 @@
     ./base-gui
     ./base-vm
     ./comms
+    ./deslop
     ./dev
     ./drawing
     ./embedded

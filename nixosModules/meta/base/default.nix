@@ -42,6 +42,7 @@ in
       ../../../homeManagerModules
       inputs.nixcord.homeModules.nixcord
       inputs.agenix.homeManagerModules.age
+      inputs.nixvim.homeModules.nixvim
     ];
     home-manager.users.sophia = {
       soph.base.enable = true;

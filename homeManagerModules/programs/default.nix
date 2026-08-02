@@ -16,6 +16,7 @@
     ./niri
     ./nvim
     ./prismlauncher
+    ./sway
     ./tmux
     ./volute
     ./vscode

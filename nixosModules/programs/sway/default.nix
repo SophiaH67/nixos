@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -9,6 +10,7 @@
   config = lib.mkIf config.sophrams.sway.enable {
     programs.sway = {
       enable = true;
+      package = pkgs.swayfx;
       wrapperFeatures = {
         base = true;
         gtk = true;

@@ -123,11 +123,11 @@
             sha256 = "sha256-/Bz+SpCNM5gEMsSRyYe92CxH1amvSrRpvMZ0RyU8YFU=";
             version = "1.0.38";
           })
-          # Buster
+          # Cookies.txt
           (createChromiumExtension {
-            id = "mpbjkejclgfgadiemmefgebjfooflfhl";
-            sha256 = "sha256-u2uOMy9VJ1BwEuxJRGJhYPbU2D8YKSEA+6j7hKtuF9w=";
-            version = "3.4.0";
+            id = "cclelndahbckbenkjhflpdbgdldlbecc";
+            sha256 = "sha256-K7DpVES1k6UwQaOHhSgBF5ce9EBNHRgg2RH3ZXk5y3Y=";
+            version = "0.7.2";
           })
         ];
     };

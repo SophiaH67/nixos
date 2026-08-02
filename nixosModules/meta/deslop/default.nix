@@ -11,7 +11,8 @@
     nixpkgs.overlays = [
       (final: prev: {
         # They managed to vibeslop away their database.. Idiots
-        pocket-id = pkgs.callPackage ./pocket-id.nix {};
+        pocket-id = pkgs.callPackage ./pocket-id.nix { };
+        rsync = pkgs.callPackage ./rsync.nix { };
       })
     ];
   };

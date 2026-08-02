@@ -47,6 +47,8 @@ in
       soph.base.enable = true;
     };
 
+    users.motd = "Hack for the sake of hacking!";
+
     users.users.sophia = {
       isNormalUser = true;
       description = "Sop";

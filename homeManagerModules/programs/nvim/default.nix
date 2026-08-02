@@ -19,6 +19,7 @@
       plugins = with pkgs.vimPlugins; [
         nvim-lspconfig
         nvim-cmp
+        ctrlp-vim
       ];
     };
   };

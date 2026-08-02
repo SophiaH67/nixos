@@ -7,6 +7,7 @@
     ./embedded
     ./gaming
     ./gui
+    ./music
     ./vr
   ];
 }

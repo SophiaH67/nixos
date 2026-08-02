@@ -50,7 +50,7 @@ in
     users.users.sophia = {
       isNormalUser = true;
       description = "Sop";
-      packages = [ pkgs.alacritty ]; # So servers accept my TERM= variable
+      packages = [ pkgs.alacritty-graphics ]; # So servers accept my TERM= variable
       extraGroups = [
         "wheel"
         "dialout"
@@ -168,7 +168,7 @@ in
       sbctl
       usbutils
       binutils
-      openrsync
+      rsync
       waypipe
     ];
     environment.defaultPackages = lib.mkForce [ ];

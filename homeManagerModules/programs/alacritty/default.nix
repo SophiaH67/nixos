@@ -11,6 +11,7 @@
     programs.alacritty = {
       enable = true;
       theme = null;
+      package = pkgs.alacritty-graphics;
       settings = {
         general.import = [ "${config.xdg.configHome}/alacritty/_theme.toml" ];
 

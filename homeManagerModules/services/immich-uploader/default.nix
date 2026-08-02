@@ -20,23 +20,16 @@
         nixos-config.age.secrets."immich-auth.yml".path
       }"
     ];
-    systemd.user.timers.immich-uploader = {
-      Unit.Description = "Upload folders to immich (timer)";
-      Timer.OnCalendar = [
-        "*:0/15"
-      ];
-      Install.WantedBy = [ "timers.target" ];
-    };
     systemd.user.services.immich-uploader = {
       Unit = {
-        Description = "Upload some folders to immich.";
+        Description = "Upload and monitor some folders to immich.";
       };
       Install = {
         WantedBy = [ "default.target" ];
       };
       Service = {
         ExecStart = pkgs.writeShellScript "immich-uploader" ''
-          ${lib.getExe pkgs.immich-cli} upload -r ${lib.strings.join " " config.sophices.immich-uploader.folders}
+          ${lib.getExe pkgs.immich-cli} upload --visibility archive -r --watch ${lib.strings.join " " config.sophices.immich-uploader.folders}
         '';
       };
     };

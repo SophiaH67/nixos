@@ -99,7 +99,6 @@
   environment.etc."secret1.src".text = config.age.secrets.secret1.path;
 
   programs.nix-ld.enable = true; # Needed for vscode gdb to work
-  sophices.renovate.enable = lib.mkForce false;
 
   soph.gaming.enable = lib.mkForce false;
 

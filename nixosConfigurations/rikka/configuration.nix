@@ -119,7 +119,6 @@
 
   services.hardware.bolt.enable = true;
 
-  sophices.renovate.enable = true;
   soph.dev.enable = true;
   soph.comms.enable = true;
 

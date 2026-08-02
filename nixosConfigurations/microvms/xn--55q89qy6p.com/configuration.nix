@@ -3,7 +3,7 @@
   networking.hostName = "xn--55q89qy6p";
   networking.domain = "com";
 
-  microvm.mem = 2049;
+  microvm.mem = 4096;
   microvm.vcpu = 4;
 
   networking.firewall.allowedTCPPorts = [ 22 ];
@@ -46,6 +46,8 @@
     };
     wantedBy = [ "multi-user.target" ];
   };
+
+  sophices.renovate.enable = true;
 
   microvm.shares = [
     {

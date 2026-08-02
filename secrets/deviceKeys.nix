@@ -12,6 +12,7 @@ rec {
 
   microvm-roboco = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILVYgBYH+2s0d+vQ5piUEASTr3KCUNis0i4FCusH+ZUA";
   microvm-stats-soph-zip = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnhijlC8zOJ4Juok/QCImhpXuMlCqlEDflkCkhSFUEA";
+  microvm-xn--55q89qy6p = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID23/U6j0PRU3iz6mSd9L8fefDO14Pfe8tXWOvTQhuWL";
 
   stats = microvm-stats-soph-zip;
 }

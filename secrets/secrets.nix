@@ -51,16 +51,13 @@ with deviceKeys;
   ];
 
   "renovate-haizakura.id_ed25519.age".publicKeys = [
-    rikka
-    soph-main
+    microvm-xn--55q89qy6p
   ];
   "renovate-token.age".publicKeys = [
-    rikka
-    soph-main
+    microvm-xn--55q89qy6p
   ];
   "renovate-gh-token.age".publicKeys = [
-    rikka
-    soph-main
+    microvm-xn--55q89qy6p
   ];
 
   "skeb-scraper.env.age".publicKeys = developers ++ [ kiara ];

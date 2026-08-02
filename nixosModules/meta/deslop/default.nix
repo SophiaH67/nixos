@@ -12,7 +12,7 @@
       (final: prev: {
         # They managed to vibeslop away their database.. Idiots
         pocket-id = pkgs.callPackage ./pocket-id.nix { };
-        rsync = pkgs.callPackage ./rsync.nix { };
+        rsync-good = pkgs.callPackage ./rsync.nix { };
       })
     ];
   };

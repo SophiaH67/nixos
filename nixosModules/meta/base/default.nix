@@ -168,7 +168,7 @@ in
       sbctl
       usbutils
       binutils
-      rsync
+      rsync-good
       waypipe
     ];
     environment.defaultPackages = lib.mkForce [ ];

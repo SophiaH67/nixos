@@ -43,7 +43,7 @@
   };
   home-manager.users.paci = {
     soph.base.enable = true;
-    home.packages = with pkgs; [ rsync ];
+    home.packages = with pkgs; [ rsync-good ];
   };
 
   users.users.sophia.uid = 1000;

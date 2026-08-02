@@ -33,6 +33,15 @@
             patches = [ ./argos-update-version.patch ];
           };
         };
+        nautilus = prev.nautilus.overrideAttrs (prevAttrs: {
+          buildInputs =
+            prevAttrs.buildInputs
+            ++ (with pkgs.gst_all_1; [
+              gst-plugins-good
+              gst-plugins-bad
+              gst-plugins-ugly
+            ]);
+        });
       })
     ];
 

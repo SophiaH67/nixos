@@ -30,6 +30,7 @@
       self.packages.${stdenv.hostPlatform.system}.thirtyninec3-font
       dosis
       liberation_ttf
+      nerd-fonts.caskaydia-mono
     ];
 
     services.earlyoom.enable = true;

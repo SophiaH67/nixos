@@ -12,6 +12,7 @@
     ./gpg
     ./htop
     ./keepassxc
+    ./kitty
     ./niri
     ./nvim
     ./prismlauncher

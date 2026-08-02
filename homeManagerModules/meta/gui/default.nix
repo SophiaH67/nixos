@@ -15,6 +15,7 @@
     sophrams.discord.enable = true;
     sophrams.keepassxc.enable = true;
     sophices.darkman.enable = true;
+    sophrams.kitty.enable = true;
 
     home.packages = with pkgs; [
       atool
@@ -78,17 +79,6 @@
       };
       gpg = {
         enable = true;
-      };
-      kitty = {
-        enable = true;
-        font = {
-          name = "CaskaydiaCove NF Regular";
-          size = 11;
-        };
-        themeFile = "CLRS";
-        extraConfig = ''
-          allow_remote_control yes
-        '';
       };
     };
 

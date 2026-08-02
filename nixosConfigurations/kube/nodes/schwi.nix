@@ -6,6 +6,7 @@
   services.ex-machina.init = true;
 
   # Schwi is TV Machine
+  sophices.builder.enable = lib.mkForce false;
   soph.base-gui.enable = true;
   powerManagement.cpuFreqGovernor = "performance";
   services.displayManager.gdm.autoSuspend = false;

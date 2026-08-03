@@ -1,21 +1,32 @@
-{ config, ... }: {
+{ config, pkgs, ... }:
+let
+  mkForward = port: {
+    description = "Forward traffic from IPv4 to IPv6";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    script =
+      let
+        listenIPv6 = "[::]";
+        targetIPv6 = "[${config.containers.monero.localAddress6}]";
+      in
+      "${pkgs.socat}/bin/socat TCP6-LISTEN:${toString port},bind=${listenIPv6},reuseaddr,fork TCP6:${targetIPv6}:${toString port}";
+    serviceConfig = {
+      User = "nobody";
+      Group = "nogroup";
+      AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+      Restart = "always";
+      RestartSec = 5;
+    };
+  };
+in
+{
   networking.firewall.allowedTCPPorts = [
     18080
     18081
   ];
 
-  networking.nat.forwardPorts = [
-    {
-      destination = "[${config.containers.monero.localAddress6}]:18080";
-      proto = "tcp";
-      sourcePort = 18080;
-    }
-    {
-      destination = "[${config.containers.monero.localAddress6}]:18081";
-      proto = "tcp";
-      sourcePort = 18081;
-    }
-  ];
+  systemd.services.forward-18080 = mkForward 18080;
+  systemd.services.forward-18081 = mkForward 18081;
 
   containers.monero = {
     autoStart = true;

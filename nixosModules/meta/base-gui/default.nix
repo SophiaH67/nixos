@@ -18,6 +18,7 @@
     sophrams.sway.enable = true;
 
     sophrams.chromium.enable = true;
+    sophices.tor.enable = true;
 
     hardware.bluetooth.enable = true;
 

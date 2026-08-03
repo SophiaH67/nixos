@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -13,7 +14,16 @@
       enable = true;
       client = {
         enable = true;
+        socksListenAddress = {
+          IsolateDestAddr = true;
+          addr = "[::1]";
+          port = 9050;
+        };
       };
     };
+
+    environment.systemPackages = with pkgs; [
+      torsocks
+    ];
   };
 }

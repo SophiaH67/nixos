@@ -13,7 +13,11 @@
   };
 
   config = lib.mkIf config.sophrams.sway.enable {
-    home.packages = with pkgs; [ rofi ];
+    home.packages = with pkgs; [
+      rofi
+      playerctl
+      brightnessctl
+    ];
     wayland.windowManager.sway = {
       enable = true;
       package = null;
@@ -105,6 +109,14 @@
           "Mod4+Shift+t" = "exec darkman toggle";
           "Mod4+d" = "exec rofi -show drun";
           "Mod4" = "exec rofi -show drun";
+          "XF86AudioPlay" = "exec playerctl play-pause";
+          "XF86AudioNext" = "exec playerctl next";
+          "XF86AudioPrev" = "exec playerctl previous";
+          "XF86AudioRaiseVolume" = "exec pactl set-sink-volume @DEFAULT_SINK@ +5%";
+          "XF86AudioLowerVolume" = "exec pactl set-sink-volume @DEFAULT_SINK@ -5%";
+          "XF86AudioMute" = "exec pactl set-sink-mute @DEFAULT_SINK@ toggle";
+          "XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
+          "XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
         };
       };
       extraConfig = ''

@@ -1,7 +1,20 @@
-{
+{ config, ... }: {
   networking.firewall.allowedTCPPorts = [
     18080
     18081
+  ];
+
+  networking.nat.forwardPorts = [
+    {
+      destination = "[${config.containers.monero.localAddress6}]:18080";
+      proto = "tcp";
+      sourcePort = 18080;
+    }
+    {
+      destination = "[${config.containers.monero.localAddress6}]:18081";
+      proto = "tcp";
+      sourcePort = 18081;
+    }
   ];
 
   containers.monero = {
@@ -18,19 +31,6 @@
       };
     };
 
-    forwardPorts = [
-      {
-        containerPort = 18080;
-        hostPort = 18080;
-        protocol = "tcp";
-      }
-      {
-        containerPort = 18081;
-        hostPort = 18081;
-        protocol = "tcp";
-      }
-    ];
-
     ephemeral = true;
 
     config =
@@ -39,6 +39,11 @@
         ...
       }:
       {
+        networking.firewall.allowedTCPPorts = [
+          18080
+          18081
+        ];
+
         services.monero = {
           enable = true;
           dataDir = "/data";

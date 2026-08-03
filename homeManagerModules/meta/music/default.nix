@@ -23,5 +23,7 @@
       enable = true;
       config = builtins.readFile ./rmpc-config;
     };
+
+    services.mpd-mpris.enable = true;
   };
 }

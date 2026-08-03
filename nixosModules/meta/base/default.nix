@@ -194,6 +194,17 @@ in
     };
 
     # -=-=- Nix -=-=-
+    nixpkgs.overlays =
+      let
+        pkgs-stable = import inputs.nixpkgs-stable {
+          system = pkgs.stdenv.hostPlatform.system;
+        };
+      in
+      [
+        (final: prev: {
+          feather = pkgs-stable.feather;
+        })
+      ];
     soph.deslop.enable = true;
     virtualisation.vmVariant = {
       virtualisation.tpm.enable = true;

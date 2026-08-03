@@ -28,6 +28,7 @@
       gparted
       xeyes
       tor-browser
+      feather
       qpwgraph
       pwvucontrol
       cavalier

@@ -20,7 +20,7 @@
     gtk.cursorTheme = {
       name = "Adwaita";
       package = pkgs.gnome.adwaita-icon-theme;
-      size = 16;
+      size = 20;
     };
 
     home.packages = with pkgs; [

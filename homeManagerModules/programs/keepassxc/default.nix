@@ -14,6 +14,7 @@
         "ayumu"
         "rikka"
         "Yukihana Lamy"
+        "mococo"
       ];
       label = "Keepass XC";
     };

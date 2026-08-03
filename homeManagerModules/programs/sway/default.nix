@@ -2,6 +2,7 @@
   lib,
   config,
   nixos-config,
+  pkgs,
   ...
 }:
 {
@@ -12,6 +13,7 @@
   };
 
   config = lib.mkIf config.sophrams.sway.enable {
+    home.packages = with pkgs; [ rofi ];
     wayland.windowManager.sway = {
       enable = true;
       package = null;
@@ -24,6 +26,14 @@
             always = true;
           }
         ];
+        fonts = {
+          names = [ "CaskaydiaCove Nerd Font" ];
+          size = 10.0;
+          style = "Normal";
+        };
+        seat."*" = {
+          xcursor_theme = "${config.gtk.cursorTheme.name} ${toString config.gtk.cursorTheme.size}";
+        };
         input."*" = {
           dwt = "disabled";
           tap = "disabled";
@@ -92,6 +102,8 @@
           "Mod4+w" = "layout tabbed";
           "Mod4+q" = "kill";
           "Mod4+Shift+t" = "exec darkman toggle";
+          "Mod4+d" = "exec rofi -show drun";
+          "Mod4" = "exec rofi -show drun";
         };
       };
       extraConfig = ''
@@ -104,7 +116,26 @@
         shadow_color #0000007F
 
         gaps inner 8
+
+        include ${config.xdg.configHome}/sway/_theme
       '';
     };
+
+    home.activation.createSwayThemeIfNotExistant = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -f "${config.xdg.configHome}/sway/_theme" ]; then
+        ln -s "${./catppuccin-latte}" "${config.xdg.configHome}/sway/_theme";
+      fi
+    '';
+
+    # todo: sway reload is broken
+    services.darkman.darkModeScripts.sway = ''
+      ln -fs ${./catppuccin-mocha} ${config.xdg.configHome}/sway/_theme
+      SWAYSOCK=$XDG_RUNTIME_DIR/sway-ipc.$UID.$(pgrep -x sway).sock swaymsg reload
+    '';
+
+    services.darkman.lightModeScripts.sway = ''
+      ln -fs ${./catppuccin-latte} ${config.xdg.configHome}/sway/_theme
+      SWAYSOCK=$XDG_RUNTIME_DIR/sway-ipc.$UID.$(pgrep -x sway).sock swaymsg reload
+    '';
   };
 }

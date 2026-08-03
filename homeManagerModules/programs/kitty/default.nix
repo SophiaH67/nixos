@@ -26,7 +26,7 @@
     };
 
     home.activation.createKittyThemeIfNotExistant = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ ! -f "${config.xdg.configHome}/kitty/_theme.toml"]; then
+      if [ ! -f "${config.xdg.configHome}/kitty/_theme.conf" ]; then
         ln -s "${pkgs.kitty-themes}/share/kitty-themes/themes/Catppuccin-Latte.conf" "${config.xdg.configHome}/kitty/_theme.conf";
       fi
     '';

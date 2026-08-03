@@ -17,6 +17,12 @@
     sophices.darkman.enable = true;
     sophrams.kitty.enable = true;
 
+    gtk.cursorTheme = {
+      name = "Adwaita";
+      package = pkgs.gnome.adwaita-icon-theme;
+      size = 16;
+    };
+
     home.packages = with pkgs; [
       atool
       httpie

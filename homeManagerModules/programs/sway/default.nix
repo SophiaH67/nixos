@@ -120,6 +120,10 @@
 
         include ${config.xdg.configHome}/sway/_theme
       '';
+      # Fixes signal
+      extraSessionCommands = ''
+        export XDG_CURRENT_DESKTOP="sway:gnome"
+      '';
     };
 
     home.activation.createSwayThemeIfNotExistant = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

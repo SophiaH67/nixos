@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 {
@@ -10,6 +9,7 @@
   config = lib.mkIf config.soph.music.enable {
     services.mpd = {
       enable = true;
+      network.startWhenNeeded = true;
       musicDirectory = "${config.home.homeDirectory}/Music";
       extraConfig = ''
         audio_output {

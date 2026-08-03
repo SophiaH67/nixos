@@ -74,6 +74,7 @@ in
     environment.variables = {
       EDITOR = "nvim";
       PAGER = "less";
+      LESS = "--RAW-CONTROL-CHARS --mouse --wheel-lines=5 --use-color";
     };
 
     # -=-=- Boot -=-=-

@@ -173,7 +173,7 @@
 
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {
         binding = "<Super>t";
-        command = "${pkgs.lib.getExe pkgs.alacritty}";
+        command = "${pkgs.lib.getExe config.programs.alacritty.package}";
         name = "Open a terminal";
       };
 

@@ -32,6 +32,10 @@ in
     nix.distributedBuilds = true;
     nix.settings.builders-use-substitutes = true;
 
+    nix.settings.substituters = lib.mkForce [
+      "ssh-ng://isla-builder@builder.mococo.isla"
+    ];
+
     nix.buildMachines = (
       map (hostName: {
         hostName = "builder.${hostName}.isla";
@@ -39,6 +43,7 @@ in
         systems = [
           "x86_64-linux"
           "aarch64-linux"
+          "i686-linux" # ???
         ];
         # No ssh-ng because no support yet for builders-use-substitutes
         # https://github.com/NixOS/nix/issues/4665
@@ -46,7 +51,8 @@ in
         supportedFeatures = [
           "nixos-test"
           "kvm"
-        ];
+        ]
+        ++ lib.optional (hostName == "mococo") "big-parallel";
         speedFactor = if builtins.hasAttr hostName speedFactors then speedFactors.${hostName} else 10;
       }) builderHostnames
     );

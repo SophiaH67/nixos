@@ -31,6 +31,8 @@ in
 
       useDefaultShell = true;
 
+      extraGroups = lib.mkIf config.sophices.ssh.enable [ "sshable" ];
+
       openssh.authorizedKeys.keys = map (name: deviceKeys.${name}) builderUserHostnames;
     };
 

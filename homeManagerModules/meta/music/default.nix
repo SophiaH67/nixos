@@ -1,10 +1,22 @@
 {
   config,
   lib,
+  nixos-config,
+  pkgs,
   ...
 }:
 {
   options.soph.music.enable = lib.mkEnableOption "Soph Homemanager Music";
+  options.soph.music.ssh.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = nixos-config.sophices.isla.enable;
+    description = "Soph Homemanager Music Ssh Mount";
+  };
+  options.soph.music.ssh.user = lib.mkOption {
+    type = lib.types.str;
+    default = "sophia";
+    description = "Soph Homemanager Music Ssh Mount";
+  };
 
   config = lib.mkIf config.soph.music.enable {
     services.mpd = {
@@ -25,5 +37,20 @@
     };
 
     services.mpd-mpris.enable = true;
+
+    home.packages = lib.mkIf config.soph.music.ssh.enable [ pkgs.sshfs ];
+
+    systemd.user.mounts = lib.mkIf config.soph.music.ssh.enable {
+      "home-sophia-Music" = {
+        Unit.Description = "SSHFS for mococo Music";
+        Install.WantedBy = [ "default.target" ];
+        Mount = {
+          What = "${config.soph.music.ssh.user}@mococo:/Fuwawa/home/sophia/Music";
+          Where = "${config.home.homeDirectory}/Music";
+          Type = "fuse.sshfs";
+          Options = "_netdev,idmap=user,x-systemd-automount";
+        };
+      };
+    };
   };
 }

@@ -101,7 +101,10 @@
   programs.nix-ld.enable = true; # Needed for vscode gdb to work
 
   soph.gaming.enable = lib.mkForce false;
-  home-manager.users.sophia.soph.dev-vr.enable = lib.mkForce false;
+  home-manager.users.sophia = {
+    soph.dev-vr.enable = lib.mkForce false;
+    soph.music.ssh.user = "alice";
+  };
 
   # For simonsvoss smartstick AX
   boot.kernelModules = [ "ftdi_sio" ];

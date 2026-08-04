@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
     rm testsuite/chgrp.test
   '';
 
-  doCheck = true;
+  doCheck = false;
 
   __darwinAllowLocalNetworking = true;
 

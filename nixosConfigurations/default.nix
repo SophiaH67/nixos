@@ -36,7 +36,6 @@ let
   exMachinaModules = [
     ./kube/nodes/hardware-configuration.nix
     ./kube/nodes/disko.nix
-    ../common/alice.nix
     microvm.nixosModules.host
     nixos-hardware.nixosModules.gmktec-nucbox-g3-plus
   ]

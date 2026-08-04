@@ -46,5 +46,25 @@
     home.packages = with pkgs; [ rsync-good ];
   };
 
+  users.groups.alice = { };
+  users.users.alice = {
+    description = "Alice User (mainly for proxying)";
+    group = "alice";
+    extraGroups = [
+      "sshable"
+      "wheel"
+    ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICIi54eGW5JePFpM0nFL46TQf+kJyxGBzBVJmePHo8Y9 shage2@allegion.com"
+    ];
+
+    isNormalUser = true;
+    packages = with pkgs; [ zsh ];
+    shell = pkgs.zsh;
+  };
+  home-manager.users.alice = {
+    soph.base.enable = true;
+  };
+
   users.users.sophia.uid = 1000;
 }

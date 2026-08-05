@@ -140,6 +140,7 @@
 
     home.activation.createSwayThemeIfNotExistant = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       if [ ! -f "${config.xdg.configHome}/sway/_theme" ]; then
+        mkdir -p "${config.xdg.configHome}/sway"
         ln -s "${./catppuccin-latte}" "${config.xdg.configHome}/sway/_theme";
       fi
     '';

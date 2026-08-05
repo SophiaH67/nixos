@@ -28,6 +28,13 @@
           type            "pipewire"
           name            "PipeWire output"
         }
+
+        audio_output {
+          type   "fifo"
+          name   "my_fifo"
+          path   "/tmp/mpd.fifo"
+          format "44100:16:2"
+        }
       '';
     };
 
@@ -38,7 +45,12 @@
 
     services.mpd-mpris.enable = true;
 
-    home.packages = lib.mkIf config.soph.music.ssh.enable [ pkgs.sshfs ];
+    home.packages =
+      with pkgs;
+      [
+        cava
+      ]
+      ++ (lib.optional config.soph.music.ssh.enable pkgs.sshfs);
 
     systemd.user.mounts = lib.mkIf config.soph.music.ssh.enable {
       "home-sophia-Music" = {

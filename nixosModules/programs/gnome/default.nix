@@ -6,11 +6,6 @@
 }:
 {
   options.sophrams.gnome.enable = lib.mkEnableOption "Soph Gnome";
-  options.sophrams.gnome.autoLogin = lib.mkOption {
-    type = lib.types.str;
-    default = false;
-    description = "Auto login user";
-  };
   options.sophrams.gnome.cloudflare-warp = lib.mkOption {
     type = lib.types.bool;
     default = false;
@@ -19,11 +14,7 @@
 
   config = lib.mkIf config.sophrams.gnome.enable {
     services.desktopManager.gnome.enable = true;
-    services.displayManager.gdm.enable = true;
-    services.displayManager.autoLogin.user = config.sophrams.gnome.autoLogin;
     services.gnome.sushi.enable = true;
-    services.gnome.evolution-data-server.enable = true;
-    services.gnome.gnome-online-accounts.enable = true;
     services.gnome.gcr-ssh-agent.enable = false;
 
     nixpkgs.overlays = [
@@ -46,7 +37,6 @@
     ];
 
     programs.dconf.enable = true;
-    programs.evolution.enable = true;
 
     environment.systemPackages =
       with pkgs.gnomeExtensions;

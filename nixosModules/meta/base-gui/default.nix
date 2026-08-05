@@ -12,7 +12,8 @@
     soph.base.enable = true;
 
     sophrams.gnome.enable = true;
-    sophrams.gnome.autoLogin = "sophia";
+    services.displayManager.gdm.enable = true;
+    services.displayManager.autoLogin.user = "sophia";
 
     sophrams.niri.enable = true;
     sophrams.sway.enable = true;

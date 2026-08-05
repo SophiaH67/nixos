@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -16,5 +15,8 @@
     ];
 
     programs.calls.enable = true;
+    services.gnome.evolution-data-server.enable = true;
+    services.gnome.gnome-online-accounts.enable = true;
+    programs.evolution.enable = true;
   };
 }

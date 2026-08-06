@@ -6,6 +6,7 @@
     password: None,
     theme: None,
     cache_dir: None,
+    lyrics_dir: Some("/home/sophia/Music"),
     on_song_change: None,
     volume_step: 5,
     max_fps: 30,
@@ -275,9 +276,7 @@
     cava: (
         framerate: 60, // default 60
         autosens: true, // default true
-        sensitivity: 100, // default 100
-        lower_cutoff_freq: 50, // not passed to cava if not provided
-        higher_cutoff_freq: 10000, // not passed to cava if not provided
+        bars: 100,
         input: (
             method: Fifo,
             source: "/tmp/mpd.fifo",
@@ -285,8 +284,11 @@
             channels: 2,
             sample_bits: 16,
         ),
+        output: (
+            split_stereo: 1,
+        ),
         smoothing: (
-            noise_reduction: 77, // default 77
+            noise_reduction: 50, // default 77
             monstercat: false, // default false
             waves: false, // default false
         ),

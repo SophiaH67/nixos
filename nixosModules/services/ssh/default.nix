@@ -24,11 +24,12 @@
             shortName = lib.toUpper (builtins.substring 0 3 config.networking.hostName);
           in
           "${pkgs.writeText "${shortName}-banner" ''
-            -=-=- Establishing encrypted connection... -=-=-
-            [???]: Requesting Frontier Malitia administration for node ${lib.toUpper config.networking.hostName}
-            [${shortName}]: Receiving encrypted connection from ???...
-            [${shortName}]: Identification required for ???
-            [???]:
+              ／l、
+            （ﾟ､ ｡ ７
+              l  ~ヽ
+              じしf_,)ノ
+              ---------
+              [${shortName}]: Provide credentials
           ''}";
       };
       allowSFTP = true;

@@ -133,5 +133,4 @@
   systemd.services.NetworkManager-wait-online.enable = false;
 
   services.flatpak.enable = true;
-  services.displayManager.defaultSession = "sway";
 }

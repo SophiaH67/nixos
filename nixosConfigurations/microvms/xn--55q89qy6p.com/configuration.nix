@@ -15,6 +15,7 @@
     cid = 21;
     storage = 8192;
     varLibStorage = 16 * 1024;
+    varCacheStorage = 128 * 1024;
     ip = "2a02:810d:6f87:5980::b0c1";
 
     nginx = {

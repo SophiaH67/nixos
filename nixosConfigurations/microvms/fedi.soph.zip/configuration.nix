@@ -25,7 +25,7 @@ in
     enable = true;
     cid = 28;
 
-    varlibStorage = 32 * 1024; # for media and stuff as well
+    varLibStorage = 32 * 1024; # for media and stuff as well
     nginx = {
       enable = true;
       iocaine.enable = false; # websockets

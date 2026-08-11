@@ -274,7 +274,7 @@
       '';
 
     # iocaine keeps very basic state and metrics
-    soph.microvm.varlibStorage = lib.mkDefault 64;
+    soph.microvm.varLibStorage = lib.mkDefault 64;
     services.iocaine = {
       enable = config.soph.microvm.nginx.iocaine.enable;
       config = {

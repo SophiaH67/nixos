@@ -19,9 +19,14 @@
     description = "Soph MicroVM Storage (MB)";
     default = 128;
   };
-  options.soph.microvm.varlibStorage = lib.mkOption {
+  options.soph.microvm.varLibStorage = lib.mkOption {
     type = lib.types.number;
     description = "Soph varLib MicroVM Storage (MB) (0 = disabled)";
+    default = 0;
+  };
+  options.soph.microvm.varCacheStorage = lib.mkOption {
+    type = lib.types.number;
+    description = "Soph varcache MicroVM Storage (MB) (0 = disabled)";
     default = 0;
   };
   options.soph.microvm.ip = lib.mkOption {
@@ -84,19 +89,33 @@
         imageType = "qcow2";
       }
     ]
-    ++ lib.optional (config.soph.microvm.varlibStorage != 0) {
+    ++ lib.optional (config.soph.microvm.varLibStorage != 0) {
       image = "/persist/${config.networking.hostName}-varlib.qcow2";
       mountPoint = "/var/lib";
-      size = config.soph.microvm.varlibStorage;
+      size = config.soph.microvm.varLibStorage;
+      imageType = "qcow2";
+    }
+    ++ lib.optional (config.soph.microvm.varCacheStorage != 0) {
+      image = "/persist/${config.networking.hostName}-varcache.qcow2";
+      mountPoint = "/var/cache";
+      size = config.soph.microvm.varCacheStorage;
       imageType = "qcow2";
     };
     fileSystems = {
       "/persist".neededForBoot = lib.mkForce true;
     }
     // (
-      if (config.soph.microvm.varlibStorage != 0) then
+      if (config.soph.microvm.varLibStorage != 0) then
         {
           "/var/lib".neededForBoot = lib.mkForce true;
+        }
+      else
+        { }
+    )
+    // (
+      if (config.soph.microvm.varCacheStorage != 0) then
+        {
+          "/var/cache".neededForBoot = lib.mkForce true;
         }
       else
         { }

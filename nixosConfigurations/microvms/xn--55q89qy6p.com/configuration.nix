@@ -3,7 +3,7 @@
   networking.hostName = "xn--55q89qy6p";
   networking.domain = "com";
 
-  microvm.mem = 4096;
+  microvm.mem = 8192;
   microvm.vcpu = 4;
 
   networking.firewall.allowedTCPPorts = [ 22 ];
@@ -15,7 +15,7 @@
     cid = 21;
     storage = 8192;
     varLibStorage = 16 * 1024;
-    varCacheStorage = 128 * 1024;
+    varCacheStorage = 32 * 1024;
     ip = "2a02:810d:6f87:5980::b0c1";
 
     nginx = {
@@ -32,6 +32,17 @@
       };
     };
   };
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      renovate = prev.renovate.overrideAttrs (old: {
+        fixupPhase = ''
+          ${old.fixupPhase or ""}
+          cp ${./utils.js} $out/lib/node_modules/renovate/node_modules/.pnpm/adm-zip@0.5.17/node_modules/adm-zip/util/utils.js
+        '';
+      });
+    })
+  ];
 
   sophices.docker.enable = true;
   virtualisation.docker.daemon.settings.data-root = lib.mkForce "/persist/docker";
@@ -59,4 +70,10 @@
       proto = "virtiofs";
     }
   ];
+
+  fileSystems."/tmp" = {
+    device = "/var/cache";
+    fsType = "none";
+    options = [ "bind" ];
+  };
 }

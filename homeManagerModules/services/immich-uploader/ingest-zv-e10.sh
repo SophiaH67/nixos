@@ -4,7 +4,7 @@ set -o pipefail
 set -x
 
 MOUNT_FOLDER=/run/media/sophia/359C-8BAE
-FIRST_JPG=$(find $MOUNT_FOLDER/DCIM/100MSDCF/ | { grep JPG || true; } | head -1)
+FIRST_JPG=$(find $MOUNT_FOLDER/DCIM/ | { grep JPG || true; } | head -1)
 
 if [ -z "${FIRST_JPG}" ]; then
     notify-send 'No pictures to import' 'There were no pictures present on the SD Card' -a "ZV-E10 Importer"

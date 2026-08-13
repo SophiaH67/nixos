@@ -16,6 +16,7 @@
     services.desktopManager.gnome.enable = true;
     services.gnome.sushi.enable = true;
     services.gnome.gcr-ssh-agent.enable = false;
+    services.displayManager.defaultSession = "gnome";
 
     nixpkgs.overlays = [
       (final: prev: {

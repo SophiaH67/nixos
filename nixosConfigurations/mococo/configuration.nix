@@ -67,23 +67,10 @@
 
       # Syncthing
       59500
-
-      # Unifi
-      5671
-      8443
-      8080
-      6789
     ];
     allowedUDPPorts = [
       34197 # Factorio
       59500
-
-      # Unifi
-      1900
-      3478
-      5514
-      10001
-      10101
     ];
   };
 

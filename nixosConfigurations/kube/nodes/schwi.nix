@@ -29,8 +29,23 @@
       };
     };
   };
-  networking.firewall.allowedTCPPorts = [ 51593 ];
-  networking.firewall.allowedUDPPorts = [ 5353 ];
+  networking.firewall.allowedTCPPorts = [
+    51593
+    # Unifi
+    5671
+    8443
+    8080
+    6789
+  ];
+  networking.firewall.allowedUDPPorts = [
+    5353
+    # Unifi
+    1900
+    3478
+    5514
+    10001
+    10101
+  ];
   users.users.sophia.extraGroups = [
     "video"
     "render"

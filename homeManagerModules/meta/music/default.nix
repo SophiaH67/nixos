@@ -64,5 +64,15 @@
         };
       };
     };
+
+    systemd.user.services."mpd".Unit = lib.mkIf config.soph.music.ssh.enable {
+      RequiresMountsFor = [
+        "${config.home.homeDirectory}/Music"
+      ];
+      Requires = [
+        "pipewire.service"
+        "home-sophia-Music.mount"
+      ];
+    };
   };
 }

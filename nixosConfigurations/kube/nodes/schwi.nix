@@ -43,6 +43,7 @@
   networking.hostName = "schwi";
   networking.domain = "ex-machina.sophiah.gay";
   services.gnome.gnome-remote-desktop.enable = true;
+  sophices.docker.enable = true;
 
   systemd.user.services.soph-loopback-interface = {
     description = "Soph loopback interface";

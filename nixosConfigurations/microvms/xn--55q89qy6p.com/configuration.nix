@@ -33,17 +33,6 @@
     };
   };
 
-  nixpkgs.overlays = [
-    (final: prev: {
-      renovate = prev.renovate.overrideAttrs (old: {
-        fixupPhase = ''
-          ${old.fixupPhase or ""}
-          cp ${./utils.js} $out/lib/node_modules/renovate/node_modules/.pnpm/adm-zip@0.5.17/node_modules/adm-zip/util/utils.js
-        '';
-      });
-    })
-  ];
-
   sophices.docker.enable = true;
   virtualisation.docker.daemon.settings.data-root = lib.mkForce "/persist/docker";
 

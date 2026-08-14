@@ -175,33 +175,41 @@
     '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
   );
 
-  networking.bridges = {
-    br0 = {
-      interfaces = [ "eno1" ];
+  systemd.network = {
+    enable = true;
+
+    netdevs = {
+      "20-br0" = {
+        netdevConfig = {
+          Kind = "bridge";
+          Name = "br0";
+        };
+      };
     };
-  };
-  networking = {
-    interfaces.br0 = {
-      ipv6.addresses = [
-        {
-          address = "2a02:810d:6f87:5980:1ac0:4dff:fed9:df52";
-          prefixLength = 64;
-        }
-      ];
-      ipv4.addresses = [
-        {
-          address = "10.51.128.5";
-          prefixLength = 24;
-        }
-      ];
-    };
-    defaultGateway6 = {
-      address = "fe80::6f4:1cff:febd:55bb";
-      interface = "br0";
-    };
-    defaultGateway = {
-      address = "10.51.128.1";
-      interface = "br0";
+
+    networks = {
+      "30-enp3s0" = {
+        matchConfig.Name = "eno1";
+        networkConfig.Bridge = "br0";
+        linkConfig.RequiredForOnline = "enslaved";
+      };
+
+      "40-br0-dhcp" = {
+        matchConfig.Name = "br0";
+        networkConfig.DHCP = "no";
+
+        bridgeConfig = { };
+
+        address = [
+          "2a02:810d:6f87:5980:1ac0:4dff:fed9:df52/64"
+          "10.51.128.5/24"
+        ];
+
+        routes = [
+          { Gateway = "fe80::6f4:1cff:febd:55bb"; }
+          { Gateway = "10.51.128.1"; }
+        ];
+      };
     };
   };
 

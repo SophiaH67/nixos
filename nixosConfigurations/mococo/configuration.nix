@@ -175,6 +175,7 @@
     '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
   );
 
+  networking.useNetworkd = true;
   systemd.network = {
     enable = true;
 

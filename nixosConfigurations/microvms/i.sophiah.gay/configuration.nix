@@ -25,6 +25,10 @@
               proxyWebsockets = true;
               iocaine.enable = false;
               proxyPass = "http://[::1]:${toString config.services.immich.port}";
+              # idk if g also works but this should definitely work
+              extraConfig = ''
+                client_max_body_size 50000m;
+              '';
             };
           };
         };

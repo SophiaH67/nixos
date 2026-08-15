@@ -22,7 +22,7 @@
         "i.sophiah.gay" = {
           locations = {
             "/" = {
-              proxyPass = "http://127.0.0.1:${toString config.services.immich.port}";
+              proxyPass = "http://[::1]:${toString config.services.immich.port}";
             };
           };
         };

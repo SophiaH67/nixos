@@ -41,6 +41,7 @@
     # Todo; yeaaaah
     secretsFile = toString (
       pkgs.writeText "immich-secrets" ''
+        DB_USERNAME=postgres
         DB_PASSWORD=postgres
       ''
     );

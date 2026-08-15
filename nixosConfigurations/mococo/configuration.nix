@@ -229,6 +229,11 @@
       evaluatedConfig = self.nixosConfigurations.microvm-xn--55q89qy6p-com;
       restartIfChanged = true;
     };
+
+    microvm-i-sophiah-gay = {
+      evaluatedConfig = self.nixosConfigurations.microvm-i-sophiah-gay;
+      restartIfChanged = true;
+    };
   };
 
   sophices.tor = {

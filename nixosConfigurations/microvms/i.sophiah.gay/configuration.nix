@@ -1,0 +1,68 @@
+{
+  config,
+  pkgs,
+  ...
+}:
+{
+  networking.hostName = "i";
+  networking.domain = "sophiah.gay";
+
+  microvm.mem = 3 * 1024;
+  microvm.vcpu = 4;
+
+  soph.microvm = {
+    enable = true;
+    cid = 12;
+    storage = 1024;
+
+    nginx = {
+      enable = true;
+      private = false;
+      virtualHosts = {
+        "i.sophiah.gay" = {
+          locations = {
+            "/" = {
+              proxyPass = "http://127.0.0.1:${toString config.services.immich.port}";
+            };
+          };
+        };
+      };
+    };
+  };
+
+  services.immich = {
+    enable = true;
+    database = {
+      enable = true;
+      createDB = false;
+      name = "immich";
+      user = "postgres";
+    };
+    # Todo; yeaaaah
+    secretsFile = toString (
+      pkgs.writeText "immich-secrets" ''
+        DB_PASSWORD=postgres
+      ''
+    );
+  };
+
+  services.postgresql.package = pkgs.postgresql_14;
+
+  microvm.shares = [
+    {
+      source = "/Fuwawa/photos";  
+      mountPoint = "/Fuwawa/photos";
+      readOnly = false;
+      tag = "photos";
+      proto = "virtiofs";
+    }
+    # Verified with a vm, should be the right path!
+    {
+      source = "/Fuwawa/appdata/immich/db";
+      mountPoint = "/var/lib/postgresql/14";
+      readOnly = false;
+      tag = "appdata-immich-db";
+      proto = "virtiofs";
+    }
+  ];
+}

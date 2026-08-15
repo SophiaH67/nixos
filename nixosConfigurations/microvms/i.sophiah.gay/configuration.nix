@@ -50,6 +50,10 @@
     );
   };
 
+  # to match docker container id
+  users.users.immich.uid = 1042;
+  users.groups.immich.gid = 1042;
+
   services.postgresql.package = pkgs.postgresql_14;
 
   microvm.shares = [

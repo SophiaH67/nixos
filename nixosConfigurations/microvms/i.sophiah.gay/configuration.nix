@@ -45,6 +45,7 @@
     secretsFile = toString (
       pkgs.writeText "immich-secrets" ''
         DB_PASSWORD=postgres
+        IMMICH_MEDIA_LOCATION=/data
       ''
     );
   };
@@ -54,7 +55,7 @@
   microvm.shares = [
     {
       source = "/Fuwawa/photos";  
-      mountPoint = "/Fuwawa/photos";
+      mountPoint = "/data";
       readOnly = false;
       tag = "photos";
       proto = "virtiofs";

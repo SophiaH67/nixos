@@ -22,6 +22,7 @@
         "i.sophiah.gay" = {
           locations = {
             "/" = {
+              proxyWebsockets = true;
               proxyPass = "http://[::1]:${toString config.services.immich.port}";
             };
           };

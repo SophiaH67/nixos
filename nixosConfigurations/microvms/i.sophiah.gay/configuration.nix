@@ -23,6 +23,7 @@
           locations = {
             "/" = {
               proxyWebsockets = true;
+              iocaine.enable = false;
               proxyPass = "http://[::1]:${toString config.services.immich.port}";
             };
           };

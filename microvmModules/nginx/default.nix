@@ -150,7 +150,12 @@
                         value = (
                           lib.attrsets.recursiveUpdate (removeAttrs locationConfig [ "iocaine" ]) {
                             extraConfig =
-                              ""
+                              (
+                                if (locationConfig.iocaine.enable or config.soph.microvm.nginx.iocaine.enable) then
+                                  ""
+                                else
+                                  (locationConfig.extraConfig or "")
+                              )
                               + (
                                 if config.soph.microvm.nginx.private then
                                   (

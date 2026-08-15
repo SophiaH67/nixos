@@ -37,11 +37,13 @@
       createDB = false;
       name = "immich";
       user = "postgres";
+      # When listening on unix, postgres instead uses OS username
+      # Since it was docker before with tcp this is easier
+      host = "127.0.0.1";
     };
     # Todo; yeaaaah
     secretsFile = toString (
       pkgs.writeText "immich-secrets" ''
-        DB_USERNAME=postgres
         DB_PASSWORD=postgres
       ''
     );

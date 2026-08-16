@@ -7,7 +7,7 @@
   networking.hostName = "i";
   networking.domain = "sophiah.gay";
 
-  microvm.mem = 3 * 1024;
+  microvm.mem = 5 * 1024;
   microvm.vcpu = 4;
 
   soph.microvm = {

@@ -14,6 +14,7 @@
     enable = true;
     cid = 12;
     storage = 1024;
+    varLibStorage = 4096;
 
     nginx = {
       enable = true;

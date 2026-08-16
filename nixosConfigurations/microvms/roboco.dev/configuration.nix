@@ -28,6 +28,10 @@
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:9117";
+              extraConfig = ''
+                proxy_read_timeout 1d;
+                proxy_send_timeout 1d;
+              '';
             };
           };
         };
@@ -36,6 +40,10 @@
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:8989";
+              extraConfig = ''
+                proxy_read_timeout 1d;
+                proxy_send_timeout 1d;
+              '';
             };
           };
         };
@@ -44,6 +52,10 @@
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:7878";
+              extraConfig = ''
+                proxy_read_timeout 1d;
+                proxy_send_timeout 1d;
+              '';
             };
           };
         };

@@ -65,7 +65,7 @@
 
   microvm.shares = [
     {
-      source = "/Fuwawa/photos";  
+      source = "/Fuwawa/photos";
       mountPoint = "/data";
       readOnly = false;
       tag = "photos";

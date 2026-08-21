@@ -60,6 +60,18 @@
           };
         };
 
+        "lidarr.roboco.dev" = {
+          locations = {
+            "/" = {
+              proxyPass = "http://127.0.0.1:8686";
+              extraConfig = ''
+                proxy_read_timeout 1d;
+                proxy_send_timeout 1d;
+              '';
+            };
+          };
+        };
+
         "roboco.dev" = {
           locations = {
             "/" = {

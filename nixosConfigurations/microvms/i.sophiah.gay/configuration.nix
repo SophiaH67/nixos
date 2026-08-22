@@ -29,6 +29,8 @@
               # idk if g also works but this should definitely work
               extraConfig = ''
                 client_max_body_size 50000m;
+                proxy_read_timeout 1d;
+                proxy_send_timeout 1d;
               '';
             };
           };

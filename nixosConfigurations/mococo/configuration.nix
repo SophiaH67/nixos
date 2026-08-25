@@ -70,6 +70,7 @@
     ];
     allowedUDPPorts = [
       34197 # Factorio
+      34198 # Factorio
       59500
     ];
   };

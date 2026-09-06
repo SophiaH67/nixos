@@ -1,0 +1,18 @@
+# Soph's Nixos Configuration
+
+This project contains the NixOS configuration for r1n4's systems.
+
+## License
+
+This project is licensed under the license found in [./LICENSE](./LICENSE).
+
+Exceptions to this license and further relevant licenses are found in the
+following parts:
+
+- [alacritty](homeManagerModules/programs/alacritty/README)
+- [gnome](./homeManagerModules/programs/gnome/README)
+- [dev-vr](homeManagerModules/meta/dev-vr/README)
+
+---
+
+Copyright R1n4, 2026-09-06, licensed (mostly) under the EUPL.

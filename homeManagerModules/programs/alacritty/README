@@ -1,0 +1,12 @@
+# Alacritty
+
+## Molarmanful
+
+My alacritty setup utilises a fix I acquired from
+[github.com/molarmanful/nix-cfg](https://github.com/molarmanful/nix-cfg) for
+ctrl+Backspace.
+
+It may seem silly but I looked at that before so I cannot in (good faith)
+license it under this projects EUPL.
+
+Therefore said line is excluded.

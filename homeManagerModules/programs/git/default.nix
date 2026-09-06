@@ -17,8 +17,8 @@
       };
       settings = {
         user = {
-          email = "sophia@sophiah.gay";
-          name = "Sophia Hage";
+          email = "r1n4@r1n4.eu";
+          name = "R1n4";
         };
         safe.directory = [ "/etc/nixos" ];
         blame.ignoreRevsFile = ".git-blame-ignore-revs";

@@ -1,0 +1,16 @@
+# Gnome
+
+The following are exceptions to the projects license **only to specified
+outputs**. These license exceptions/exemptions are NOT applicable to code in
+this repository.
+
+## klegul
+
+My gnome setup utilises [github.com/klegul/train-scripts-argos](
+https://github.com/klegul/train-scripts-argos) for ICE speed and internet
+information.
+
+During evaluation/build this is pulled from his sources. License for this part
+of the output can be found here at [./LICENSE](./LICENSE).
+
+No further patches of my own are applied to said script.

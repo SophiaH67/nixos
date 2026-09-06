@@ -9,9 +9,9 @@ This project is licensed under the license found in [./LICENSE](./LICENSE).
 Exceptions to this license and further relevant licenses are found in the
 following parts:
 
-- [alacritty](homeManagerModules/programs/alacritty/README)
+- [alacritty](./homeManagerModules/programs/alacritty/README)
 - [gnome](./homeManagerModules/programs/gnome/README)
-- [dev-vr](homeManagerModules/meta/dev-vr/README)
+- [dev-vr](./homeManagerModules/meta/dev-vr/README)
 
 ---
 

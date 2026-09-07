@@ -1,4 +1,3 @@
-
 {
   config,
   lib,
@@ -12,7 +11,7 @@
     programs.gram = {
       enable = true;
       settings = {
-        autosave.after_delay.miliseconds = 250;
+        autosave.after_delay.milliseconds = 250;
         vim_mode = true;
         base_keymap = "VSCode";
         ui_font_size = 14;
@@ -31,17 +30,22 @@
           Nix = {
             format_on_save = "on";
             formatter = "language_server";
+            language_servers = [
+              "nixd"
+              "!nil"
+            ];
           };
           Markdown = {
             soft_wrap = "preferred_line_length";
-            allow_rewrap = "everywhere";
+            allow_rewrap = "anywhere";
           };
         };
       };
       extraPackages = with pkgs; [
         nixd
         vscode-json-languageserver
+        yaml-language-server
       ];
-      };
+    };
   };
 }

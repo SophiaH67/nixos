@@ -13,4 +13,7 @@ information.
 During evaluation/build this is pulled from his sources. License for this part
 of the output can be found here at [./LICENSE](./LICENSE).
 
-No further patches of my own are applied to said script.
+Further derived works of the script are found hardcoded in the
+[default.nix](./default.nix) as the following file source definitions:
+
+- argos/10-ceske-drahy.5s.sh

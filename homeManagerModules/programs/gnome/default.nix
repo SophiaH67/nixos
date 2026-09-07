@@ -26,9 +26,9 @@
       force = true;
       executable = true;
       # See ./README
-      text = pkgs.fetchurl {
+      source = pkgs.fetchurl {
         url = "https://raw.githubusercontent.com/klegul/train-scripts-argos/536edec36e782b1f039b84284100bc5761ca64a3/10-ice-speed.5s.sh";
-        hash = lib.fakeHash;
+        hash = "sha256-t7Q/u3FHMMdNVq5VaRkCD4fhbgwxXrbBou7YXRCUB24=";
       };
     };
 
@@ -38,17 +38,17 @@
       # See comment above
       text = ''
         #!/usr/bin/env bash
-        nmcli connection show --active | grep "CDWiFi" > /dev/null 
+        nmcli connection show --active | grep "CDWiFi" > /dev/null
         if  [ $? -eq 0 ];
         then
           output=$(${pkgs.lib.getExe pkgs.curlWithGnuTls} -s --insecure https://cdwifi.cz/portal/api/vehicle/realtime?localTime=$(($(${lib.getExe' pkgs.coreutils "date"} +%s) * 1000)))
 
           if [ $(echo $output | wc -c) -gt 1 ];
-          then	
+          then
             speed=$(echo $output | ${pkgs.lib.getExe pkgs.jq} --raw-output ".speed")
             gps_lat=$(echo $output | ${pkgs.lib.getExe pkgs.jq} --raw-output ".gpsLat")
             gps_lng=$(echo $output | ${pkgs.lib.getExe pkgs.jq} --raw-output ".gpsLng")
-        	 
+
             echo "$speed km/h"
             echo "---"
             echo "GPS Lat: $gps_lat"

@@ -15,12 +15,28 @@ jobs:
       - name: Checks / Tests
         run: |
           nix --extra-experimental-features "nix-command flakes" build .#checks.x86_64-linux.formatting
-                    
+
           if [[ -s result ]]; then
             echo "Error detected:"
             cat result
             exit 1
           fi
+  rikka-dotfiles:
+    runs-on: docker
+    needs: tests
+    concurrency:
+      cancel-in-progress: false
+    container:
+      image: xn--55q89qy6p.com/soph/ci-base:latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build home folder from rikka
+        run: nix --extra-experimental-features "nix-command flakes" build .#nixosConfigurations.rikka.config.home-manager.users.sophia.home-files
+      - name: Upload result
+        uses: @actions/upload-artifact@v7
+          path: result/
+          name: rikka-home-files
+          include-hidden-files: true
   build:
     runs-on: docker
     needs: tests

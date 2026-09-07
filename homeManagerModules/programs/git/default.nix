@@ -11,7 +11,7 @@
     programs.git = {
       enable = true;
       signing = {
-        key = "1FB01D6AA1106525";
+        key = "8808DA6C4B5E1696";
         signByDefault = true;
         format = "openpgp";
       };

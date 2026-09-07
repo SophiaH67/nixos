@@ -424,11 +424,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1780416603,
-        "narHash": "sha256-1B7oNGYO3qoEr8WyFC+qaPpetKtal6f+Rnl1pncAFGM=",
+        "lastModified": 1788816289,
+        "narHash": "sha256-PeyiOVpuZGAWdJHM2UwzPuWO9aza3vWYj+geNjtnq8A=",
         "owner": "SophiaH67",
         "repo": "home-manager",
-        "rev": "bdd0064642e019dc28ad6a2eb8e1d887d25f2f13",
+        "rev": "83a002304cb2e1301aca58be9a12f9af4ea12eee",
         "type": "github"
       },
       "original": {

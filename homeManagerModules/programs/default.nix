@@ -10,6 +10,7 @@
     ./git
     ./gnome
     ./gpg
+    ./gram
     ./htop
     ./keepassxc
     ./kitty

@@ -58,6 +58,7 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEFH2r8j9SGDDbuQz1aD9Ek0p6HQQ4fL+HriMdG0+DB/ sophia@quinella"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICIi54eGW5JePFpM0nFL46TQf+kJyxGBzBVJmePHo8Y9 shage2@allegion.com"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINbnB87c1CbfsHfRjNUNp7I4bFGZAikUuY4kCeZ2Fo+O sophia@schwi"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBg8QfUUudfuSntwKoWvlS7Imj+gF0IxCOawykcLGVIT shage2@Alle-97YVV94"
     ];
 
     isNormalUser = true;

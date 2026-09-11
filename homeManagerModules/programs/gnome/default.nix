@@ -32,6 +32,8 @@
       };
     };
 
+    home.packages = with pkgs; [ jq ];
+
     xdg.configFile."argos/10-ceske-drahy.5s.sh" = {
       force = true;
       executable = true;

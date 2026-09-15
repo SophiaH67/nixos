@@ -86,6 +86,11 @@ in
       "emoji/logos" = stealFromPleroma "logos";
       "emoji/neofox" = stealFromPleroma "neofox";
       "emoji/neofox_extra" = stealFromPleroma "neofox_extra";
+      "emoji/neocat" = pkgs.fetchzip {
+        url = "https://strapi.volpeon.ink/uploads/neocat_5359f48261.zip";
+        hash = "sha256-+oGg5H1o7MOLrZv0efpiW65OKH9veHM7EHsTmtPMrNQ=";
+        stripRoot = false;
+      };
 
       "static/themes/electric-poles.json" = builtins.fetchurl {
         url = "https://plthemes.vulpes.one/themes/electric-poles/electric-poles.json";

@@ -45,6 +45,9 @@
         nixd
         vscode-json-languageserver
         yaml-language-server
+        tailwindcss-language-server
+        clang-tools
+        rust-analyzer
       ];
     };
   };

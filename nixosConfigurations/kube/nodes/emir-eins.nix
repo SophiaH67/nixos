@@ -22,5 +22,20 @@
       evaluatedConfig = self.nixosConfigurations.microvm-fedi-soph-zip;
       restartIfChanged = true;
     };
+
+    microvm-moshimoshi = {
+      evaluatedConfig = self.nixosConfigurations.microvm-moshimoshi;
+      restartIfChanged = true;
+    };
+
+    microvm-soph = {
+      evaluatedConfig = self.nixosConfigurations.microvm-soph;
+      restartIfChanged = true;
+    };
+
+    microvm-public-ingress = {
+      evaluatedConfig = self.nixosConfigurations.microvm-public-ingress;
+      restartIfChanged = true;
+    };
   };
 }

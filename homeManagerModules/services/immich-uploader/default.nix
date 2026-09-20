@@ -36,11 +36,11 @@
     systemd.user.services.immich-zv-e10-ingest = {
       Unit = {
         Description = "Ingest zv-e10 images";
-        Requires = "run-media-sophia-359C\\x2d8BAE.mount";
-        After = "run-media-sophia-359C\\x2d8BAE.mount";
+        Requires = "run-media-sophia-7148\x2d8B29.mount";
+        After = "run-media-sophia-7148\x2d8B29.mount";
       };
       Install = {
-        WantedBy = [ "run-media-sophia-359C\\x2d8BAE.mount" ];
+        WantedBy = [ "run-media-sophia-7148\x2d8B29.mount" ];
       };
       Service = {
         Type = "oneshot";

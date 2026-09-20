@@ -27,8 +27,6 @@
     description = "Enable iocaine";
   };
 
-  imports = [ inputs.nixocaine.nixosModules.default ];
-
   config = lib.mkIf config.soph.microvm.nginx.enable {
     security.acme = {
       acceptTerms = true;
@@ -282,7 +280,7 @@
     soph.microvm.varLibStorage = lib.mkDefault 64;
     services.iocaine = {
       enable = config.soph.microvm.nginx.iocaine.enable;
-      config = {
+      settings = {
         server.default = {
           bind = "127.0.0.1:42069";
           mode = "http";

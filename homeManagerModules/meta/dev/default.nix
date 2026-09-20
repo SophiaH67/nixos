@@ -40,6 +40,7 @@
     sophrams.vscode.enable = true;
     sophrams.gram.enable = true;
     sophrams.volute.enable = true;
+    sophrams.librewolf.enable = true;
     sophrams.firefox.enable = true;
     sophrams.gpg.enable = true;
   };

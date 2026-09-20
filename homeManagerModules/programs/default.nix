@@ -14,6 +14,7 @@
     ./htop
     ./keepassxc
     ./kitty
+    ./librewolf
     ./niri
     ./nvim
     ./prismlauncher

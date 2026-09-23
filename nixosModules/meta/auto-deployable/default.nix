@@ -10,6 +10,8 @@
   config = lib.mkIf config.soph.auto-deployable.enable {
     users.groups.forgejo = { };
 
+    programs.zsh.enable = true;
+
     users.users.forgejo = {
       description = "Forgejo CI (for automatic deploys)";
       extraGroups = [
@@ -21,7 +23,6 @@
       ];
       # Still needs a shell for deploy-rs :/
       isNormalUser = true;
-      packages = with pkgs; [ zsh ];
       shell = pkgs.zsh;
       uid = 1067;
     };

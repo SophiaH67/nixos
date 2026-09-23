@@ -26,6 +26,11 @@ in
   ];
 
   options.soph.base.enable = lib.mkEnableOption "Soph Nixos Base";
+  options.soph.base.internet = lib.mkOption {
+    default = true;
+    type = lib.types.bool;
+    description = "Soph Nixos Base";
+  };
 
   config = lib.mkIf config.soph.base.enable {
     # -=-=- User -=-=-
@@ -93,7 +98,7 @@ in
     networking.firewall.enable = true;
     networking.firewall.rejectPackets = true;
     networking.firewall.allowedTCPPorts = [ 22 ];
-    networking.nameservers = [
+    networking.nameservers = lib.mkIf config.soph.base.internet [
       "::1"
       "1.1.1.1"
     ];
@@ -111,7 +116,7 @@ in
     networking.networkmanager.dns = lib.mkForce "none";
     services.resolved.enable = lib.mkForce false;
     services.unbound = {
-      enable = true;
+      enable = config.soph.base.internet;
       settings = {
         server = {
           interface = [
@@ -211,7 +216,6 @@ in
       virtualisation.tpm.enable = true;
       virtualisation.memorySize = 3072;
     };
-    virtualisation.vmVariantWithDisko = config.virtualisation.vmVariant;
 
     nixpkgs.config.allowUnfree = true;
     nix.settings = {

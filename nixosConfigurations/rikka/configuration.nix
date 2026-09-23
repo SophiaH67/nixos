@@ -25,7 +25,6 @@
   environment.systemPackages = with pkgs; [
     ntfs3g
     networkmanager-openvpn
-    networkmanager-vpnc
     vpnc
     openvpn
     android-tools

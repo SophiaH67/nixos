@@ -14,95 +14,119 @@
     example = "enp1s0";
   };
 
-  config = {
-    disko.devices = {
-      disk.main = {
-        device = config.soph.ex-machina.primaryDisk;
-        type = "disk";
-        content = {
-          type = "gpt";
-          partitions = {
-            boot = {
-              size = "1G";
-              type = "EF00";
-              content = {
-                type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot";
-              };
-            };
-            root = {
-              size = "100%";
-              content = {
-                type = "luks";
-                name = "encwyptwed";
-                settings.allowDiscards = true;
-                enrollFido2 = true;
-                enrollRecovery = false;
+  config =
+    let
+      ageRecipientFlags =
+        "-r "
+        + (lib.strings.join " -r " (
+          map (a: "\"${a}\"") (
+            builtins.filter (
+              k: lib.strings.hasPrefix "ssh-ed25519" k
+            ) config.users.users.sophia.openssh.authorizedKeys.keys
+          )
+        ));
+    in
+    {
+      disko.devices = {
+        disk.main = {
+          device = config.soph.ex-machina.primaryDisk;
+          type = "disk";
+          preCreateHook = ''
+            if [ ! -e /tmp/disk-encryption.key ]
+            then
+              tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 64 > /tmp/disk-encryption.key
+            fi
+          '';
+          postCreateHook = ''
+            mkdir /tmpmnt
+            mount /dev/disk/by-partlabel/ESP /tmpmnt
+            cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/disk-key.age
+            ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-encryption.key
+            umount /tmpmnt
+            rmdir /tmpmnt
+          '';
+          content = {
+            type = "gpt";
+            partitions = {
+              boot = {
+                size = "1G";
+                type = "EF00";
                 content = {
-                  type = "lvm_pv";
-                  vg = "memorybank";
+                  type = "filesystem";
+                  format = "vfat";
+                  mountpoint = "/boot";
+                };
+              };
+              root = {
+                size = "100%";
+                content = {
+                  type = "luks";
+                  name = "encwyptwed";
+                  settings.allowDiscards = true;
+                  content = {
+                    type = "lvm_pv";
+                    vg = "memorybank";
+                  };
                 };
               };
             };
           };
         };
-      };
 
-      lvm_vg = {
-        memorybank = {
-          type = "lvm_vg";
-          lvs = {
-            root = {
-              size = "100%";
-              content = {
-                type = "filesystem";
-                format = "ext4";
-                mountpoint = "/";
-                mountOptions = [
-                  "defaults"
-                ];
+        lvm_vg = {
+          memorybank = {
+            type = "lvm_vg";
+            lvs = {
+              root = {
+                size = "100%";
+                content = {
+                  type = "filesystem";
+                  format = "ext4";
+                  mountpoint = "/";
+                  mountOptions = [
+                    "defaults"
+                  ];
+                };
+              };
+              ceph = {
+                size = "64G";
               };
             };
-            ceph = {
-              size = "64G";
+          };
+        };
+      };
+
+      virtualisation.vmVariantWithDisko.disko.devices.disk.main.content.partitions.root.content.enrollFido2 =
+        lib.mkForce false;
+
+      systemd.network = {
+        enable = true;
+        networks = {
+          "50-base-link" = {
+            matchConfig.Name = config.soph.ex-machina.primaryInterface;
+            linkConfig.RequiredForOnline = "yes";
+            networkConfig = {
+              DHCP = "no";
+              IPv6AcceptRA = true;
+            };
+            ipv6AcceptRAConfig = {
+              Token = "eui64";
             };
           };
-        };
-      };
-    };
 
-    virtualisation.vmVariantWithDisko.disko.devices.disk.main.content.partitions.root.content.enrollFido2 =
-      lib.mkForce false;
+          "60-kurasuta" = {
+            matchConfig.Name = "kurasuta";
 
-    systemd.network = {
-      enable = true;
-      networks = {
-        "50-base-link" = {
-          matchConfig.Name = config.soph.ex-machina.primaryInterface;
-          linkConfig.RequiredForOnline = "yes";
-          networkConfig = {
-            DHCP = "no";
-            IPv6AcceptRA = true;
-          };
-          ipv6AcceptRAConfig = {
-            Token = "eui64";
+            address = [
+              "fd32::1/128"
+            ];
           };
         };
-
-        "60-kurasuta" = {
-          matchConfig.Name = "kurasuta";
-
-          address = [
-            "fd32::1/128"
-          ];
-        };
       };
+
+      boot.loader.efi.canTouchEfiVariables = true;
+
+      soph.base.enable = true;
+      soph.base.internet = false;
     };
-
-    boot.loader.efi.canTouchEfiVariables = true;
-
-    soph.base.enable = true;
-    soph.base.internet = false;
-  };
 }

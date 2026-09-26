@@ -135,6 +135,9 @@
         secrets = lib.mkForce { };
         network = {
           enable = true;
+          checkKernelModules.skipModules = [
+            "rtw89_8852be"
+          ];
           ssh = {
             enable = true;
             port = 2222;

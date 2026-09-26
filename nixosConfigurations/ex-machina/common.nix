@@ -128,5 +128,20 @@
 
       soph.base.enable = true;
       soph.base.internet = false;
+
+      boot.initrd = {
+        systemd.enable = true;
+        availableKernelModules = [ "igc" ];
+        secrets = lib.mkForce { };
+        network = {
+          enable = true;
+          ssh = {
+            enable = true;
+            port = 2222;
+            authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
+            hostKeys = [ "/boot/ssh_host_rsa_key" ];
+          };
+        };
+      };
     };
 }

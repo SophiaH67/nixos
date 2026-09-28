@@ -42,6 +42,12 @@
             mount /dev/disk/by-partlabel/ESP /tmpmnt
             cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/disk-key.age
             ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-encryption.key
+
+            if [ ! -e /tmpmnt/ssh_host_ed25519_key ]
+            then
+              ${lib.getExe' pkgs.openssh "ssh-keygen"} -t ed25519 -f /tmpmnt/ssh_host_ed25519_key -N "" -C "unlock@${config.networking.hostName}"
+            fi
+
             umount /tmpmnt
             rmdir /tmpmnt
           '';

@@ -38,7 +38,7 @@
             fi
           '';
           postCreateHook = ''
-            mkdir /tmpmnt
+            mkdir -p /tmpmnt
             mount /dev/disk/by-partlabel/ESP /tmpmnt
             cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/disk-key.age
             ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-encryption.key
@@ -57,6 +57,7 @@
               boot = {
                 size = "1G";
                 type = "EF00";
+                label = "ESP";
                 content = {
                   type = "filesystem";
                   format = "vfat";

@@ -135,6 +135,11 @@
       soph.base.enable = true;
       soph.base.internet = false;
 
+      boot.kernelParams = [
+        "ip=::::${config.networking.hostName}::dhcp"
+        "rd.luks.options=timeout=0"
+        "rootflags=x-systemd.device-timeout=0"
+      ];
       boot.initrd = {
         systemd.enable = true;
         availableKernelModules = [ "igc" ];

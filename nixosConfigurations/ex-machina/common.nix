@@ -29,6 +29,7 @@
     {
       disko.devices = {
         disk.main = {
+          imageSize = "67G";
           device = config.soph.ex-machina.primaryDisk;
           type = "disk";
           preCreateHook = ''
@@ -54,7 +55,7 @@
           content = {
             type = "gpt";
             partitions = {
-              boot = {
+              esp = {
                 size = "1G";
                 type = "EF00";
                 label = "ESP";
@@ -92,6 +93,7 @@
                   mountpoint = "/";
                   mountOptions = [
                     "defaults"
+                    "x-systemd.device-timeout=0"
                   ];
                 };
               };
@@ -141,8 +143,19 @@
         "rd.luks.options=timeout=0"
         "rootflags=x-systemd.device-timeout=0"
       ];
+      # fileSystems."/boot".neededForBoot = true;
       boot.initrd = {
         systemd.enable = true;
+        systemd.emergencyAccess = true;
+        supportedFilesystems.vfat = true;
+        systemd.mounts = [
+          {
+            where = "/boot";
+            what = "/dev/disk/by-partlabel/ESP";
+            requiredBy = [ "sshd.service" ];
+            before = [ "sshd.service" ];
+          }
+        ];
         availableKernelModules = [ "igc" ];
         secrets = lib.mkForce { };
         network = {
@@ -154,7 +167,9 @@
             enable = true;
             port = 2222;
             authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
-            hostKeys = [ "/boot/ssh_host_rsa_key" ];
+            hostKeys = [
+              "/boot/ssh_host_ed25519_key"
+            ];
           };
         };
       };

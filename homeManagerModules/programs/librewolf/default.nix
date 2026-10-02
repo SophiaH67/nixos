@@ -20,6 +20,7 @@
             force = true;
             packages = with extensions; [
               ublock-origin
+              kagi-search
             ];
             settings."uBlock0@raymondhill.net" = {
               force = true;
@@ -40,6 +41,27 @@
                   cloudStorageEnabled = false;
                 };
               };
+            };
+          };
+
+          search = {
+            force = true;
+            default = "Kagi";
+
+            engines."Kagi" = {
+              updateInterval = 24 * 60 * 60 * 1000;
+              definedAliases = [ "@kagi" ];
+              urls = [
+                {
+                  template = "https://kagi.com/search";
+                  params = [
+                    {
+                      name = "q";
+                      value = "{searchTerms}";
+                    }
+                  ];
+                }
+              ];
             };
           };
         };

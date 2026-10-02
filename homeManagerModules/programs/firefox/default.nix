@@ -40,7 +40,7 @@
           media.getusermedia.agc_enabled = false;
         };
       };
-      profiles = config.programs.librewolf.profiles;
+      # profiles = config.programs.librewolf.profiles;
     };
   };
 }

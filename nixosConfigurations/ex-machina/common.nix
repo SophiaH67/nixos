@@ -41,12 +41,13 @@
           postCreateHook = ''
             mkdir -p /tmpmnt
             mount /dev/disk/by-partlabel/ESP /tmpmnt
-            cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/disk-key.age
+            mkdir -p /tmpmnt/secrets
+            cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/secrets/disk-key.age
             ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-encryption.key
 
-            if [ ! -e /tmpmnt/ssh_host_ed25519_key ]
+            if [ ! -e /tmpmnt/secrets/ssh_host_ed25519_key ]
             then
-              ${lib.getExe' pkgs.openssh "ssh-keygen"} -t ed25519 -f /tmpmnt/ssh_host_ed25519_key -N "" -C "unlock@${config.networking.hostName}"
+              ${lib.getExe' pkgs.openssh "ssh-keygen"} -t ed25519 -f /tmpmnt/secrets/ssh_host_ed25519_key -N "" -C "unlock@${config.networking.hostName}"
             fi
 
             umount /tmpmnt
@@ -139,23 +140,43 @@
       soph.base.internet = false;
 
       boot.kernelParams = [
-        "ip=::::${config.networking.hostName}::dhcp"
         "rd.luks.options=timeout=0"
         "rootflags=x-systemd.device-timeout=0"
       ];
       # fileSystems."/boot".neededForBoot = true;
       boot.initrd = {
-        systemd.enable = true;
-        systemd.emergencyAccess = true;
+        systemd = {
+          enable = true;
+          emergencyAccess = true;
+          extraBin = {
+            ip = (lib.getExe' pkgs.iproute2 "ip");
+            ping = (lib.getExe' pkgs.iputils "ping");
+          };
+          mounts = [
+            {
+              where = "/boot";
+              what = "/dev/disk/by-partlabel/ESP";
+              requiredBy = [ "sshd.service" ];
+              before = [ "sshd.service" ];
+              options = "fmask=0177,dmask=0222";
+            }
+          ];
+          network = {
+            enable = true;
+            networks."10-eth0" = {
+              matchConfig.Name = "en*";
+              networkConfig = {
+                DHCP = "yes";
+                IPv6AcceptRA = true;
+              };
+              ipv6AcceptRAConfig = {
+                Token = "eui64";
+              };
+              linkConfig.RequiredForOnline = "routable";
+            };
+          };
+        };
         supportedFilesystems.vfat = true;
-        systemd.mounts = [
-          {
-            where = "/boot";
-            what = "/dev/disk/by-partlabel/ESP";
-            requiredBy = [ "sshd.service" ];
-            before = [ "sshd.service" ];
-          }
-        ];
         availableKernelModules = [ "igc" ];
         secrets = lib.mkForce { };
         network = {
@@ -168,7 +189,7 @@
             port = 2222;
             authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
             hostKeys = [
-              "/boot/ssh_host_ed25519_key"
+              "/boot/secrets/ssh_host_ed25519_key"
             ];
           };
         };

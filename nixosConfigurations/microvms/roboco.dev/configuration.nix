@@ -3,7 +3,7 @@
   networking.hostName = "roboco";
   networking.domain = "dev";
 
-  microvm.mem = 5 * 1024;
+  microvm.mem = 7 * 1024;
   microvm.vcpu = 4;
 
   soph.microvm = {

@@ -39,18 +39,7 @@
       enable = true;
       openFirewall = true;
       autoStart = true;
-      package = (pkgs.wivrn.override { cudaSupport = true; }).overrideAttrs (oldAttrs: {
-        cudaSupport = true;
-        preFixup = (oldAttrs.preFixup or "") + ''
-          wrapProgram "$out/bin/wivrn-server" \
-            --prefix LD_LIBRARY_PATH : ${
-              lib.makeLibraryPath [
-                pkgs.sdl2-compat
-                pkgs.udev
-              ]
-            }
-        '';
-      });
+      package = (pkgs.wivrn.override { cudaSupport = true; });
       monadoEnvironment = {
         WIVRN_USE_STEAMVR_LH = "1";
         LH_DISCOVER_WAIT_MS = "6000";

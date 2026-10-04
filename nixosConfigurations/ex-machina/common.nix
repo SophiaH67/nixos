@@ -106,9 +106,6 @@
         };
       };
 
-      virtualisation.vmVariantWithDisko.disko.devices.disk.main.content.partitions.root.content.enrollFido2 =
-        lib.mkForce false;
-
       systemd.network = {
         enable = true;
         networks = {

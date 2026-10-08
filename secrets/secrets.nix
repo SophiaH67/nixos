@@ -18,8 +18,6 @@ let
     deviceKeys.ayumu
   ];
   ex-machina = with deviceKeys; [
-    schwi
-    emir-eins
     emir-zwei
   ];
   servers = [ deviceKeys.mococo ] ++ ex-machina;
@@ -120,4 +118,7 @@ with deviceKeys;
     microvm-stats-soph-zip
   ];
   "stats-grafana-secret-key.age".publicKeys = [ microvm-stats-soph-zip ];
+
+  # ex-machina
+  "ex-machina-garage-rpc-secret.age".publicKeys = ex-machina ++ developers;
 }

@@ -71,6 +71,7 @@
                 content = {
                   type = "luks";
                   name = "encwyptwed";
+                  passwordFile = "/tmp/disk-encryption.key";
                   settings.allowDiscards = true;
                   content = {
                     type = "lvm_pv";
@@ -97,9 +98,6 @@
                     "x-systemd.device-timeout=0"
                   ];
                 };
-              };
-              ceph = {
-                size = "64G";
               };
             };
           };
@@ -140,7 +138,6 @@
         "rd.luks.options=timeout=0"
         "rootflags=x-systemd.device-timeout=0"
       ];
-      # fileSystems."/boot".neededForBoot = true;
       boot.initrd = {
         systemd = {
           enable = true;

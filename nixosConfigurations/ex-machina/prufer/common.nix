@@ -48,7 +48,7 @@ in
     content = {
       type = "filesystem";
       format = "ext4";
-      mountpoint = "/mnt/garage-metadata";
+      mountpoint = "/var/lib/garage/metadata";
       mountOptions = [
         "defaults"
         "x-systemd.device-timeout=0"
@@ -60,7 +60,7 @@ in
     content = {
       type = "filesystem";
       format = "ext4";
-      mountpoint = "/mnt/garage-data-memorybank";
+      mountpoint = "/var/lib/garage/data-memorybank";
       mountOptions = [
         "defaults"
         "x-systemd.device-timeout=0"
@@ -116,18 +116,41 @@ in
       };
     };
   };
-  systemd.services.garage.serviceConfig.LoadCredential =
-    "rpc_secret_file:${config.age.secrets.garage_rpc_secret_file.path}";
-  systemd.services.garage.environment.GARAGE_RPC_SECRET_FILE = "%d/rpc_secret_file";
-  systemd.services.garage.environment.GARAGE_ALLOW_WORLD_READABLE_SECRETS = "true"; # it's not world-readable, but ig they don't know about systemd credentials
-  systemd.services.garage.serviceConfig.Group = "garage";
-  systemd.services.garage.serviceConfig.User = "garage";
-  systemd.services.garage.serviceConfig.DynamicUser = false;
-  networking.domain = "prufer.ex-machina.sophiah.gay";
+  systemd.services.garage = {
+    serviceConfig = {
+      StateDirectory = "garage";
+      LoadCredential = "rpc_secret_file:${config.age.secrets.garage_rpc_secret_file.path}";
+      User = "garage";
+      Group = "garage";
+      DynamicUser = false;
+    };
+    environment = {
+      GARAGE_RPC_SECRET_FILE = "%d/rpc_secret_file";
+      GARAGE_ALLOW_WORLD_READABLE_SECRETS = "true"; # it's not world-readable, but ig they don't know about systemd credentials
+    };
+  };
 
   users.groups.garage = { };
   users.users.garage = {
     isSystemUser = true;
     group = "garage";
   };
+
+  systemd.services.fix-garage-permissions = {
+    description = "Fix permissions of garage state dir";
+    after = config.systemd.services.garage.after;
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = "yes";
+    };
+    script = ''
+      chown garage:garage /var/lib/garage
+      chown garage:garage ${config.services.garage.settings.metadata_dir}
+      ${lib.strings.join "\n" (
+        map (data_dir: "chown garage:garage ${data_dir.path}") config.services.garage.settings.data_dir
+      )}
+    '';
+    before = [ "garage.service" ];
+  };
+  networking.domain = "prufer.ex-machina.sophiah.gay";
 }

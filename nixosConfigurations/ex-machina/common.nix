@@ -29,7 +29,7 @@
     {
       disko.devices = {
         disk.main = {
-          imageSize = "67G";
+          imageSize = "109G";
           device = config.soph.ex-machina.primaryDisk;
           type = "disk";
           preCreateHook = ''
@@ -202,19 +202,28 @@
           ];
           services."setup-ephemeral-root" = {
             description = "Set up a new LUKS disk and format it with XFS";
-            requiredBy = [ "initrd.target" ];
-            before = [ "sysroot.mount" ];
-            after = [
-              "initrd-root-device.target"
-              "local-fs-pre.target"
+            requiredBy = [
+              "initrd.target"
+              "systemd-cryptsetup@ephemeral\\x2droot.service"
             ];
+            before = [
+              "initrd-fs.target"
+              "systemd-cryptsetup@ephemeral\\x2droot.service"
+            ];
+            after = [
+              "dev-mapper-encwyptwed.device"
+              "local-fs-pre.target"
+              "dev-mapper-memorybank\\x2dephemeral\\x2d\\x2droot.device"
+            ];
+            requires = [ "dev-mapper-memorybank\\x2dephemeral\\x2d\\x2droot.device" ];
 
             serviceConfig = {
               Type = "oneshot";
+              RemainAfterExit = "yes";
             };
             unitConfig.DefaultDependencies = false;
             script = ''
-              ${lib.getExe pkgs.openssl} rand -hex 64 > /tmp/disk-ephemeral-root.key
+              ${lib.getExe pkgs.openssl} rand -hex 64 | dd bs=128 count=1 > /tmp/disk-ephemeral-root.key
               chmod 400 /tmp/disk-ephemeral-root.key
               cat /tmp/disk-ephemeral-root.key | ${lib.getExe pkgs.cryptsetup} luksFormat /dev/mapper/memorybank-ephemeral--root
               cat /tmp/disk-ephemeral-root.key | ${lib.getExe pkgs.cryptsetup} open /dev/mapper/memorybank-ephemeral--root awawawa

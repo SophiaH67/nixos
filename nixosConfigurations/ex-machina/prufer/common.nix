@@ -82,7 +82,7 @@ in
         listenPort = 51867;
         mtu = 1500 - 80;
         generatePrivateKeyFile = true;
-        privateKeyFile = "/var/lib/secrets/ex-machina-prufer.key";
+        privateKeyFile = "/persist/secrets/wireguard/ex-machina-prufer.key";
         peers = map (name: {
           endpoint = "${name}.prufer.ex-machina.sophiah.gay";
           publicKey = pruferWireguardKeys.${name};

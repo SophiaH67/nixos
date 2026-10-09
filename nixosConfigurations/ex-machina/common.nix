@@ -37,6 +37,8 @@
             then
               tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 64 > /tmp/disk-encryption.key
             fi
+
+            tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 64 > /tmp/disk-ephemeral-root.key
           '';
           postCreateHook = ''
             mkdir -p /tmpmnt
@@ -44,6 +46,7 @@
             mkdir -p /tmpmnt/secrets
             cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/secrets/disk-key.age
             ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-encryption.key
+            # ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-ephemeral-root.key
 
             if [ ! -e /tmpmnt/secrets/ssh_host_ed25519_key ]
             then
@@ -87,12 +90,45 @@
           memorybank = {
             type = "lvm_vg";
             lvs = {
-              root = {
-                size = "100%";
+              ephemeral-root = {
+                size = "10G";
+                content = {
+                  type = "luks";
+                  name = "ephemeral-root";
+                  settings.allowDiscards = false;
+                  settings.keyFile = "/tmp/disk-ephemeral-root.key";
+                  content = {
+                    type = "filesystem";
+                    format = "xfs";
+                    mountpoint = "/";
+                    mountOptions = [
+                      "defaults"
+                      "noatime"
+                      "x-systemd.device-timeout=0"
+                    ];
+                  };
+                };
+              };
+
+              nix = {
+                size = "16G";
                 content = {
                   type = "filesystem";
                   format = "ext4";
-                  mountpoint = "/";
+                  mountpoint = "/nix";
+                  mountOptions = [
+                    "defaults"
+                    "x-systemd.device-timeout=0"
+                  ];
+                };
+              };
+
+              persist = {
+                size = "1G";
+                content = {
+                  type = "filesystem";
+                  format = "ext4";
+                  mountpoint = "/persist";
                   mountOptions = [
                     "defaults"
                     "x-systemd.device-timeout=0"
@@ -134,6 +170,13 @@
       soph.base.enable = true;
       soph.base.internet = false;
 
+      services.openssh.hostKeys = [
+        {
+          path = "/persist/secrets/ssh/ssh_host_ed25519_key";
+          type = "ed25519";
+        }
+      ];
+
       boot.kernelParams = [
         "rd.luks.options=timeout=0"
         "rootflags=x-systemd.device-timeout=0"
@@ -145,6 +188,8 @@
           extraBin = {
             ip = (lib.getExe' pkgs.iproute2 "ip");
             ping = (lib.getExe' pkgs.iputils "ping");
+            openssl = lib.getExe pkgs.openssl;
+            cryptsetup = lib.getExe pkgs.cryptsetup;
           };
           mounts = [
             {
@@ -155,6 +200,29 @@
               options = "fmask=0177,dmask=0222";
             }
           ];
+          services."setup-ephemeral-root" = {
+            description = "Set up a new LUKS disk and format it with XFS";
+            requiredBy = [ "initrd.target" ];
+            before = [ "sysroot.mount" ];
+            after = [
+              "initrd-root-device.target"
+              "local-fs-pre.target"
+            ];
+
+            serviceConfig = {
+              Type = "oneshot";
+            };
+            unitConfig.DefaultDependencies = false;
+            script = ''
+              ${lib.getExe pkgs.openssl} rand -hex 64 > /tmp/disk-ephemeral-root.key
+              chmod 400 /tmp/disk-ephemeral-root.key
+              cat /tmp/disk-ephemeral-root.key | ${lib.getExe pkgs.cryptsetup} luksFormat /dev/mapper/memorybank-ephemeral--root
+              cat /tmp/disk-ephemeral-root.key | ${lib.getExe pkgs.cryptsetup} open /dev/mapper/memorybank-ephemeral--root awawawa
+              # ${lib.getExe' pkgs.coreutils "shred"} -u /tmp/disk-ephemeral-root.key
+              mkfs.xfs /dev/mapper/awawawa
+              ${lib.getExe pkgs.cryptsetup} close awawawa
+            '';
+          };
           network = {
             enable = true;
             networks."10-eth0" = {

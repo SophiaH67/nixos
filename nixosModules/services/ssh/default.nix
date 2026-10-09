@@ -10,6 +10,13 @@
   config = lib.mkIf config.sophices.ssh.enable {
     services.openssh = {
       enable = true;
+      # Default only ed25519
+      hostKeys = lib.mkOverride 999 [
+        {
+          path = "/etc/ssh/ssh_host_ed25519_key";
+          type = "ed25519";
+        }
+      ];
       settings = {
         X11Forwarding = true;
         PrintMotd = true;

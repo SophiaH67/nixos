@@ -25,6 +25,8 @@
             ) config.users.users.sophia.openssh.authorizedKeys.keys
           )
         ));
+
+      randomPipe = "${lib.getExe pkgs.openssl} rand -hex 128 | dd bs=256 count=1";
     in
     {
       disko.devices = {
@@ -35,18 +37,22 @@
           preCreateHook = ''
             if [ ! -e /tmp/disk-encryption.key ]
             then
-              tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 64 > /tmp/disk-encryption.key
+              ${randomPipe} > /tmp/disk-encryption.key
             fi
 
-            tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 64 > /tmp/disk-ephemeral-root.key
+            ${randomPipe} > /tmp/disk-ephemeral-root.key
           '';
           postCreateHook = ''
             mkdir -p /tmpmnt
             mount /dev/disk/by-partlabel/ESP /tmpmnt
             mkdir -p /tmpmnt/secrets
-            cat /tmp/disk-encryption.key | ${lib.getExe pkgs.age} ${ageRecipientFlags} > /tmpmnt/secrets/disk-key.age
-            ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-encryption.key
-            # ${lib.getExe' pkgs.coreutils-full "shred"} -uv /tmp/disk-ephemeral-root.key
+
+            ${randomPipe} > /tmp/new-intermittent.key
+            ${lib.getExe pkgs.openssl} enc -e -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /tmp/disk-encryption.key -out /tmpmnt/secrets/disk-key.aes256 -pass file:/tmp/new-intermittent.key
+            ${lib.getExe pkgs.age} --encrypt ${ageRecipientFlags} -o /tmpmnt/secrets/disk-intermittent.age /tmp/new-intermittent.key
+            ${lib.getExe' pkgs.coreutils "shred"} -uv /tmp/disk-encryption.key
+            # ${lib.getExe' pkgs.coreutils "shred"} -uv /tmp/disk-ephemeral-root.key
+            ${lib.getExe' pkgs.coreutils "shred"} -uv /tmp/new-intermittent.key
 
             if [ ! -e /tmpmnt/secrets/ssh_host_ed25519_key ]
             then
@@ -74,7 +80,7 @@
                 content = {
                   type = "luks";
                   name = "encwyptwed";
-                  passwordFile = "/tmp/disk-encryption.key";
+                  settings.keyFile = "/tmp/disk-encryption.key";
                   settings.allowDiscards = true;
                   content = {
                     type = "lvm_pv";
@@ -190,6 +196,7 @@
             ping = (lib.getExe' pkgs.iputils "ping");
             openssl = lib.getExe pkgs.openssl;
             cryptsetup = lib.getExe pkgs.cryptsetup;
+            age = lib.getExe pkgs.age;
           };
           mounts = [
             {
@@ -200,6 +207,41 @@
               options = "fmask=0177,dmask=0222";
             }
           ];
+          units."dev-memorybank-ephemeral\\x2droot.device".text = ''
+            # Soph manual override for this device
+            [Unit]
+            JobRunningTimeoutSec=0
+          '';
+          units."dev-mapper-memorybank\\x2dephemeral\\x2d\\x2droot.device".text = ''
+            # Soph manual override for this device
+            [Unit]
+            JobRunningTimeoutSec=0
+          '';
+          services."decrypt-key" = {
+            requiredBy = [
+              "systemd-cryptsetup@encwyptwed.service"
+              "cryptsetup-pre.target"
+            ];
+            before = [ "systemd-cryptsetup@encwyptwed.service" ];
+            script = ''
+              while [ ! -f /tmp/intermittent.key ]; do
+                  sleep 1
+              done
+
+              ${lib.getExe' pkgs.coreutils "shred"} -u /boot/secrets/disk-intermittent.age
+              ${lib.getExe pkgs.openssl} enc -d -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /boot/secrets/disk-key.aes256 -out /tmp/disk-encryption.key -pass file:/tmp/intermittent.key
+              ${lib.getExe' pkgs.coreutils "shred"} -u /tmp/intermittent.key
+              ${randomPipe} > /tmp/new-intermittent.key
+              ${lib.getExe pkgs.openssl} enc -e -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /tmp/disk-encryption.key -out /boot/secrets/disk-key.aes256 -pass file:/tmp/new-intermittent.key
+              ${lib.getExe pkgs.age} --encrypt ${ageRecipientFlags} -o /boot/secrets/disk-intermittent.age /tmp/new-intermittent.key
+              ${lib.getExe' pkgs.coreutils "shred"} -u /tmp/new-intermittent.key
+            '';
+            serviceConfig = {
+              Type = "oneshot";
+              RemainAfterExit = "yes";
+            };
+            unitConfig.DefaultDependencies = false;
+          };
           services."setup-ephemeral-root" = {
             description = "Set up a new LUKS disk and format it with XFS";
             requiredBy = [
@@ -215,7 +257,10 @@
               "local-fs-pre.target"
               "dev-mapper-memorybank\\x2dephemeral\\x2d\\x2droot.device"
             ];
-            requires = [ "dev-mapper-memorybank\\x2dephemeral\\x2d\\x2droot.device" ];
+            requires = [
+              "cryptsetup-pre.target"
+              "dev-mapper-memorybank\\x2dephemeral\\x2d\\x2droot.device"
+            ];
 
             serviceConfig = {
               Type = "oneshot";

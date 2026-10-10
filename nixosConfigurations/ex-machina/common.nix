@@ -228,11 +228,11 @@
                   sleep 1
               done
 
-              ${lib.getExe' pkgs.coreutils "shred"} -u /boot/secrets/disk-intermittent.age
               ${lib.getExe pkgs.openssl} enc -d -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /boot/secrets/disk-key.aes256 -out /tmp/disk-encryption.key -pass file:/tmp/intermittent.key
               ${lib.getExe' pkgs.coreutils "shred"} -u /tmp/intermittent.key
               ${randomPipe} > /tmp/new-intermittent.key
               ${lib.getExe pkgs.openssl} enc -e -aes-256-cbc -pbkdf2 -iter 100000 -salt -in /tmp/disk-encryption.key -out /boot/secrets/disk-key.aes256 -pass file:/tmp/new-intermittent.key
+              ${lib.getExe' pkgs.coreutils "shred"} /boot/secrets/disk-intermittent.age
               ${lib.getExe pkgs.age} --encrypt ${ageRecipientFlags} -o /boot/secrets/disk-intermittent.age /tmp/new-intermittent.key
               ${lib.getExe' pkgs.coreutils "shred"} -u /tmp/new-intermittent.key
             '';

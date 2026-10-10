@@ -69,7 +69,7 @@
           git push origin ''${REVS[1]}:$BRANCH
         '';
         unlock-ex-machina-vm = ''
-          ${lib.getExe pkgs.openssh} -o "StrictHostKeyChecking=no" root@localhost -p 10022 cat /boot/secrets/disk-intermittent.age | ${lib.getExe pkgs.age} -d -i ~/.ssh/id_ed25519 | ${lib.getExe pkgs.openssh} -o "StrictHostKeyChecking=no" root@localhost -p 10022 tee /tmp/intermittent.key
+          ${lib.getExe pkgs.openssh} -o "StrictHostKeyChecking=no" root@localhost -p 10022 cat /boot/secrets/disk-intermittent.age | ${lib.getExe pkgs.age} -d -i ~/.ssh/id_ed25519 | ${lib.getExe pkgs.openssh} -o "StrictHostKeyChecking=no" root@localhost -p 10022 sh -c "cat > /tmp/intermittent.key"
         '';
       };
     };

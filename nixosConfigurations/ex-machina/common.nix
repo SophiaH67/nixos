@@ -293,7 +293,7 @@
           };
         };
         supportedFilesystems.vfat = true;
-        availableKernelModules = [ "igc" ];
+        availableKernelModules = [ "igc" "r8169" ];
         secrets = lib.mkForce { };
         network = {
           enable = true;

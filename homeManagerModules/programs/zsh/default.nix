@@ -71,6 +71,11 @@
         unlock-ex-machina-vm = ''
           ${lib.getExe pkgs.openssh} -o "StrictHostKeyChecking=no" root@localhost -p 10022 cat /boot/secrets/disk-intermittent.age | ${lib.getExe pkgs.age} -d -i ~/.ssh/id_ed25519 | ${lib.getExe pkgs.openssh} -o "StrictHostKeyChecking=no" root@localhost -p 10022 sh -c "cat > /tmp/intermittent.key"
         '';
+        unlock-ex-machina-node = toString (
+          pkgs.writers.writeBash "unlock-ex-machina-node" ''
+            ${lib.getExe pkgs.openssh} "root@$1" -p 2222 cat /boot/secrets/disk-intermittent.age | ${lib.getExe pkgs.age} -d -i ~/.ssh/id_ed25519 | ${lib.getExe pkgs.openssh} "root@$1" -p 2222 sh -c "cat > /tmp/intermittent.key"
+          ''
+        );
       };
     };
   };

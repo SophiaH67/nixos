@@ -87,12 +87,6 @@ in
     boot.loader.systemd-boot.enable = lib.mkDefault true;
     boot.loader.systemd-boot.configurationLimit = 35;
 
-    # -=-=- Secrets -=-=-
-    age.identityPaths = [
-      "/etc/ssh/ssh_host_ed25519_key"
-      "/persist/ssh/ssh_host_ed25519_key"
-    ];
-
     # -=-=- Networking -=-=-
     networking.nftables.enable = true;
     networking.firewall.enable = true;

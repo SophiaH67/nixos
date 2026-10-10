@@ -139,6 +139,15 @@ in
     ++ deployableModules;
   };
 
+  emir-drei = nixpkgs-stable.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      ./ex-machina/prufer/emir-drei.nix
+    ]
+    ++ deployableModules;
+  };
+
   kiara = nixpkgs-stable.lib.nixosSystem {
     specialArgs = args;
     system = "aarch64-linux";

@@ -299,6 +299,7 @@
           enable = true;
           checkKernelModules.skipModules = [
             "rtw89_8852be"
+            "ath9k"
           ];
           ssh = {
             enable = true;

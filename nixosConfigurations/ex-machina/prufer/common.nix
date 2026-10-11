@@ -82,9 +82,14 @@ in
     }) (lib.attrsToList wireguardHostMap)
   );
 
-  networking.firewall.allowedUDPPorts = [
-    config.networking.wireguard.interfaces.em0prufer0.listenPort
-  ];
+  networking.firewall.interfaces = {
+    ${config.soph.ex-machina.primaryInterface}.allowedUDPPorts = [
+      config.networking.wireguard.interfaces.em0prufer0.listenPort
+    ];
+    em0prufer0.allowedTCPPorts = [
+      3901
+    ];
+  };
   networking.wireguard = {
     enable = true;
     interfaces = {
@@ -130,6 +135,7 @@ in
         s3_region = "catnest";
         root_domain = "s3.ex-machina.sophiah.gay";
         advertise_endpoint = "https://s3.ex-machina.sophiah.gay";
+        api_bind_addr = "[::]:3900";
       };
     };
   };

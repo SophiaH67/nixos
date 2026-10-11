@@ -82,6 +82,9 @@ in
     }) (lib.attrsToList wireguardHostMap)
   );
 
+  networking.firewall.allowedUDPPorts = [
+    config.networking.wireguard.interfaces.em0prufer0.listenPort
+  ];
   networking.wireguard = {
     enable = true;
     interfaces = {
@@ -94,7 +97,11 @@ in
         ];
         privateKeyFile = "/persist/secrets/wireguard/ex-machina-prufer.key";
         peers = map (name: {
+          name = name;
           endpoint = "[${pruferIps.${name}}]:${toString listenPort}";
+          allowedIPs = [
+            "${wireguardHostMap.${name}}/128"
+          ];
           publicKey = pruferWireguardKeys.${name};
         }) otherGarageNodeNames;
       };

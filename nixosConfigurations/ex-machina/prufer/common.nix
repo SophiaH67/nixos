@@ -6,7 +6,8 @@
 }:
 let
   garageNodes = {
-    emir-zwei = "563e1ac825ee3323aa441e72c26d1030d6d4414aeb3dd25287c531e7fc2bc95d";
+    emir-zwei = "7bd15a2e18332fc925b8ea53c15eedef7692492447d144e5c644c43d21f568c1";
+    emir-drei = "5da2f95bd0cab5fa9156a3b7d445ab4d7be5e27f8486aa02073e4a6349963141";
   };
   otherGarageNodeNames = builtins.filter (name: name != config.networking.hostName) (
     builtins.attrNames garageNodes
@@ -18,11 +19,11 @@ let
   };
 
   pruferIps = {
-    emir-zwei = "a02:810d:6f87:5980:e251:d8ff:fe1d:cd1e";
+    emir-zwei = "2a02:810d:6f87:5980:e251:d8ff:fe1d:cd1e";
     emir-drei = "2a02:810d:6f87:5980:beee:7bff:fe09:de16";
   };
 
-  hostMap = builtins.listToAttrs (
+  wireguardHostMap = builtins.listToAttrs (
     map (
       name:
       let
@@ -34,9 +35,9 @@ let
       in
       {
         name = name;
-        value = "fde5:3ac5:18a11:2fe3:${part1}:${part2}:${part3}:${part4}";
+        value = "fde8:3ac5:18a1:2fe3:${part1}:${part2}:${part3}:${part4}";
       }
-    ) otherGarageNodeNames
+    ) (builtins.attrNames garageNodes)
   );
 in
 {
@@ -78,7 +79,7 @@ in
     map (entry: {
       name = entry.value;
       value = [ entry.name ];
-    }) (lib.attrsToList hostMap)
+    }) (lib.attrsToList wireguardHostMap)
   );
 
   networking.wireguard = {
@@ -88,9 +89,12 @@ in
         listenPort = 51867;
         mtu = 1500 - 80;
         generatePrivateKeyFile = true;
+        ips = [
+          "${wireguardHostMap.${config.networking.hostName}}/128"
+        ];
         privateKeyFile = "/persist/secrets/wireguard/ex-machina-prufer.key";
         peers = map (name: {
-          endpoint = "[${pruferIps.${name}}]:${listenPort}";
+          endpoint = "[${pruferIps.${name}}]:${toString listenPort}";
           publicKey = pruferWireguardKeys.${name};
         }) otherGarageNodeNames;
       };

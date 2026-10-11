@@ -17,6 +17,11 @@ let
     emir-drei = "j5mo6RB0g/4ZgXanARo0fCiCqBeupLHaoDZDd5NVgE0=";
   };
 
+  pruferIps = {
+    emir-zwei = "a02:810d:6f87:5980:e251:d8ff:fe1d:cd1e";
+    emir-drei = "2a02:810d:6f87:5980:beee:7bff:fe09:de16";
+  };
+
   hostMap = builtins.listToAttrs (
     map (
       name:
@@ -79,13 +84,13 @@ in
   networking.wireguard = {
     enable = true;
     interfaces = {
-      em0prufer0 = {
+      em0prufer0 = rec {
         listenPort = 51867;
         mtu = 1500 - 80;
         generatePrivateKeyFile = true;
         privateKeyFile = "/persist/secrets/wireguard/ex-machina-prufer.key";
         peers = map (name: {
-          endpoint = "${name}.prufer.ex-machina.sophiah.gay";
+          endpoint = "[${pruferIps.${name}}]:${listenPort}";
           publicKey = pruferWireguardKeys.${name};
         }) otherGarageNodeNames;
       };

@@ -148,6 +148,15 @@ in
     ++ deployableModules;
   };
 
+  emir-vier = nixpkgs-stable.lib.nixosSystem {
+    specialArgs = args;
+    system = "x86_64-linux";
+    modules = [
+      ./ex-machina/prufer/emir-vier.nix
+    ]
+    ++ deployableModules;
+  };
+
   kiara = nixpkgs-stable.lib.nixosSystem {
     specialArgs = args;
     system = "aarch64-linux";

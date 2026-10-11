@@ -10,6 +10,7 @@ rec {
   emir-eins = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHPSscREH9OS6V6uDUgtcnELGBcjTZsqJfsmdu28Q/+C";
   emir-zwei = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHRL6KkJf/okbDqAutBtSBsxMIXcuCJA2Twi2aZWH7B9";
   emir-drei = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBbkEStF2QaxMAplGGIeItzfGOCpJt0j18E+zvaxpep0";
+  emir-vier = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBA7qjiT4bvmsnLiGvk1go9OP4kcxaOKlIDFaT2Lo9jl";
 
   microvm-roboco = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILVYgBYH+2s0d+vQ5piUEASTr3KCUNis0i4FCusH+ZUA";
   microvm-stats-soph-zip = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnhijlC8zOJ4Juok/QCImhpXuMlCqlEDflkCkhSFUEA";

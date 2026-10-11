@@ -20,6 +20,7 @@ let
   ex-machina = with deviceKeys; [
     emir-zwei
     emir-drei
+    emir-vier
   ];
   servers = [ deviceKeys.mococo ] ++ ex-machina;
   users = [

@@ -8,6 +8,7 @@ let
   garageNodes = {
     emir-zwei = "7bd15a2e18332fc925b8ea53c15eedef7692492447d144e5c644c43d21f568c1";
     emir-drei = "5da2f95bd0cab5fa9156a3b7d445ab4d7be5e27f8486aa02073e4a6349963141";
+    emir-vier = "ea689e64912975bcb90b686316298a632c08ad7dd8f410ee03b4e64b3366ca16";
   };
   otherGarageNodeNames = builtins.filter (name: name != config.networking.hostName) (
     builtins.attrNames garageNodes
@@ -16,11 +17,13 @@ let
   pruferWireguardKeys = {
     emir-zwei = "DyEA387XCsQnE8tyzLq2sCb5D7VNDpKQWT/yqvQMzgY=";
     emir-drei = "j5mo6RB0g/4ZgXanARo0fCiCqBeupLHaoDZDd5NVgE0=";
+    emir-vier = "qU3B/+7ThnDsJpNIPDCkhIXl3XgZO/3fZDOfKS3jdRI=";
   };
 
   pruferIps = {
     emir-zwei = "2a02:810d:6f87:5980:e251:d8ff:fe1d:cd1e";
     emir-drei = "2a02:810d:6f87:5980:beee:7bff:fe09:de16";
+    emir-vier = "2a02:810d:6f87:5980:4216:7eff:fee6:f5a";
   };
 
   wireguardHostMap = builtins.listToAttrs (
@@ -63,7 +66,7 @@ in
     };
   };
   disko.devices.lvm_vg.memorybank.lvs.garage-data = {
-    size = "64G";
+    size = lib.mkDefault "64G";
     content = {
       type = "filesystem";
       format = "ext4";

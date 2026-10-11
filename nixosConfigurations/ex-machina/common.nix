@@ -30,6 +30,7 @@
     in
     {
       home-manager.users.sophia.age.enable = lib.mkForce false;
+      systemd.network.wait-online.enable = false;
       disko.devices = {
         disk.main = {
           imageSize = "109G";

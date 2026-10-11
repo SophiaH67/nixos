@@ -29,6 +29,7 @@
       randomPipe = "${lib.getExe pkgs.openssl} rand -hex 128 | dd bs=256 count=1";
     in
     {
+      home-manager.users.sophia.age.enable = lib.mkForce false;
       disko.devices = {
         disk.main = {
           imageSize = "109G";

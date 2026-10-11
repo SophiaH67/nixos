@@ -13,7 +13,7 @@ let
   );
 
   pruferWireguardKeys = {
-    emir-zwei = "fbGTY2A8tQKruyotqSlbt5bJ5JPZi/A18hmcZQ58cgE=";
+    emir-zwei = "DyEA387XCsQnE8tyzLq2sCb5D7VNDpKQWT/yqvQMzgY=";
     emir-drei = "j5mo6RB0g/4ZgXanARo0fCiCqBeupLHaoDZDd5NVgE0=";
   };
 

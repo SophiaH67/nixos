@@ -44,7 +44,10 @@ let
   );
 in
 {
-  imports = [ ../common.nix ];
+  imports = [
+    ../common.nix
+    ./common-gateway.nix
+  ];
 
   age.secrets = {
     garage_rpc_secret_file = {

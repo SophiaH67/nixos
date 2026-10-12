@@ -47,6 +47,7 @@
 
   services.nginx = {
     enable = true;
+    openFirewall = true;
     virtualHosts."s3.ex-machina.sophiah.gay" = {
       onlySSL = true;
 

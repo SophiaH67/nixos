@@ -141,7 +141,7 @@ in
         s3_region = "catnest";
         root_domain = "s3.ex-machina.sophiah.gay";
         advertise_endpoint = "https://s3.ex-machina.sophiah.gay";
-        api_bind_addr = "[::]:3900";
+        api_bind_addr = "[::1]:3900";
       };
     };
   };

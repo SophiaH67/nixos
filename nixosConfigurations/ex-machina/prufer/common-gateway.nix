@@ -56,6 +56,11 @@
 
       locations."/" = {
         proxyPass = "http://${config.services.garage.settings.s3_api.api_bind_addr}";
+        extraConfig = ''
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header Host $host;
+          proxy_max_temp_file_size 0;
+        '';
       };
     };
   };

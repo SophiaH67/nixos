@@ -123,4 +123,6 @@ with deviceKeys;
 
   # ex-machina
   "ex-machina-garage-rpc-secret.age".publicKeys = ex-machina ++ developers;
+  "ex-machina-s3-fullchain.pem.age".publicKeys = ex-machina;
+  "ex-machina-s3-privkey.pem.age".publicKeys = ex-machina;
 }

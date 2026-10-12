@@ -130,7 +130,7 @@ in
     ++ exMachinaModules;
   };
 
-  emir-zwei = nixpkgs-stable.lib.nixosSystem {
+  emir-zwei = nixpkgs.lib.nixosSystem {
     specialArgs = args;
     system = "x86_64-linux";
     modules = [
@@ -139,7 +139,7 @@ in
     ++ deployableModules;
   };
 
-  emir-drei = nixpkgs-stable.lib.nixosSystem {
+  emir-drei = nixpkgs.lib.nixosSystem {
     specialArgs = args;
     system = "x86_64-linux";
     modules = [
@@ -148,7 +148,7 @@ in
     ++ deployableModules;
   };
 
-  emir-vier = nixpkgs-stable.lib.nixosSystem {
+  emir-vier = nixpkgs.lib.nixosSystem {
     specialArgs = args;
     system = "x86_64-linux";
     modules = [

@@ -28,7 +28,7 @@
     enableScriptSecurity = true;
 
     vrrpScripts.responds = {
-      script = "${lib.getExe pkgs.curl} --connect-to meow.s3.ex-machina.sophiah.gay:443:[::1]:443 -f https://meow.s3.ex-machina.sophiah.gay";
+      script = "${lib.getExe pkgs.curl} --connect-to meow.s3.ex-machina.sophiah.gay:443:[::1]:443 https://meow.s3.ex-machina.sophiah.gay";
       weight = 100;
     };
 

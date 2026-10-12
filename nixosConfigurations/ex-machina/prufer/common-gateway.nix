@@ -55,7 +55,7 @@
       sslCertificateKey = config.age.secrets.s3Privkey.path;
 
       locations."/" = {
-        return = "200 Meow";
+        proxyPass = config.services.garage.settings.s3_api.api_bind_addr;
       };
     };
   };

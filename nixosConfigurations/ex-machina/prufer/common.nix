@@ -134,7 +134,7 @@ in
         }
       ];
       block_size = "10MiB";
-      rpc_bind_addr = "[::]:3901";
+      rpc_bind_addr = "[${wireguardHostMap.${config.networking.hostName}}]:3901";
       bootstrap_peers = map (name: "${garageNodes.${name}}@${name}:3901") otherGarageNodeNames;
       allow_punycode = true;
       s3_api = {

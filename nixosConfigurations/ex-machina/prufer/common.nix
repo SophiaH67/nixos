@@ -182,4 +182,9 @@ in
     before = [ "garage.service" ];
   };
   networking.domain = "prufer.ex-machina.sophiah.gay";
+
+  home-manager.users.sophia.programs.zsh.shellAliases.grg =
+    "sudo garage --rpc-secret-file ${config.age.secrets.garage_rpc_secret_file.path} --rpc-host 5da2f95bd0cab5fa9156a3b7d445ab4d7be5e27f8486aa02073e4a6349963141@\\[${
+      wireguardHostMap.${config.networking.hostName}
+    }\\]:3901";
 }

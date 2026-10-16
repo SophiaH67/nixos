@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -9,6 +10,7 @@
   config = lib.mkIf config.sophrams.gpg.enable {
     programs.gpg = {
       enable = true;
+      package = pkgs.sequoia-chameleon-gnupg;
       mutableKeys = false;
       mutableTrust = false;
       publicKeys = [
@@ -51,13 +53,8 @@
       ];
     };
 
-    services = {
-      gpg-agent = {
-        enable = true;
-        enableSshSupport = false;
-        sshKeys = [ "1FB01D6AA1106525" ];
-        maxCacheTtl = 300;
-      };
-    };
+    home.packages = with pkgs; [
+      sequoia-chameleon-gnupg
+    ];
   };
 }

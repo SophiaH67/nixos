@@ -3,7 +3,7 @@ set -e
 set -o pipefail
 set -x
 
-MOUNT_FOLDER=/run/media/sophia/359C-8BAE
+MOUNT_FOLDER=/run/media/sophia/7148-8B29
 FIRST_JPG=$(find $MOUNT_FOLDER/DCIM/ | { grep JPG || true; } | head -1)
 
 if [ -z "${FIRST_JPG}" ]; then

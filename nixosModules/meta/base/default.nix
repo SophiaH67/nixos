@@ -216,6 +216,7 @@ in
       experimental-features = [
         "nix-command"
         "flakes"
+        "pipe-operator"
       ];
 
       min-free = 100 * 1024 * 1024; # 100gb

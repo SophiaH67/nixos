@@ -239,7 +239,6 @@
 
   sophices.tor = {
     enable = true;
-    enableIslaRelay = true;
   };
 
   services.openthread-border-router = {

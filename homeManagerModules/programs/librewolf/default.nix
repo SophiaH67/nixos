@@ -67,7 +67,7 @@
                     host = "::1";
                     id = "4cd3c605-8b43-4160-9010-739aea12d1a9";
                     password = "";
-                    port = 9050;
+                    port = 9150;
                     proxyDNS = true;
                     title = "Tor :3";
                     type = "socks";
@@ -75,8 +75,8 @@
                   }
                 ];
                 relations = {
-                  firefox-default = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
-                  firefox-container-1 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  # firefox-default = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  # firefox-container-1 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
                 };
               };
 

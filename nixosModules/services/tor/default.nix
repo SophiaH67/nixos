@@ -5,22 +5,20 @@
   ...
 }:
 {
-  imports = [ ./relay.nix ];
-
   options.sophices.tor.enable = lib.mkEnableOption "Soph Tor";
 
   config = lib.mkIf config.sophices.tor.enable {
-    services.tor = {
-      enable = true;
-      settings.Bridge = lib.mkIf config.sophices.isla.enable "[fd31:a15a::d66a]:58362";
-      client = {
-        enable = true;
-        socksListenAddress = {
-          IsolateDestAddr = true;
-          IsolateDestPort = true;
-          addr = "[::1]";
-          port = 9050;
-        };
+    systemd.services.arti = {
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network-online.target" ];
+      requires = [ "network-online.target" ];
+      serviceConfig = {
+        StateDirectory = "arti";
+        ExecStart = "${lib.getExe pkgs.arti} proxy -c ${./config.toml}";
+        DynamicUser = true;
+        Environment = [
+          "HOME=%S/arti"
+        ];
       };
     };
 

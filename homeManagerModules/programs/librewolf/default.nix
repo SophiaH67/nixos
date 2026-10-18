@@ -16,24 +16,81 @@
       {
         enable = true;
         profiles.r1n4 = {
+          isDefault = true;
+          containersForce = true;
+
+          settings = {
+            "browser.sessionstore.newTabOnRestore" = true;
+            "browser.startup.page" = 3;
+            "devtools.everOpened" = true;
+            "privacy.fingerprintingProtection" = true;
+
+          };
+
+          containers = {
+            personal = {
+              id = 2;
+              name = "Personal";
+              color = "blue";
+              icon = "fingerprint";
+            };
+            shopping = {
+              id = 3;
+              name = "Shopping";
+              color = "yellow";
+              icon = "cart";
+            };
+
+            # Site-specific
+            aliexpress = {
+              id = 4;
+              name = "Aliexpress";
+              color = "orange";
+              icon = "cart";
+            };
+          };
+
           extensions = {
             force = true;
             packages = with extensions; [
               ublock-origin
               kagi-search
+              vimium
+              ctrl-number-to-switch-tabs
+              container-proxy
             ];
-            settings."uBlock0@raymondhill.net" = {
-              force = true;
-              settings = {
-                selectedFilterLists = [
-                  "ublock-filters"
-                  "ublock-badware"
-                  "ublock-privacy"
-                  "ublock-unbreak"
-                  "ublock-quick-fixes"
-                  "https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/refs/heads/main/GenAI-Blocklist.txt"
+            settings = {
+              "contaner-proxy@bekh-ivanov.me".settings = {
+                proxies = [
+                  {
+                    doNotProxyLocal = true;
+                    host = "::1";
+                    id = "4cd3c605-8b43-4160-9010-739aea12d1a9";
+                    password = "";
+                    port = 9050;
+                    proxyDNS = true;
+                    title = "Tor :3";
+                    type = "socks";
+                    username = "";
+                  }
                 ];
-                userSettings = rec {
+                relations = {
+                  firefox-default = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  firefox-container-1 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                };
+              };
+
+              "uBlock0@raymondhill.net" = {
+                force = true;
+                settings = rec {
+                  selectedFilterLists = [
+                    "ublock-filters"
+                    "ublock-badware"
+                    "ublock-privacy"
+                    "ublock-unbreak"
+                    "ublock-quick-fixes"
+                  ]
+                  ++ importedLists;
                   importedLists = [
                     "https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/refs/heads/main/GenAI-Blocklist.txt"
                   ];

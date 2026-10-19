@@ -43,5 +43,6 @@
     sophrams.librewolf.enable = true;
     sophrams.firefox.enable = true;
     sophrams.gpg.enable = true;
+    sophrams.nix-index.enable = true;
   };
 }

@@ -16,6 +16,7 @@
     ./kitty
     ./librewolf
     ./niri
+    ./nix-index
     ./nvim
     ./prismlauncher
     ./sway

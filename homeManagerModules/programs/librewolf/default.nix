@@ -40,6 +40,12 @@
               color = "yellow";
               icon = "cart";
             };
+            mrow = {
+              id = 5;
+              name = "Mrow";
+              color = "pink";
+              icon = "pet";
+            };
 
             # Site-specific
             aliexpress = {
@@ -48,6 +54,18 @@
               color = "orange";
               icon = "cart";
             };
+            kagi = {
+              id = 6;
+              name = "Kagi";
+              color = "yellow";
+              icon = "circle";
+            };
+          };
+          containerSiteAssociations = {
+            "aliexpress.com" = 4;
+            "nl.aliexpress.com" = 4;
+            "de.aliexpress.com" = 4;
+            "kagi.com" = 6;
           };
 
           extensions = {
@@ -75,8 +93,11 @@
                   }
                 ];
                 relations = {
-                  # firefox-default = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
-                  # firefox-container-1 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  firefox-default = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  firefox-container-2 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  firefox-container-3 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  firefox-container-4 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
+                  firefox-container-5 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
                 };
               };
 

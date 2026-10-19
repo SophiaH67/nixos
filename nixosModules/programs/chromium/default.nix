@@ -8,7 +8,7 @@
 
   config = lib.mkIf config.sophrams.chromium.enable {
     environment.variables = {
-      BROWSER = "chromium";
+      BROWSER = "librewolf";
     };
 
     programs.chromium = {

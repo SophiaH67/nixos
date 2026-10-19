@@ -189,6 +189,7 @@
           "codium.desktop"
           "equibop.desktop"
           "chromium-browser.desktop"
+          "librewolf.desktop"
           "org.gnome.Nautilus.desktop"
         ]
         ++ lib.optionals nixos-config.sophrams.steam.enable [ "steam.desktop" ]

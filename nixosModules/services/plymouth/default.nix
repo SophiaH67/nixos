@@ -14,10 +14,8 @@
       plymouth.enable = true;
       plymouth.theme = "soph-mes";
       plymouth.themePackages = [ (pkgs.callPackage ./theme.nix pkgs) ];
-      initrd.systemd.enable = true;
 
       consoleLogLevel = 3;
-      initrd.verbose = false;
       kernelParams = [
         "quiet"
         "splash"

@@ -41,7 +41,6 @@
           wireguard = {
             enable = true;
             interfaces.dn42 = {
-              # Public key: sophiaUETgsjq0+NeeQ88RfUnDHbEQ48w9H1+jZBSz4=
               privateKeyFile = config.age.secrets."dn42-wgpriv".path;
               listenPort = 51842;
               ips = [
@@ -53,8 +52,8 @@
                 {
                   name = "etwas";
                   allowedIPs = [
-                    "fe80::b0c1" # Maybe??
-                    "fd00::/8"
+                    "fe80::acab" # etwas
+                    "fd00::/8" #dn42 range
                   ];
                   endpoint = "ncvps.dn42.etwas.me:22273";
                   publicKey = "gHC8pmVSKgfFVXHWHSkd4zajq2Of/JRtmynMJeTvqkE=";
@@ -87,7 +86,7 @@
             neighbors = [
               {
                 config = {
-                  neighbor-address = "fe80::b0c1%dn42";
+                  neighbor-address = "fe80::acab%dn42";
                   peer-as = 4242422264;
                 };
               }

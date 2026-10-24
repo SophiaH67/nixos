@@ -53,7 +53,7 @@
                   name = "etwas";
                   allowedIPs = [
                     "fe80::acab" # etwas
-                    "fd00::/8" #dn42 range
+                    "fd00::/8" # dn42 range
                   ];
                   endpoint = "ncvps.dn42.etwas.me:22273";
                   publicKey = "gHC8pmVSKgfFVXHWHSkd4zajq2Of/JRtmynMJeTvqkE=";

@@ -10,7 +10,7 @@ let
     zpool import -a
 
     # Add the load-key command to the .profile
-    zfs load-key -a && killall zfs
+    zfs load-key -a && zfs rollback -r Fuwawa/local/root@blank && killall zfs
   '';
 in
 {

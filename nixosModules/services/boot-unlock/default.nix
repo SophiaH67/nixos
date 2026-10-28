@@ -25,7 +25,6 @@ in
   config = lib.mkIf config.sophices.boot-unlock.enable {
     boot.kernelParams = [ "ip=dhcp" ];
     boot.initrd = {
-      systemd.enable = true;
       availableKernelModules = [ "r8169" ];
       network = {
         enable = true;

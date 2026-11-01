@@ -49,7 +49,6 @@
       };
     };
   };
-  boot.initrd.systemd.enable = true;
   boot.initrd.availableKernelModules = [
     "tpm_tis"
     "tpm"

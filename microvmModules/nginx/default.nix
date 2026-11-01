@@ -3,6 +3,7 @@
   lib,
   self,
   inputs,
+  pkgs,
   ...
 }:
 {
@@ -310,10 +311,7 @@
                 })
               ];
               "wordlists" = [
-                (builtins.fetchurl {
-                  url = "https://git.savannah.gnu.org/cgit/miscfiles.git/plain/web2";
-                  sha256 = "sha256-KSmJWrP+x4xpY+vly7NJP+T8nhHroJWlInh7ivxTqGM=";
-                })
+                "${pkgs.miscfiles}/share/web2"
               ];
             };
           };

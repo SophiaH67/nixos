@@ -81,7 +81,7 @@
     btop
     blender
     cura-appimage
-    (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
+    #(azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
     inputs.vcxproj2cmake.packages.${stdenv.hostPlatform.system}.default
     ghidra
     gcc-arm-embedded

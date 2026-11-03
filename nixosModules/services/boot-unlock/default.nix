@@ -23,7 +23,6 @@ in
 
   # ssh-keygen -t rsa -N "" -f /boot/ssh_host_rsa_key
   config = lib.mkIf config.sophices.boot-unlock.enable {
-    boot.kernelParams = [ "ip=dhcp" ];
     boot.initrd = {
       availableKernelModules = [ "r8169" ];
       network = {
@@ -34,6 +33,22 @@ in
           authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
           hostKeys = [ "/boot/ssh_host_rsa_key" ];
           shell = "${initrdShell}/bin/meow";
+        };
+      };
+      systemd = {
+        network = {
+          enable = true;
+          networks."10-eth0" = {
+            matchConfig.Name = "en*";
+            networkConfig = {
+              DHCP = "yes";
+              IPv6AcceptRA = true;
+            };
+            ipv6AcceptRAConfig = {
+              Token = "eui64";
+            };
+            linkConfig.RequiredForOnline = "routable";
+          };
         };
       };
 

@@ -4,15 +4,6 @@
   pkgs,
   ...
 }:
-let
-  initrdShell = pkgs.writeShellScriptBin "meow" ''
-    # Import all pools
-    zpool import -a
-
-    # Add the load-key command to the .profile
-    zfs load-key -a && zfs rollback -r Fuwawa/local/root@blank && killall zfs
-  '';
-in
 {
   options.sophices.boot-unlock.enable = lib.mkEnableOption "Soph boot-unlock";
   options.sophices.boot-unlock.tor = lib.mkOption {
@@ -32,7 +23,6 @@ in
           port = 2222;
           authorizedKeys = config.users.users.sophia.openssh.authorizedKeys.keys;
           hostKeys = [ "/boot/ssh_host_rsa_key" ];
-          shell = "${initrdShell}/bin/meow";
         };
       };
       systemd = {

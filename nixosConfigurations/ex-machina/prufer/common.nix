@@ -124,7 +124,7 @@ in
     package = pkgs.garage_2;
     settings = {
       consistency_mode = "consistent";
-      replication_factor = 3;
+      replication_factor = 2;
 
       metadata_dir = config.disko.devices.lvm_vg.memorybank.lvs.garage-metadata.content.mountpoint;
       data_dir = [

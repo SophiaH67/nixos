@@ -634,6 +634,33 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-patch-akkoma-fe-fix": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-K0MLi36JET573DcObUKlkuHuiTvFUvtN7iTapcfooaU=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/569953.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/569953.diff"
+      }
+    },
+    "nixpkgs-patcher": {
+      "locked": {
+        "lastModified": 1793529490,
+        "narHash": "sha256-AfocpOlYMgrEgE9j0OumoQGe1Uwke4k7vtzfffUl+tE=",
+        "owner": "gepbird",
+        "repo": "nixpkgs-patcher",
+        "rev": "e5f4b45fb4f0fc81dae025c173648cccbefca569",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gepbird",
+        "repo": "nixpkgs-patcher",
+        "type": "github"
+      }
+    },
     "nixpkgs-stable": {
       "locked": {
         "lastModified": 1793633738,
@@ -858,6 +885,8 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-patch-akkoma-fe-fix": "nixpkgs-patch-akkoma-fe-fix",
+        "nixpkgs-patcher": "nixpkgs-patcher",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",
         "nixvim": "nixvim",

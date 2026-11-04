@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs-patch-akkoma-fe-fix = {
+      url = "https://github.com/NixOS/nixpkgs/pull/569953.diff";
+      flake = false;
+    };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
 
     home-manager.url = "github:SophiaH67/home-manager/master";
@@ -70,6 +74,8 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
   };
 
   outputs =

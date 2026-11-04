@@ -31,6 +31,10 @@
     {
       home-manager.users.sophia.age.enable = lib.mkForce false;
       systemd.network.wait-online.enable = false;
+      # userborn not because I like it but because agenix tries to be smart about everything and thus does not expose the options I want directly
+      services.userborn.enable = true;
+      systemd.services."agenix-install-secrets".requires = [ "persist.mount" ];
+      systemd.services."agenix-install-secrets".after = [ "persist.mount" ];
       disko.devices = {
         disk.main = {
           imageSize = "109G";

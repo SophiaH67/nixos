@@ -191,7 +191,6 @@
       ];
       boot.initrd = {
         systemd = {
-          enable = true;
           emergencyAccess = true;
           extraBin = {
             ip = (lib.getExe' pkgs.iproute2 "ip");

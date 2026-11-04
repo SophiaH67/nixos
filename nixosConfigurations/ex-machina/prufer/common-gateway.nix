@@ -34,6 +34,7 @@
 
     vrrpInstances.gateway = {
       interface = config.soph.ex-machina.primaryInterface;
+      useVmac = true;
       virtualIps = [
         {
           addr = "2a02:810d:6f87:5980::6:7/64";

@@ -33,8 +33,12 @@
       systemd.network.wait-online.enable = false;
       # userborn not because I like it but because agenix tries to be smart about everything and thus does not expose the options I want directly
       services.userborn.enable = true;
-      systemd.services."agenix-install-secrets".requires = [ "persist.mount" ];
-      systemd.services."agenix-install-secrets".after = [ "persist.mount" ];
+      systemd.services."agenix-install-secrets" = {
+        requires = [ "persist.mount" ];
+        after = [ "persist.mount" ];
+        # I don't use it for userborn and it breaks like this so
+        before = lib.mkForce [ ];
+      };
       disko.devices = {
         disk.main = {
           imageSize = "109G";

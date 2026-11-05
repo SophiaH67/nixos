@@ -646,6 +646,18 @@
         "url": "https://github.com/NixOS/nixpkgs/pull/569953.diff"
       }
     },
+    "nixpkgs-patch-gnome-extensions": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-kzdN7gwHrGiemQg8D9klTaIpkamofrJT4skIeRWtQF4=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/579035.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/579035.diff"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -886,6 +898,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-patch-akkoma-fe-fix": "nixpkgs-patch-akkoma-fe-fix",
+        "nixpkgs-patch-gnome-extensions": "nixpkgs-patch-gnome-extensions",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",

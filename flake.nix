@@ -7,6 +7,10 @@
       url = "https://github.com/NixOS/nixpkgs/pull/569953.diff";
       flake = false;
     };
+    nixpkgs-patch-gnome-extensions = {
+      url = "https://github.com/NixOS/nixpkgs/pull/579035.diff";
+      flake = false;
+    };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
 
     home-manager.url = "github:SophiaH67/home-manager/master";

@@ -32,10 +32,6 @@ in
     nix.distributedBuilds = true;
     nix.settings.builders-use-substitutes = true;
 
-    nix.settings.substituters = lib.mkForce [
-      "ssh-ng://isla-builder@builder.mococo.isla"
-    ];
-
     nix.buildMachines = (
       map (hostName: {
         hostName = "builder.${hostName}.isla";

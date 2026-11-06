@@ -171,5 +171,17 @@
       tag = "user-media";
       proto = "9p";
     }
+    {
+      source = "/Fuwawa/appdata/soulseek";
+      mountPoint = "/Fuwawa/appdata/soulseek";
+      tag = "appdata-soulseek";
+      proto = "9p";
+    }
+    {
+      source = "/Fuwawa/home/sophia/sync/Tracks/:/data/Soulseek Shared Folder/Tracks";
+      mountPoint = "/Fuwawa/home/sophia/sync/Tracks/:/data/Soulseek Shared Folder/Tracks";
+      tag = "sync-tracks";
+      proto = "9p";
+    }
   ];
 }

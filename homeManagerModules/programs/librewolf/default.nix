@@ -96,7 +96,6 @@
                   firefox-default = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
                   firefox-container-2 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
                   firefox-container-3 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
-                  firefox-container-4 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
                   firefox-container-5 = [ "4cd3c605-8b43-4160-9010-739aea12d1a9" ];
                 };
               };

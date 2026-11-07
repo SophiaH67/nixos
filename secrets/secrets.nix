@@ -125,4 +125,7 @@ with deviceKeys;
   "ex-machina-garage-rpc-secret.age".publicKeys = ex-machina ++ developers;
   "ex-machina-s3-fullchain.pem.age".publicKeys = ex-machina;
   "ex-machina-s3-privkey.pem.age".publicKeys = ex-machina;
+
+  "s3-ex-machina-access-key-fallback.age".publicKeys = everyone;
+  "s3-ex-machina-key-id-fallback.age".publicKeys = everyone;
 }

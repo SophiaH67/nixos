@@ -14,7 +14,6 @@
     sophrams.gnome.blur = false;
     dconf.settings."org/gnome/desktop/screensaver".lock-enabled = false;
     dconf.settings."org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
-    soph.music.ssh.user = "alice";
 
     services.spotifyd = {
       enable = true;

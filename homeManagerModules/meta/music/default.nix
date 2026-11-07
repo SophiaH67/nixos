@@ -1,24 +1,60 @@
 {
   config,
   lib,
-  nixos-config,
   pkgs,
   ...
 }:
 {
   options.soph.music.enable = lib.mkEnableOption "Soph Homemanager Music";
-  options.soph.music.ssh.enable = lib.mkOption {
-    type = lib.types.bool;
-    default = nixos-config.sophices.isla.enable;
-    description = "Soph Homemanager Music Ssh Mount";
-  };
-  options.soph.music.ssh.user = lib.mkOption {
-    type = lib.types.str;
-    default = "sophia";
-    description = "Soph Homemanager Music Ssh Mount";
-  };
 
   config = lib.mkIf config.soph.music.enable {
+    sophrams.rclone.enable = true;
+    programs.rclone.remotes.ex-machina.mounts.music = {
+      enable = true;
+      mountPoint = "${config.home.homeDirectory}/Music";
+      # All options taken from https://codeberg.org/alinarielle/rclone.nix/src/branch/mistress/rclone.nix
+      # License compatibility: https://en.wikipedia.org/wiki/European_Union_Public_Licence -> AGPL
+      # === START COPTPASTE ===
+      options = {
+        vfs-cache-mode = "full"; # cache everything
+        vfs-cache-max-age = "off"; # dont remove stale objects from cache
+        vfs-cache-min-free-space = "25G"; # make sure there is 25GB of storage available
+        # on the disk used for caching
+        vfs-cache-poll-interval = "5s"; # poll for new files every 5 seconds
+        vfs-fast-fingerprint = "true"; # dont query slow file metadata for faster syncs,
+        # is less accurate
+        #vfs-read-ahead = ""; # extra read ahead over --buffer-size when using cache-mode full
+        vfs-read-chunk-size = "4M"; # size of read-ahead chunks
+        vfs-read-chunk-size-limit = "off";
+        # if greater than --vfs-read-chunk-size,
+        # double the chunk size after each chunk read,
+        # until the limit is reached ('off' is unlimited)
+        vfs-read-chunk-streams = "16"; # number of concurrent read ahead chunk downloads
+        vfs-refresh = "true"; # refresh the directory cache recursively on mount
+        links = "true"; # enable support for symlinks
+        vfs-links = "true"; # enable support for symlinks in the VFS caching layer
+        transfers = "4"; # the number of concurrent file uploads from cache
+        #vfs-used-is-size = true; # may be very expensive
+        # due to excessive API calls for rclone size in S3 backends
+        vfs-write-back = "1s"; # time to write back files from cache after they have been used
+        write-back-cache = "true"; # makes kernel buffer writes before sending them to rclone
+        # without this, writethrough caching is used
+        allow-non-empty = "true"; # allow mounting over a non-empty directory
+        #allow-other = "false"; # dont allow other users to see this mount
+        async-read = "true"; # use asyncronous reads
+        attr-timeout = "1s";
+        # cache file attributes for 1 second in the kernel
+        # to avoid excessive callbacks to rclone
+        default-permissions = "true"; # make kernel enforce access control using the file mode
+        dir-cache-time = "5m0s"; # time to cache directories for
+        poll-interval = "5s";
+        # time to wait between polling for changes
+        # must be smaller than dir-cache-time
+        s3-directory-markers = "true";
+      };
+      # ===END OF COPYPASTE===
+    };
+
     services.mpd = {
       enable = true;
       network.startWhenNeeded = true;
@@ -45,33 +81,17 @@
 
     services.mpd-mpris.enable = true;
 
-    home.packages =
-      with pkgs;
-      [
-        cava
-      ]
-      ++ (lib.optional config.soph.music.ssh.enable pkgs.sshfs);
+    home.packages = with pkgs; [
+      cava
+    ];
 
-    systemd.user.mounts = lib.mkIf config.soph.music.ssh.enable {
-      "home-sophia-Music" = {
-        Unit.Description = "SSHFS for mococo Music";
-        Install.WantedBy = [ "default.target" ];
-        Mount = {
-          What = "${config.soph.music.ssh.user}@mococo:/Fuwawa/home/sophia/Music";
-          Where = "${config.home.homeDirectory}/Music";
-          Type = "fuse.sshfs";
-          Options = "_netdev,idmap=user,x-systemd-automount";
-        };
-      };
-    };
-
-    systemd.user.services."mpd".Unit = lib.mkIf config.soph.music.ssh.enable {
+    systemd.user.services."mpd".Unit = {
       RequiresMountsFor = [
         "${config.home.homeDirectory}/Music"
       ];
       Requires = [
         "pipewire.service"
-        "home-sophia-Music.mount"
+        "home-${config.home.username}-Music.mount"
       ];
     };
   };

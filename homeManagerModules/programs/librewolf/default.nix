@@ -24,7 +24,6 @@
             "browser.startup.page" = 3;
             "devtools.everOpened" = true;
             "privacy.fingerprintingProtection" = true;
-
           };
 
           containers = {

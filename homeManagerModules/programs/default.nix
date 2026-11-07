@@ -19,6 +19,7 @@
     ./nix-index
     ./nvim
     ./prismlauncher
+    ./rclone
     ./sway
     ./tmux
     ./volute

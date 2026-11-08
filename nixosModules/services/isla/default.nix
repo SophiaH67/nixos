@@ -1,24 +1,19 @@
 {
   config,
   lib,
+  slib,
   self,
   ...
 }:
 let
   mkIpPart = str: builtins.substring 0 4 (builtins.hashString "sha1" str);
   mkIp = str: "fd31:a15a::${mkIpPart str}";
-  peers =
-    let
-      islaEnabled = builtins.filter (
-        name: (self.nixosConfigurations.${name}.config.sophices.isla.enable or false)
-      ) (builtins.attrNames self.nixosConfigurations);
-    in
-    map (name: {
-      hostName = self.nixosConfigurations.${name}.config.networking.hostName;
-      configName = name;
-    }) islaEnabled;
-  filteredPeers = builtins.filter (h: h.hostName != config.networking.hostName) peers;
-  peersHostnames = map (h: h.hostName) peers;
+  peersFlakemap = slib.getConfigurationsWheres [
+    (i: i.value.config.networking.hostName != config.networking.hostName)
+    (i: i.value.config.sophices.isla.enable or false)
+  ];
+  peers = lib.attrsToList (slib.flakeMapToHostnameMap peersFlakemap);
+  peersHostnames = map (h: h.name) peers;
 in
 {
   options.sophices.isla.enable = lib.mkOption {
@@ -80,21 +75,21 @@ in
           H4 = 3373861210;
         };
         peers = map (peer: {
-          name = peer.hostName;
+          name = peer.name;
           allowedIPs = [
-            "${(mkIp peer.hostName)}/128"
+            "${(mkIp peer.name)}/128"
           ];
-          publicKey = builtins.readFile ../../../secrets/isla-${peer.hostName}-wgpub;
+          publicKey = builtins.readFile ../../../secrets/isla-${peer.name}-wgpub;
 
           endpoint =
             let
-              domainConfig = self.nixosConfigurations.${peer.configName}.config.networking.domain or null;
+              domainConfig = peer.value.config.networking.domain or null;
               domain = if domainConfig == null then "dev.sophiah.gay" else domainConfig;
             in
-            "${peer.hostName}.${domain}:${toString config.networking.wireguard.interfaces.isla0.listenPort}";
+            "${peer.name}.${domain}:${toString peer.value.config.networking.wireguard.interfaces.isla0.listenPort}";
 
-          persistentKeepalive = lib.mkIf (peer.hostName == "stats") (67 / 2);
-        }) filteredPeers;
+          persistentKeepalive = lib.mkIf (peer.name == "stats") (67 / 2);
+        }) peers;
       };
     };
 

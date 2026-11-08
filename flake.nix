@@ -105,6 +105,7 @@
       robotnixConfigurations = import ./robotnixConfigurations { inherit inputs self; };
       robotnixModules.default = import ./robotnixModules;
       packages = import ./packages inputs;
+      slib = import ./slib inputs;
 
       deploy.nodes = {
         yuuna = {

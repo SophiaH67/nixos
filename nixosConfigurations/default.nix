@@ -11,7 +11,12 @@ let
     microvm
     ;
 
-  args = args-input // inputs;
+  args =
+    args-input
+    // inputs
+    // {
+      slib = self.slib;
+    };
 
   baseModules = [
     self.nixosModules.default

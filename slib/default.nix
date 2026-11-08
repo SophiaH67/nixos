@@ -20,7 +20,8 @@ rec {
     |> pkgs.lib.listToAttrs;
 
   net = rec {
-    stringToIpv6LocalPart = stringInQuestion: builtins.hashString "sha1" stringInQuestion;
+    stringToIpv6LocalPart =
+      stringInQuestion: stringInQuestion |> builtins.hashString "sha1" |> hashToIpv6LocalPart;
     hashToIpv6LocalPart =
       hash:
       let

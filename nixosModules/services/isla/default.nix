@@ -2,12 +2,10 @@
   config,
   lib,
   slib,
-  self,
   ...
 }:
 let
-  mkIpPart = str: builtins.substring 0 4 (builtins.hashString "sha1" str);
-  mkIp = str: "fd31:a15a::${mkIpPart str}";
+  mkIp = slib.net.mkIp "fd31:a15a::";
   peersFlakemap = slib.getConfigurationsWheres [
     (i: i.value.config.networking.hostName != config.networking.hostName)
     (i: i.value.config.sophices.isla.enable or false)

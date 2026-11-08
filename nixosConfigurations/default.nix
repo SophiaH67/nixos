@@ -94,17 +94,6 @@ in
     ++ devModules;
   };
 
-  yuuna = nixpkgs-patcher.lib.nixosSystem {
-    specialArgs = args;
-    system = "aarch64-linux";
-    modules = [
-      ./yuuna/configuration.nix
-      ./yuuna/hardware-configuration.nix
-      nixos-hardware.nixosModules.raspberry-pi-4
-    ]
-    ++ deployableModules;
-  };
-
   inanis = nixpkgs-patcher.lib.nixosSystem {
     specialArgs = args;
     system = "x86_64-linux";

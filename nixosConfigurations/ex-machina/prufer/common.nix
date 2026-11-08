@@ -31,7 +31,7 @@ let
     map (
       name:
       let
-        mkIp = slib.net.mkIpWrapper "fde8:3ac5:18a1:2fe3:";
+        mkIp = slib.net.mkIp "fde8:3ac5:18a1:2fe3:" 4;
       in
       {
         name = name;

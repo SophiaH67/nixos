@@ -5,7 +5,7 @@
   ...
 }:
 let
-  mkIp = slib.net.mkIp "fd31:a15a::";
+  mkIp = slib.net.mkIp "fd31:a15a::" 4;
   peersFlakemap = slib.getConfigurationsWheres [
     (i: i.value.config.networking.hostName != config.networking.hostName)
     (i: i.value.config.sophices.isla.enable or false)

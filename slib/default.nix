@@ -18,4 +18,18 @@ rec {
       inherit (i) value;
     })
     |> pkgs.lib.listToAttrs;
+
+  net = rec {
+    stringToIpv6LocalPart = stringInQuestion: builtins.hashString "sha1" stringInQuestion;
+    hashToIpv6LocalPart =
+      hash:
+      let
+        part1 = builtins.substring 0 4 hash;
+        part2 = builtins.substring 4 4 hash;
+        part3 = builtins.substring 8 4 hash;
+        part4 = builtins.substring 12 4 hash;
+      in
+      "${part1}:${part2}:${part3}:${part4}";
+    mkIp = prefix: hostname: "${prefix}${stringToIpv6LocalPart hostname}";
+  };
 }

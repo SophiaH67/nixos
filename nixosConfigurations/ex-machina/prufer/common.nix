@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  slib,
   ...
 }:
 let
@@ -30,15 +31,11 @@ let
     map (
       name:
       let
-        hostHash = builtins.hashString "sha1" name;
-        part1 = builtins.substring 0 4 hostHash;
-        part2 = builtins.substring 4 4 hostHash;
-        part3 = builtins.substring 8 4 hostHash;
-        part4 = builtins.substring 12 4 hostHash;
+        mkIp = slib.net.mkIpWrapper "fde8:3ac5:18a1:2fe3:";
       in
       {
         name = name;
-        value = "fde8:3ac5:18a1:2fe3:${part1}:${part2}:${part3}:${part4}";
+        value = mkIp name;
       }
     ) (builtins.attrNames garageNodes)
   );

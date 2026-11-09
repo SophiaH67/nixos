@@ -1,0 +1,10 @@
+ISLA network (wg)
+Legacy management network with weird trust model that turned into too much other stuff.
+To be merged into malitia later on with proper source firewall.
+
+IMC network (wg)
+Provide plane for BGP to run against.
+
+MALITIA network (wg)
+Provides source address authentication on top of BGP routes.
+

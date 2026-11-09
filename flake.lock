@@ -634,6 +634,18 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-patch-alcom-fix": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-IY5+IGyCfQv/rZxqXj9O1/iwQBY2gEUC6SgNQJc98z4=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/585353.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/585353.diff"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -873,6 +885,7 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-patch-alcom-fix": "nixpkgs-patch-alcom-fix",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",

@@ -178,8 +178,8 @@
       proto = "9p";
     }
     {
-      source = "/Fuwawa/home/sophia/sync/Tracks/:/data/Soulseek Shared Folder/Tracks";
-      mountPoint = "/Fuwawa/home/sophia/sync/Tracks/:/data/Soulseek Shared Folder/Tracks";
+      source = "/Fuwawa/home/sophia/sync/Tracks";
+      mountPoint = "/Fuwawa/home/sophia/sync/Tracks";
       tag = "sync-tracks";
       proto = "9p";
     }

@@ -22,9 +22,9 @@ let
   };
 
   pruferIps = {
-    emir-zwei = "2a02:810d:6f87:5980:e251:d8ff:fe1d:cd1e";
-    emir-drei = "2a02:810d:6f87:5980:beee:7bff:fe09:de16";
-    emir-vier = "2a02:810d:6f87:5980:4216:7eff:fee6:f5a";
+    emir-zwei = "fe80::e251:d8ff:fe1d:cd1e";
+    emir-drei = "fe80::beee:7bff:fe09:de16";
+    emir-vier = "fe80::4216:7eff:fee6:f5a";
   };
 
   wireguardHostMap = builtins.listToAttrs (

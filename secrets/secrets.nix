@@ -133,8 +133,8 @@ with deviceKeys;
   ]
   ++ developers;
 
-  # ./atticadm make-token --sub soph-developer --validity "5y" --pull "soph" --push "soph" -f /nix/store/ns6aal6l59z6a5zzlv7wrjj4mm5cv9x6-checked-attic-server.toml
+  # ./atticadm make-token --sub soph-developer --validity "5y" --pull "soph-*" --push "soph-*" --delete "soph-*" --create-cache "soph-*" --configure-cache "soph-*" --configure-cache-retention "soph-*" --destroy-cache "soph-*" -f /nix/store/ns6aal6l59z6a5zzlv7wrjj4mm5cv9x6-checked-attic-server.toml
   "attic-soph-rw.age".publicKeys = developers;
-  # ./atticadm make-token --sub soph-ro --validity "5y" --pull "soph" -f /nix/store/ns6aal6l59z6a5zzlv7wrjj4mm5cv9x6-checked-attic-server.toml
+  # ./atticadm make-token --sub soph-ro --validity "5y" --pull "soph-*" -f /nix/store/ns6aal6l59z6a5zzlv7wrjj4mm5cv9x6-checked-attic-server.toml
   "attic-soph-ro.age".publicKeys = developers;
 }

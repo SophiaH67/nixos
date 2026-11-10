@@ -227,11 +227,11 @@ in
 
       substituters = lib.mkForce [
         "https://cache.nixos.org/"
-        "https://nix-community.cachix.org"
+        "https://satou-hina.sophiah.gay/soph-meow"
       ];
       trusted-public-keys = lib.mkForce [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "soph-meow:Zkrs8Spg2Qv3n/aubnYoBedj1MP9qO2/PuNZolWiGMY="
       ];
       fallback = true; # For when caches are borked
 

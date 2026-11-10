@@ -15,6 +15,7 @@
     environment.systemPackages = with pkgs; [
       deploy-rs
       podman-compose
+      attic-client
     ];
 
     sophices.docker.enable = true;

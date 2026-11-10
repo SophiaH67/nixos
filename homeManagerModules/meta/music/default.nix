@@ -83,6 +83,7 @@
 
     home.packages = with pkgs; [
       cava
+      yt-dlp
     ];
 
     systemd.user.services."mpd".Unit = {

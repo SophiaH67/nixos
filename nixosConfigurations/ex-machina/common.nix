@@ -39,6 +39,9 @@
         # I don't use it for userborn and it breaks like this so
         before = lib.mkForce [ ];
       };
+      nix.settings.auto-optimise-store = true;
+      nix.gc.automatic = lib.mkForce true;
+      boot.loader.systemd-boot.configurationLimit = lib.mkForce 2;
       disko.devices = {
         disk.main = {
           imageSize = "109G";

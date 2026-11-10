@@ -2,7 +2,7 @@
 {
   networking.hostName = "satou-hina";
   networking.domain = "sophiah.gay";
-  
+
   microvm.mem = 1 * 1024;
 
   age.secrets."atticd.env" = {

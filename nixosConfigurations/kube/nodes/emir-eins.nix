@@ -5,7 +5,7 @@
   services.ex-machina.enable = true;
 
   networking.hostName = "emir-eins";
-  networking.domain = "ex-machina.sophiah.gay";
+  networking.domain = "sophiah.gay";
 
   microvm.vms = {
     microvm-rina = {

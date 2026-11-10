@@ -121,7 +121,7 @@
         };
 
         emir-eins = {
-          hostname = "emir-eins.ex-machina.sophiah.gay";
+          hostname = "emir-eins.sophiah.gay";
           profiles.system = {
             user = "root";
             path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.emir-eins;

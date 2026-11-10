@@ -3,6 +3,12 @@
   networking.hostName = "satou-hina";
   networking.domain = "sophiah.gay";
 
+  age.secrets."atticd.env" = {
+    file = ../../../secrets/microvm-satou-hina-attic.env.age;
+    mode = "600";
+    owner = "atticd";
+  };
+
   soph.microvm = {
     enable = true;
     cid = 94;
@@ -36,7 +42,7 @@
     enable = true;
 
     # Replace with absolute path to your environment file
-    environmentFile = "/var/lib/secrets/atticd.env";
+    environmentFile = config.age.secrets."atticd.env".path;
 
     settings = {
       listen = "[::1]:8080";

@@ -21,6 +21,11 @@
         "${config.networking.fqdn}" = {
           locations."/" = {
             proxyPass = "http://[::1]:8080";
+            extraConfig = ''
+              client_max_body_size 50000m;
+              proxy_request_buffering off;
+              client_body_buffer_size 1024k;
+            '';
           };
         };
       };

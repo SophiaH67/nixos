@@ -16,10 +16,12 @@
 
     nginx = {
       enable = true;
+      iocaine.enable = false;
 
       virtualHosts = {
         "${config.networking.fqdn}" = {
           locations."/" = {
+            iocaine.enable = false;
             proxyPass = "http://[::1]:8080";
             extraConfig = ''
               client_max_body_size 50000m;

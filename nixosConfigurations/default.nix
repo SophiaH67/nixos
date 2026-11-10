@@ -207,4 +207,6 @@ in
   microvm-xn--55q89qy6p-com = mkMicrovm ./microvms/xn--55q89qy6p.com/configuration.nix;
 
   microvm-i-sophiah-gay = mkMicrovm ./microvms/i.sophiah.gay/configuration.nix;
+
+  microvm-satou-hina = mkMicrovm ./microvms/satou-hina/configuration.nix;
 }

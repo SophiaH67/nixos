@@ -128,4 +128,8 @@ with deviceKeys;
 
   "s3-ex-machina-access-key-fallback.age".publicKeys = everyone;
   "s3-ex-machina-key-id-fallback.age".publicKeys = everyone;
+  "microvm-satou-hina-attic.env.age".publicKeys = [
+    # microvm-satou-hina
+  ]
+  ++ developers;
 }

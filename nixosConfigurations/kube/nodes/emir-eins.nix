@@ -37,5 +37,10 @@
       evaluatedConfig = self.nixosConfigurations.microvm-public-ingress;
       restartIfChanged = true;
     };
+
+    microvm-satou-hina = {
+      evaluatedConfig = self.nixosConfigurations.microvm-satou-hina;
+      restartIfChanged = true;
+    };
   };
 }

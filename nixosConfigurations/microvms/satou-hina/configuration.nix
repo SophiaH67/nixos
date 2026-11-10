@@ -20,7 +20,7 @@
       virtualHosts = {
         "${config.networking.fqdn}" = {
           locations."/" = {
-            return = "200 Meow";
+            proxyPass = "http://[::1]:8080";
           };
         };
       };

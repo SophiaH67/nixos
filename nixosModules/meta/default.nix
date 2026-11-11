@@ -1,6 +1,5 @@
 {
   imports = [
-    ./auto-deployable
     ./base
     ./base-gui
     ./base-vm

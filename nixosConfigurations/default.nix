@@ -36,23 +36,18 @@ let
   ]
   ++ baseModules;
 
-  deployableModules = [
-    { soph.auto-deployable.enable = true; }
-  ]
-  ++ baseModules;
-
   exMachinaModules = [
     ./kube/nodes/hardware-configuration.nix
     ./kube/nodes/disko.nix
     microvm.nixosModules.host
     nixos-hardware.nixosModules.gmktec-nucbox-g3-plus
   ]
-  ++ deployableModules;
+  ++ baseModules;
 
   vmModules = [
     { soph.base-vm.enable = true; }
   ]
-  ++ deployableModules;
+  ++ baseModules;
 
   mkMicrovm = (
     module:
@@ -133,7 +128,7 @@ in
     modules = [
       ./ex-machina/prufer/emir-zwei.nix
     ]
-    ++ deployableModules;
+    ++ baseModules;
   };
 
   emir-drei = nixpkgs-patcher.lib.nixosSystem {
@@ -142,7 +137,7 @@ in
     modules = [
       ./ex-machina/prufer/emir-drei.nix
     ]
-    ++ deployableModules;
+    ++ baseModules;
   };
 
   emir-vier = nixpkgs-patcher.lib.nixosSystem {
@@ -151,7 +146,7 @@ in
     modules = [
       ./ex-machina/prufer/emir-vier.nix
     ]
-    ++ deployableModules;
+    ++ baseModules;
   };
 
   kiara = nixpkgs-stable.lib.nixosSystem {
@@ -162,7 +157,7 @@ in
       ./kiara/disko.nix
       ./kiara/hardware-configuration.nix
     ]
-    ++ deployableModules;
+    ++ baseModules;
   };
 
   mococo = nixpkgs-patcher.lib.nixosSystem {
@@ -174,7 +169,7 @@ in
       ./mococo/users.nix
       microvm.nixosModules.host
     ]
-    ++ deployableModules;
+    ++ baseModules;
   };
 
   hairpin = nixpkgs-patcher.lib.nixosSystem {

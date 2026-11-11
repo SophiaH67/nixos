@@ -24,6 +24,7 @@
       kubectl
       kubevirt
       cargo
+      gcc
       rustc
       github-cli
       openssl

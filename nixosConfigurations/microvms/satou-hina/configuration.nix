@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   networking.hostName = "satou-hina";
   networking.domain = "sophiah.gay";
@@ -10,6 +10,21 @@
     mode = "600";
     owner = "atticd";
   };
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      # Overriding client overrides server;
+      # see https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/at/attic-server/package.nix
+      attic-client = prev.attic-client.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          (pkgs.fetchurl {
+            url = "https://github.com/zhaofengli/attic/pull/362.patch";
+            hash = "sha256-sgNPumZjX8+l7msmyOlNBTKoKG1LhP+cLiYT//nSVyk=";
+          })
+        ];
+      });
+    })
+  ];
 
   soph.microvm = {
     enable = true;

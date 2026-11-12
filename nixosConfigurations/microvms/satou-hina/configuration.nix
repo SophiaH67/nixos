@@ -92,10 +92,10 @@
       jwt = { };
 
       chunking = {
-        nar-size-threshold = 64 * 1024;
-        min-size = 16 * 1024;
-        avg-size = 5 * 1024 * 1024;
-        max-size = 10 * 1024 * 1024;
+        nar-size-threshold = 131072;
+        min-size = 65536;
+        avg-size = 131072;
+        max-size = 262144;
       };
 
       compression.type = "none"; # garage/s3 already does compression

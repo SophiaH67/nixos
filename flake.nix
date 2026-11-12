@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixpkgs-patch-alcom-fix = {
-      url = "https://github.com/NixOS/nixpkgs/pull/585353.diff";
+      url = "https://github.com/NixOS/nixpkgs/pull/585183.diff";
       flake = false;
     };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";

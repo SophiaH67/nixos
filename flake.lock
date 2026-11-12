@@ -637,13 +637,13 @@
     "nixpkgs-patch-alcom-fix": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-IY5+IGyCfQv/rZxqXj9O1/iwQBY2gEUC6SgNQJc98z4=",
+        "narHash": "sha256-ssC1zOrJp7g4i4JLqG2YIfydjwXxVHAdwPhxWe/2pMI=",
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/585353.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/585183.diff"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/585353.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/585183.diff"
       }
     },
     "nixpkgs-patcher": {

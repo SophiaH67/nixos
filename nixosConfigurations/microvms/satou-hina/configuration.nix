@@ -42,8 +42,6 @@
             proxyPass = "http://[::1]:8080";
             extraConfig = ''
               client_max_body_size 0;
-              proxy_request_buffering off;
-              client_body_buffer_size 1024k;
               proxy_read_timeout 1d;
               proxy_send_timeout 1d;
               send_timeout       3600s;

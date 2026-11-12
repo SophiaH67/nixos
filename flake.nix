@@ -18,31 +18,33 @@
     lanzaboote.url = "github:nix-community/lanzaboote";
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
     lanzaboote.inputs.rust-overlay.follows = "rust-overlay";
+    lanzaboote.inputs.pre-commit.inputs.flake-compat.follows = "flake-compat";
 
     nixos-generators.url = "github:nix-community/nixos-generators";
     nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
-
-    deploy-rs.url = "github:serokell/deploy-rs";
-    deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    agenix.inputs.home-manager.follows = "home-manager";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
 
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
     nixpkgs-xr.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs-xr.inputs.treefmt-nix.follows = "treefmt-nix";
-
-    librepods.url = "github:kavishdevar/librepods?ref=linux/rust";
-    librepods.inputs.nixpkgs.follows = "nixpkgs";
+    nixpkgs-xr.inputs.flake-compat.follows = "flake-compat";
+    nixpkgs-xr.inputs.flake-utils.follows = "flake-utils";
+    nixpkgs-xr.inputs.systems.follows = "systems";
 
     nixcord.url = "github:FlameFlag/nixcord";
-    nixcord.inputs.nixpkgs.follows = "nixpkgs";
+    nixcord.inputs.nixpkgs.follows = "nixpkgs"; # Why
+    nixcord.inputs.nixpkgs-packages.follows = "nixpkgs"; # So many
+    nixcord.inputs.nixpkgs-ci.follows = "nixpkgs"; # nixpkgs?????
+    nixcord.inputs.treefmt-nix.follows = "treefmt-nix";
+    nixcord.inputs.home-manager.follows = "home-manager";
 
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -52,14 +54,16 @@
     vcxproj2cmake.url = "github:SophiaH67/vcxproj2cmake";
     vcxproj2cmake.inputs.nixpkgs.follows = "nixpkgs";
 
-    nuschtos-modules = {
-      url = "github:NuschtOS/nixos-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nuschtos-modules.url = "github:NuschtOS/nixos-modules";
+    nuschtos-modules.inputs.nixpkgs.follows = "nixpkgs";
+    nuschtos-modules.inputs.flake-utils.follows = "flake-utils";
 
     robotnix.url = "github:nix-community/robotnix";
     robotnix.inputs.nixpkgs.follows = "nixpkgs";
     robotnix.inputs.treefmt-nix.follows = "treefmt-nix";
+    robotnix.inputs.androidPkgs.inputs.nixpkgs.follows = "nixpkgs";
+    robotnix.inputs.androidPkgs.inputs.flake-utils.follows = "flake-utils";
+    robotnix.inputs.flake-compat.follows = "flake-compat";
 
     microvm.url = "github:microvm-nix/microvm.nix";
     microvm.inputs.nixpkgs.follows = "nixpkgs";
@@ -69,6 +73,7 @@
 
     nixvim.url = "github:nix-community/nixvim";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
+    nixvim.inputs.systems.follows = "systems";
 
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
@@ -76,13 +81,20 @@
     };
 
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
+
+    # Deps need them I don't use them. Just for .follows
+    flake-utils.url = "github:numtide/flake-utils";
+    flake-utils.inputs.systems.follows = "systems";
+    flake-compat = {
+      url = "github:NixOS/flake-compat";
+      flake = false;
+    };
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      deploy-rs,
       treefmt-nix,
       systems,
       ...
@@ -102,56 +114,6 @@
       robotnixModules.default = import ./robotnixModules;
       packages = import ./packages inputs;
       slib = import ./slib inputs;
-
-      deploy.nodes = {
-        yuuna = {
-          hostname = "yuuna";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.yuuna;
-          };
-        };
-
-        schwi = {
-          hostname = "schwi.ex-machina.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.schwi;
-          };
-        };
-
-        emir-eins = {
-          hostname = "emir-eins.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.emir-eins;
-          };
-        };
-
-        emir-zwei = {
-          hostname = "emir-zwei.ex-machina.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.emir-zwei;
-          };
-        };
-
-        kiara = {
-          hostname = "kiara.dev.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.kiara;
-          };
-        };
-
-        mococo = {
-          hostname = "mococo.dev.sophiah.gay";
-          profiles.system = {
-            user = "root";
-            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.mococo;
-          };
-        };
-      };
 
       checks = import ./checks { inherit inputs self; };
 

@@ -38,7 +38,7 @@
       qpwgraph
       pwvucontrol
       cavasik
-      inputs.librepods.packages.${stdenv.hostPlatform.system}.default
+      librepods
       gnupg # required until https://github.com/NixOS/nixpkgs/issues/473387 is fixed
       easyeffects
       wl-clipboard

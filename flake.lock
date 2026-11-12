@@ -637,7 +637,7 @@
     "nixpkgs-patch-alcom-fix": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-ssC1zOrJp7g4i4JLqG2YIfydjwXxVHAdwPhxWe/2pMI=",
+        "narHash": "sha256-P2H6aYTHfDx+UbzeAcJ6EYwBlXwvHD8n+78yHgtdyMU=",
         "type": "file",
         "url": "https://github.com/NixOS/nixpkgs/pull/585183.diff"
       },

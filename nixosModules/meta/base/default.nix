@@ -234,15 +234,6 @@ in
         "soph-meow:Zkrs8Spg2Qv3n/aubnYoBedj1MP9qO2/PuNZolWiGMY="
       ];
       fallback = true; # For when caches are borked
-
-      extra-sandbox-paths = [ "/var/cache/ccache" ];
-    };
-    systemd.tmpfiles.settings = {
-      "10-ccache"."/var/cache/ccache".d = {
-        user = "root";
-        group = "nixbld";
-        mode = "0770";
-      };
     };
     nix.optimise.automatic = false;
     nix.gc.automatic = false;

@@ -112,4 +112,14 @@
       };
     };
   };
+
+  microvm.shares = [
+    {
+      # /tmp because PrivateTmp = yes
+      source = "/tmp";
+      mountPoint = "/tmp";
+      tag = "satou-tmp";
+      proto = "virtiofs";
+    }
+  ];
 }

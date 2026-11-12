@@ -44,6 +44,9 @@
               client_max_body_size 50000m;
               proxy_request_buffering off;
               client_body_buffer_size 1024k;
+              proxy_read_timeout 1d;
+              proxy_send_timeout 1d;
+              send_timeout       3600s;
             '';
           };
         };

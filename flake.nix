@@ -3,10 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-patch-alcom-fix = {
-      url = "https://github.com/NixOS/nixpkgs/pull/585183.diff";
-      flake = false;
-    };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
 
     home-manager.url = "github:SophiaH67/home-manager/master";

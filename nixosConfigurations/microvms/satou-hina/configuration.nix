@@ -3,7 +3,7 @@
   networking.hostName = "satou-hina";
   networking.domain = "sophiah.gay";
 
-  microvm.mem = 1 * 1024;
+  microvm.mem = 2 * 1024 + 1;
 
   age.secrets."atticd.env" = {
     file = ../../../secrets/microvm-satou-hina-attic.env.age;

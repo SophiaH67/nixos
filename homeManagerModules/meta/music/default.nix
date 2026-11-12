@@ -84,6 +84,15 @@
     home.packages = with pkgs; [
       cava
       yt-dlp
+      # https://github.com/NixOS/nixpkgs/issues/549635#issuecomment-5616848936
+      (mixxx.overrideAttrs (old: {
+        qtWrapperArgs = (old.qtWrapperArgs or [ ]) ++ [
+          "--prefix"
+          "XDG_DATA_DIRS"
+          ":"
+          "${gtk3}/share/gsettings-schemas/${gtk3.name}"
+        ];
+      }))
     ];
 
     systemd.user.services."mpd".Unit = {

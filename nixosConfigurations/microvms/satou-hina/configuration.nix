@@ -41,7 +41,7 @@
             iocaine.enable = false;
             proxyPass = "http://[::1]:8080";
             extraConfig = ''
-              client_max_body_size 50000m;
+              client_max_body_size 0;
               proxy_request_buffering off;
               client_body_buffer_size 1024k;
               proxy_read_timeout 1d;

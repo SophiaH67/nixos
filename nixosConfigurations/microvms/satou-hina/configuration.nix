@@ -21,6 +21,10 @@
             url = "https://github.com/zhaofengli/attic/pull/362.patch";
             hash = "sha256-sgNPumZjX8+l7msmyOlNBTKoKG1LhP+cLiYT//nSVyk=";
           })
+          (pkgs.fetchurl {
+            url = "https://github.com/zhaofengli/attic/pull/311.patch";
+            hash = "sha256-2PNRa6LuC0UuK2jnysgUzjLXkfnKpM/nme6N26ZFrVo=";
+          })
         ];
       });
     })
@@ -78,6 +82,9 @@
 
       database = {
         url = "postgres://atticd@atticd/atticd?host=/run/postgresql";
+        max-connections = 10;
+        min-connections = 1;
+        acquire-timeout = "1s";
       };
 
       storage = {
@@ -85,6 +92,7 @@
         region = "catnest";
         bucket = "satou-hina";
         endpoint = "https://s3.ex-machina.sophiah.gay";
+        concurrent-uploads = 2; # Idk how fast it is but lets try being more careful
       };
 
       jwt = { };

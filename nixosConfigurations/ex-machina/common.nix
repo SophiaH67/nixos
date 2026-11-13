@@ -44,7 +44,7 @@
       boot.loader.systemd-boot.configurationLimit = lib.mkForce 2;
       disko.devices = {
         disk.main = {
-          imageSize = "109G";
+          imageSize = "1T";
           device = config.soph.ex-machina.primaryDisk;
           type = "disk";
           preCreateHook = ''

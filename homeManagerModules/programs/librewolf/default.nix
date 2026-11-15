@@ -33,6 +33,12 @@
               color = "blue";
               icon = "fingerprint";
             };
+            travel = {
+              id = 7;
+              name = "Travel";
+              color = "turquoise";
+              icon = "vacation";
+            };
             shopping = {
               id = 3;
               name = "Shopping";
@@ -65,6 +71,10 @@
             "nl.aliexpress.com" = 4;
             "de.aliexpress.com" = 4;
             "kagi.com" = 6;
+            "www.bahn.de" = 7;
+            "www.ns.nl" = 7;
+            "www.intercity.pl" = 7;
+            "www.interrail.com" = 7;
           };
 
           extensions = {

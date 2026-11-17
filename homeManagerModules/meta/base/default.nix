@@ -43,7 +43,7 @@
       hyfetch = {
         enable = true;
         settings = {
-          preset = "transgender";
+          preset = "lesbian";
           mode = "rgb";
           auto_detect_light_dark = true;
           lightness = 0.8;

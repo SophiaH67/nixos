@@ -119,7 +119,7 @@ in
           registration_open = false;
           account_approval_required = true;
           export_prometheus_metrics = true;
-          max_pinned_statuses = 0;
+          max_pinned_statuses = 50;
         };
 
         ":mrf".policies = map ((pkgs.formats.elixirConf { }).lib.mkRaw) [

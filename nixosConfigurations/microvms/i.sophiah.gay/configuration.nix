@@ -21,6 +21,7 @@
       private = false;
       virtualHosts = {
         "i.sophiah.gay" = {
+          http2 = false;
           locations = {
             "/" = {
               proxyWebsockets = true;

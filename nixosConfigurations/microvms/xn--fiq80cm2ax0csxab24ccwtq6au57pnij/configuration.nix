@@ -20,6 +20,7 @@
 
     virtualHosts = {
       "xn--fiq80cm2ax0csxab24ccwtq6au57pnij.xn--55q89qy6p.com" = {
+        http2 = false;
         extraConfig = ''
           encode zstd gzip
 

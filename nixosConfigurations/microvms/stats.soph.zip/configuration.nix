@@ -21,6 +21,7 @@
 
       virtualHosts = {
         "stats.soph.zip" = {
+          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://localhost:${toString config.services.grafana.settings.server.http_port}";

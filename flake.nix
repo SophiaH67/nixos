@@ -7,6 +7,10 @@
       url = "https://github.com/NixOS/nixpkgs/pull/589961.diff";
       flake = false;
     };
+    nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software = {
+      url = "https://github.com/SophiaH67/nixpkgs/pull/1.diff";
+      flake = false;
+    };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
 
     home-manager.url = "github:SophiaH67/home-manager/master";

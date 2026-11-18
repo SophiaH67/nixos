@@ -408,6 +408,18 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-h5DpdHxU5anA4GJTyvnVsPQkEU55gbybvr6B15j8Bnw=",
+        "type": "file",
+        "url": "https://github.com/SophiaH67/nixpkgs/pull/1.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/SophiaH67/nixpkgs/pull/1.diff"
+      }
+    },
     "nixpkgs-patch-nginx": {
       "flake": false,
       "locked": {
@@ -628,6 +640,7 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software": "nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software",
         "nixpkgs-patch-nginx": "nixpkgs-patch-nginx",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixpkgs-stable": "nixpkgs-stable",

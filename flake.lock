@@ -408,6 +408,18 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-nginx": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-xVzmoJ4g7YGXKU8VxWsU5o+BqG5nif3ykTOP1qip/+Y=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/589970.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/589970.diff"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -616,6 +628,7 @@
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-patch-nginx": "nixpkgs-patch-nginx",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",

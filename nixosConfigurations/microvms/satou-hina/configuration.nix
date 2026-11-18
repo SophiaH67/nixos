@@ -41,7 +41,6 @@
 
       virtualHosts = {
         "${config.networking.fqdn}" = {
-          http2 = false;
           locations."/" = {
             iocaine.enable = false;
             proxyPass = "http://[::1]:8080";

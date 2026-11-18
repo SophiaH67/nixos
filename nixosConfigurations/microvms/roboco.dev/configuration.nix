@@ -17,7 +17,6 @@
       privateClientId = "77b20d53-938b-4de2-99df-2bd2bd63d751";
       virtualHosts = {
         "qbittorrent.roboco.dev" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:8080";
@@ -26,7 +25,6 @@
         };
 
         "jackett.roboco.dev" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:9117";
@@ -39,7 +37,6 @@
         };
 
         "sonarr.roboco.dev" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:8989";
@@ -52,7 +49,6 @@
         };
 
         "radarr.roboco.dev" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:7878";
@@ -65,7 +61,6 @@
         };
 
         "lidarr.roboco.dev" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:8686";
@@ -78,7 +73,6 @@
         };
 
         "roboco.dev" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:9999";

@@ -51,7 +51,6 @@
     openFirewall = true;
     virtualHosts."s3.ex-machina.sophiah.gay" = {
       onlySSL = true;
-      http2 = false;
 
       sslCertificate = config.age.secrets.s3Fullchain.path;
       sslCertificateKey = config.age.secrets.s3Privkey.path;

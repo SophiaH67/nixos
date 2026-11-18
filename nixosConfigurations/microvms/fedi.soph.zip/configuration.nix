@@ -41,7 +41,6 @@ in
         in
         {
           "fedi.soph.zip" = {
-            http2 = false;
             locations = {
               "/" = akkomaLocationConfig;
               "/api/v1/akkoma/metrics" = akkomaLocationConfig // {
@@ -54,7 +53,6 @@ in
           };
 
           "media.soph.zip" = {
-            http2 = false;
             locations = {
               "/proxy/" = akkomaLocationConfig;
             };

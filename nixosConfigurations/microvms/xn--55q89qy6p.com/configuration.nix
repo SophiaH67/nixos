@@ -23,7 +23,6 @@
       iocaine.enable = false; # first without, then later turn it on for stats reasons
       virtualHosts = {
         "xn--55q89qy6p.com" = {
-          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http://127.0.0.1:3000";

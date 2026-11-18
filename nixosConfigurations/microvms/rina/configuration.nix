@@ -24,7 +24,6 @@ in
 
     virtualHosts = {
       "r1n4.eu" = {
-        http2 = false;
         extraConfig = ''
           redir /.well-known/host-meta* https://${fedi-host}{uri} permanent
           redir /.well-known/webfinger* https://${fedi-host}{uri} permanent
@@ -40,7 +39,6 @@ in
       };
 
       ${fedi-host} = {
-        http2 = false;
         extraConfig = ''
           encode zstd gzip
 

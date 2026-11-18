@@ -10,7 +10,6 @@
     nginx =
       let
         sophiahGayHost = {
-          http2 = false;
           locations = {
             "/xrpc/" = {
               proxyPass = "http://mococo.dev.sophiah.gay:26430";

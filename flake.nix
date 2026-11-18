@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixpkgs-patch-nginx = {
-      url = "https://github.com/NixOS/nixpkgs/pull/589970.diff";
+      url = "https://github.com/NixOS/nixpkgs/pull/589961.diff";
       flake = false;
     };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";

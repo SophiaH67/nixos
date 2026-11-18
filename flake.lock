@@ -411,13 +411,13 @@
     "nixpkgs-patch-nginx": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-xVzmoJ4g7YGXKU8VxWsU5o+BqG5nif3ykTOP1qip/+Y=",
+        "narHash": "sha256-sI+0w4lljNZdW8H7BADKZfiIf6VjAR+VfighJLCOyck=",
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/589970.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/589961.diff"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/589970.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/589961.diff"
       }
     },
     "nixpkgs-patcher": {

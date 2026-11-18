@@ -23,7 +23,6 @@ let
     home-manager.nixosModules.home-manager
     agenix.nixosModules.default
     nuschtos-modules.nixosModule
-    { services.nginx.virtualHosts.localhost.http2 = false; }
   ];
 
   devModules = [

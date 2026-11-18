@@ -23,7 +23,7 @@
     "nova_core"
     "nouveau"
   ];
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  boot.kernelPackages = pkgs.linux_7_2;
   networking.hostId = "9c28ba10"; # Needed for zfs
 
   hardware.graphics.enable = true;

@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  pkgs,
+  inputs,
   modulesPath,
   ...
 }:
@@ -23,7 +23,7 @@
     "nova_core"
     "nouveau"
   ];
-  boot.kernelPackages = pkgs.linux_7_2;
+  boot.kernelPackages = inputs.nixpkgs-stable.legacyPackages.x86_64-linux.linuxPackages_zen;
   networking.hostId = "9c28ba10"; # Needed for zfs
 
   hardware.graphics.enable = true;

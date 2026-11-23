@@ -3,10 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-patch-nginx = {
-      url = "https://github.com/NixOS/nixpkgs/pull/589961.diff";
-      flake = false;
-    };
     nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software = {
       url = "https://github.com/SophiaH67/nixpkgs/pull/1.diff";
       flake = false;

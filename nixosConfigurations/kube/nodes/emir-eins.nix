@@ -23,6 +23,11 @@
       restartIfChanged = true;
     };
 
+    microvm-mail-soph-zip = {
+      evaluatedConfig = self.nixosConfigurations.microvm-mail-soph-zip;
+      restartIfChanged = true;
+    };
+
     microvm-moshimoshi = {
       evaluatedConfig = self.nixosConfigurations.microvm-moshimoshi;
       restartIfChanged = true;

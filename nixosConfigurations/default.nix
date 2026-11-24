@@ -203,5 +203,7 @@ in
 
   microvm-i-sophiah-gay = mkMicrovm ./microvms/i.sophiah.gay/configuration.nix;
 
+  microvm-mail-soph-zip = mkMicrovm ./microvms/mail.soph.zip/configuration.nix;
+
   microvm-satou-hina = mkMicrovm ./microvms/satou-hina/configuration.nix;
 }

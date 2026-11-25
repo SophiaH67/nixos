@@ -23,6 +23,12 @@
     "users.toml".file = ../../../secrets/mail-soph-zip-users.toml.age;
   };
 
+  networking.firewall.interfaces.isla0 = {
+    allowedTCPPorts = [
+      993
+    ];
+  };
+
   security.acme.certs."mail.soph.zip".reloadServices = [ "aerogramme.service" ];
   systemd.services."aerogramme" = {
     wantedBy = [ "multi-user.target" ];

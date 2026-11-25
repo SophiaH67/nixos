@@ -126,6 +126,8 @@ with deviceKeys;
   "ex-machina-k2v-fullchain.pem.age".publicKeys = ex-machina;
   "ex-machina-k2v-privkey.pem.age".publicKeys = ex-machina;
 
+  "mail-soph-zip-users.toml.age".publicKeys = [ microvm-mail-soph-zip ] ++ developers;
+
   "s3-ex-machina-access-key-fallback.age".publicKeys = everyone;
   "s3-ex-machina-key-id-fallback.age".publicKeys = everyone;
   "microvm-satou-hina-attic.env.age".publicKeys = [

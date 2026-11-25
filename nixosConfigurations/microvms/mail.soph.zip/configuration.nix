@@ -21,17 +21,15 @@
 
   security.acme.certs."mail.soph.zip".reloadServices = [ "aerogramme.service" ];
   systemd.services."aerogramme" = {
-    unitConfig = {
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network-online.target" ];
-      requires = [ "network-online.target" ];
-    };
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" ];
+    requires = [ "network-online.target" ];
     serviceConfig = {
       ExecStart =
         let
           certsDir = config.security.acme.certs."mail.soph.zip".directory;
         in
-        "${lib.getExe pkgs.arti} proxy -c ${
+        "${lib.getExe pkgs.aerogramme} -c ${
           toString (
             pkgs.writers.writeTOML "aerogramme.toml" {
               role = "Provider";
@@ -52,14 +50,15 @@
 
               users = {
                 user_driver = "Static";
-                users_list = "/tmp/users.toml";
+                user_list = "/var/lib/aerogramme/users.toml";
               };
             }
           )
         } provider daemon";
-      StateDirectory = "aeroprogramme";
+      StateDirectory = "aerogramme";
       DynamicUser = true;
       PrivateHome = true;
+      PrivateTmp = true;
       ProtectHome = true;
       NoNewPrivileges = true;
     };

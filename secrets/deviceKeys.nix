@@ -16,6 +16,7 @@ rec {
   microvm-stats-soph-zip = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnhijlC8zOJ4Juok/QCImhpXuMlCqlEDflkCkhSFUEA";
   microvm-xn--55q89qy6p = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID23/U6j0PRU3iz6mSd9L8fefDO14Pfe8tXWOvTQhuWL";
   microvm-satou-hina = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFwDMdVQ66a3SC86dhECTWtXBuwrYPEg069JoPY49ndu";
+  microvm-mail-soph-zip = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPq7kdcfnNTo2uHJ3KUa3ci2mABPD284bDjFElv5HyUP";
 
   stats = microvm-stats-soph-zip;
 }

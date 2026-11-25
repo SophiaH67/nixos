@@ -140,6 +140,9 @@ in
         advertise_endpoint = "https://s3.ex-machina.sophiah.gay";
         api_bind_addr = "[::1]:3900";
       };
+      k2v_api = {
+        api_bind_addr = "[::1]:3967";
+      };
     };
   };
   systemd.services.garage = {

@@ -14,6 +14,14 @@
       file = ../../../secrets/ex-machina-s3-privkey.pem.age;
       owner = "nginx";
     };
+    k2vFullchain = {
+      file = ../../../secrets/ex-machina-k2v-fullchain.pem.age;
+      owner = "nginx";
+    };
+    k2vPrivkey = {
+      file = ../../../secrets/ex-machina-k2v-privkey.pem.age;
+      owner = "nginx";
+    };
   };
 
   users.users.keepalived_script = {
@@ -49,19 +57,36 @@
   services.nginx = {
     enable = true;
     openFirewall = true;
-    virtualHosts."s3.ex-machina.sophiah.gay" = {
-      onlySSL = true;
+    virtualHosts = {
+      "s3.ex-machina.sophiah.gay" = {
+        onlySSL = true;
 
-      sslCertificate = config.age.secrets.s3Fullchain.path;
-      sslCertificateKey = config.age.secrets.s3Privkey.path;
+        sslCertificate = config.age.secrets.s3Fullchain.path;
+        sslCertificateKey = config.age.secrets.s3Privkey.path;
 
-      locations."/" = {
-        proxyPass = "http://${config.services.garage.settings.s3_api.api_bind_addr}";
-        extraConfig = ''
-          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-          proxy_set_header Host $host;
-          proxy_max_temp_file_size 0;
-        '';
+        locations."/" = {
+          proxyPass = "http://${config.services.garage.settings.s3_api.api_bind_addr}";
+          extraConfig = ''
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $host;
+            proxy_max_temp_file_size 0;
+          '';
+        };
+      };
+      "k2v.ex-machina.sophiah.gay" = {
+        onlySSL = true;
+
+        sslCertificate = config.age.secrets.k2vFullchain.path;
+        sslCertificateKey = config.age.secrets.k2vPrivkey.path;
+
+        locations."/" = {
+          proxyPass = "http://${config.services.garage.settings.k2v_api.api_bind_addr}";
+          extraConfig = ''
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $host;
+            proxy_max_temp_file_size 0;
+          '';
+        };
       };
     };
   };

@@ -19,4 +19,5 @@ rec {
   microvm-mail-soph-zip = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPq7kdcfnNTo2uHJ3KUa3ci2mABPD284bDjFElv5HyUP";
 
   stats = microvm-stats-soph-zip;
+  mail = microvm-mail-soph-zip;
 }

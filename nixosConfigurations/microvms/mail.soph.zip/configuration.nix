@@ -19,17 +19,37 @@
     };
   };
 
+  age.secrets = {
+    "users.toml".file = ../../../secrets/mail-soph-zip-users.toml.age;
+  };
+
   security.acme.certs."mail.soph.zip".reloadServices = [ "aerogramme.service" ];
   systemd.services."aerogramme" = {
     wantedBy = [ "multi-user.target" ];
     after = [ "network-online.target" ];
     requires = [ "network-online.target" ];
     serviceConfig = {
-      ExecStart =
+      AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+      CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
+      Environment = [
+        "RUST_LOG=trace"
+        "RUST_BACKTRACE=1"
+      ];
+      LoadCredential =
         let
           certsDir = config.security.acme.certs."mail.soph.zip".directory;
         in
-        "${lib.getExe pkgs.aerogramme} -c ${
+        [
+          "users.toml:${config.age.secrets."users.toml".path}"
+          "cert.pem:${certsDir}/cert.pem"
+          "key.pem:${certsDir}/key.pem"
+        ];
+      ExecStart =
+        let
+          secretDir = "/run/credentials/aerogramme.service";
+        in
+
+        "${lib.getExe (pkgs.aerogramme)} -c ${
           toString (
             pkgs.writers.writeTOML "aerogramme.toml" {
               role = "Provider";
@@ -38,19 +58,19 @@
               auth.bind_addr = "[::1]:12345";
               imap = {
                 bind_addr = "[::]:993";
-                certs = "${certsDir}/cert.pem";
-                key = "${certsDir}/key.pem";
+                certs = "${secretDir}/cert.pem";
+                key = "${secretDir}/key.pem";
               };
 
               dav = {
                 bind_addr = "[::]:8087";
-                certs = "${certsDir}/cert.pem";
-                key = "${certsDir}/key.pem";
+                certs = "${secretDir}/cert.pem";
+                key = "${secretDir}/key.pem";
               };
 
               users = {
                 user_driver = "Static";
-                user_list = "/var/lib/aerogramme/users.toml";
+                user_list = "/run/credentials/aerogramme.service/users.toml";
               };
             }
           )

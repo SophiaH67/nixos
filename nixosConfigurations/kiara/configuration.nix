@@ -7,7 +7,7 @@ let
     script =
       let
         listenIPv4 = "152.53.209.71";
-        targetIPv6 = "[2a02:810d:6f87:5980::b0c1]";
+        targetIPv6 = "[2a02:810d:7824:8f83::b0c1]";
       in
       "${pkgs.socat}/bin/socat TCP4-LISTEN:${toString port},bind=${listenIPv4},reuseaddr,fork TCP6:${targetIPv6}:${toString port}";
     serviceConfig = {
@@ -44,7 +44,7 @@ in
     description = "Forward traffic from IPv4 to IPv6";
     wantedBy = [ "multi-user.target" ];
     after = [ "network.target" ];
-    script = "${lib.getExe pkgs.snid} -listen tcp:0.0.0.0:443 -mode tcp -backend-cidr 2a02:810d:6f87:5980::/64";
+    script = "${lib.getExe pkgs.snid} -listen tcp:0.0.0.0:443 -mode tcp -backend-cidr 2a02:810d:7824:8f83::/64";
 
     serviceConfig = {
       User = "nobody";

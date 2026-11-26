@@ -16,7 +16,7 @@
     storage = 8192;
     varLibStorage = 16 * 1024;
     varCacheStorage = 32 * 1024;
-    ip = "2a02:810d:6f87:5980::b0c1";
+    ip = "2a02:810d:7824:8f83::b0c1";
 
     nginx = {
       enable = true;

@@ -159,8 +159,7 @@
                                 if config.soph.microvm.nginx.private then
                                   (
                                     ''
-                                      allow 2a02:810d:6f87:5964::/64;
-                                      allow 2a02:810d:6f87:5951::/64;
+                                      allow 2a02:810d:7824:8f80::/57;
                                       deny all;
                                     ''
                                     + (
@@ -204,8 +203,7 @@
                         "/oauth2/" = {
                           proxyPass = "http://127.0.0.1:4180";
                           extraConfig = ''
-                            allow 2a02:810d:6f87:5964::/64;
-                            allow 2a02:810d:6f87:5951::/64;
+                            allow 2a02:810d:7824:8f80::/57;
                             deny all;
 
                             proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
@@ -215,8 +213,7 @@
                         "/oauth2/auth" = {
                           proxyPass = "http://127.0.0.1:4180";
                           extraConfig = ''
-                            allow 2a02:810d:6f87:5964::/64;
-                            allow 2a02:810d:6f87:5951::/64;
+                            allow 2a02:810d:7824:8f80::/57;
                             deny all;
 
                             proxy_set_header X-Forwarded-Uri  $request_uri;

@@ -45,7 +45,7 @@
       useVmac = true;
       virtualIps = [
         {
-          addr = "2a02:810d:6f87:5980::6:7/64";
+          addr = "2a02:810d:7824:8f83::6:7/64";
         }
       ];
       trackScripts = [ "responds" ];

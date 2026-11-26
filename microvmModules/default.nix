@@ -32,7 +32,7 @@
   options.soph.microvm.ip = lib.mkOption {
     type = lib.types.str;
     description = "IP Address of VM";
-    default = "2a02:810d:6f87:5980:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
+    default = "2a02:810d:7824:8f83:31c3:0::${toString (config.microvm.vsock.cid or 0)}";
   };
 
   config = lib.mkIf config.soph.microvm.enable {

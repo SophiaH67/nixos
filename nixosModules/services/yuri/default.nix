@@ -5,7 +5,7 @@
 }:
 let
   mkIpPart = str: builtins.substring 0 4 (builtins.hashString "sha1" str);
-  mkIp = str: "2a02:810d:6f87:5951::${mkIpPart str}";
+  mkIp = str: "2a02:810d:7824:8f82::${mkIpPart str}";
 in
 {
   options.sophices.yuri.enable = lib.mkOption {
@@ -41,10 +41,10 @@ in
           {
             name = "mikrotik";
             allowedIPs = [
-              "2a02:810d:6f87:5900::/56"
+              "2a02:810d:7824:8f80::/57"
             ];
             publicKey = "jxJ8uli+GVAUaAWzqBxqiKWdIqXiRni3FpHe94pKm30=";
-            endpoint = "146.52.226.229:28843";
+            endpoint = "146.52.242.241:28843";
           }
         ];
       };

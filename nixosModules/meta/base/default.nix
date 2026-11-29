@@ -203,6 +203,9 @@ in
       [
         (final: prev: {
           feather = pkgs-stable.feather;
+          curl = prev.curl.overrideAttrs (prevAttrs: {
+            patches = (prevAttrs.patches or [ ]) ++ [ ./curl-resolve-onion.patch ];
+          });
         })
       ];
     soph.deslop.enable = true;

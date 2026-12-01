@@ -47,5 +47,10 @@
       evaluatedConfig = self.nixosConfigurations.microvm-satou-hina;
       restartIfChanged = true;
     };
+
+    microvm-sni-sna-snid = {
+      evaluatedConfig = self.nixosConfigurations.microvm-sni-sna-snid;
+      restartIfChanged = true;
+    };
   };
 }

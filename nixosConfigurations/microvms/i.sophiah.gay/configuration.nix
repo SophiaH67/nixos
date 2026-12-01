@@ -6,6 +6,9 @@
 {
   networking.hostName = "i";
   networking.domain = "sophiah.gay";
+  networking.hosts = {
+    "10.51.128.5" = [ "xn--15qt0w.xn--55q89qy6p.com" ];
+  };
 
   microvm.mem = 6 * 1024;
   microvm.vcpu = 4;

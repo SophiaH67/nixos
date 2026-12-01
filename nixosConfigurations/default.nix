@@ -206,4 +206,6 @@ in
   microvm-mail-soph-zip = mkMicrovm ./microvms/mail.soph.zip/configuration.nix;
 
   microvm-satou-hina = mkMicrovm ./microvms/satou-hina/configuration.nix;
+
+  microvm-sni-sna-snid = mkMicrovm ./microvms/sni-sna-snid/configuration.nix;
 }

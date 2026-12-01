@@ -10,6 +10,8 @@
     storage = 256;
   };
 
+  networking.firewall.allowedTCPPorts = [ 443 ];
+
   systemd.services.snid = {
     description = "4->6 tls proxy";
     wantedBy = [ "multi-user.target" ];

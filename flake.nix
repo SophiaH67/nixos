@@ -2,7 +2,7 @@
   description = "Soph's Infra";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable-small";
     nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software = {
       url = "https://github.com/SophiaH67/nixpkgs/pull/1.diff";
       flake = false;

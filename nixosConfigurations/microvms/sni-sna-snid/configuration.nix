@@ -7,7 +7,7 @@
   soph.microvm = {
     enable = true;
     cid = 92;
-    storage = 0;
+    storage = 256;
   };
 
   systemd.services.snid = {

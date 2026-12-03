@@ -173,6 +173,7 @@
     options = [ "bind" ];
     depends = [ "/Fuwawa/appdata" ];
   };
+  networking.firewall.trustedInterfaces = [ "virbr0" ];
 
   virtualisation.spiceUSBRedirection.enable = true;
 

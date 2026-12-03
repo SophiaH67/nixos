@@ -160,7 +160,20 @@
   environment.etc.cinny.source = pkgs.cinny-unwrapped;
   environment.etc."cinny/config.json".source = ./cinny-config.json;
 
-  virtualisation.libvirtd.enable = false;
+  virtualisation.libvirtd = {
+    enable = true;
+  };
+  systemd.services = {
+    libvirtd-config.unitConfig.RequiresMountsFor = [ "/var/lib/libvirt" ];
+    libvirtd.unitConfig.RequiresMountsFor = [ "/var/lib/libvirt" ];
+  };
+  fileSystems."/var/lib/libvirt" = {
+    device = "/Fuwawa/appdata/libvirtd";
+    fsType = "none";
+    options = [ "bind" ];
+    depends = [ "/Fuwawa/appdata" ];
+  };
+
   virtualisation.spiceUSBRedirection.enable = true;
 
   soph.system-email.enable = true;

@@ -33,9 +33,8 @@
       type = "ed25519";
     }
     {
-      path = "/persist/ssh/ssh_host_rsa_key";
-      type = "rsa";
-      bits = 4096;
+      path = "/persist/ssh_host_mldsa87_p384a_key"; # load-bearing typo
+      type = "mldsa87_p384";
     }
   ];
 

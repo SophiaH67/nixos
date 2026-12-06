@@ -33,7 +33,7 @@
       type = "ed25519";
     }
     {
-      path = "/persist/ssh_host_mldsa87_p384a_key"; # load-bearing typo
+      path = "/persist/ssh_host_mldsa87_p384_key";
       type = "mldsa87-p384";
     }
   ];

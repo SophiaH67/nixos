@@ -42,7 +42,7 @@ in
           type = "ed25519";
         }
         {
-          path = "/etc/ssh/ssh_host_mldsa87_p384a_key";
+          path = "/etc/ssh/ssh_host_mldsa87_p384_key";
           type = "mldsa87-p384";
         }
       ];

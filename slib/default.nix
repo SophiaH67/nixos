@@ -33,4 +33,13 @@ rec {
       prefix: numberOfParts: hostname:
       "${prefix}${stringToIpv6LocalParts numberOfParts hostname}";
   };
+
+  ssh = {
+    personal = {
+      soph-rikka = builtins.readFile ./soph-rikka.pub;
+    };
+    devices = {
+      rikka = builtins.readFile ./rikka.pub;
+    };
+  };
 }

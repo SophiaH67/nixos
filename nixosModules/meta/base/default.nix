@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  slib,
   pkgs,
   inputs,
   self,
@@ -68,9 +69,7 @@ in
       ++ lib.optional config.virtualisation.podman.enable "podman"
       ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd";
       openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBjPFvYoD2YSwNJguumb6DJm4pLmQob257gSxgsrChaQ sophia@sophiah.gay"
-        (builtins.readFile ../../../secrets/id_ed25519_sk.pub)
-        (builtins.readFile ../../../secrets/t2.id_ed25519_sk.pub)
+        slib.ssh.personal.soph-rikka
       ];
       shell = pkgs.zsh;
     };

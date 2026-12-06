@@ -56,8 +56,5 @@
         };
       };
     };
-
-    home.file.".ssh/id_ed25519_sk.pub".source = ../../../secrets/id_ed25519_sk.pub;
-    home.file.".ssh/id_ed25519_sk".source = ../../../secrets/id_ed25519_sk;
   };
 }

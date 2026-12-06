@@ -7,11 +7,6 @@
       url = "https://github.com/SophiaH67/nixpkgs/pull/1.diff";
       flake = false;
     };
-    #revert me asap!
-    nixpkgs-patch-update-openssh = {
-      url = "https://github.com/R1n4eu/nixpkgs/commit/ffa848dc6b7c3829b93ad5c615802f30d84ec5dd.diff";
-      flake = false;
-    };
     nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
 
     home-manager.url = "github:SophiaH67/home-manager/master";

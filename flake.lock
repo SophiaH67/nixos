@@ -420,6 +420,18 @@
         "url": "https://github.com/SophiaH67/nixpkgs/pull/1.diff"
       }
     },
+    "nixpkgs-patch-update-openssh": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-6vgaIn8B2OWLdkT9a3TPo+uk9Loky4a/i10u18HFpKg=",
+        "type": "file",
+        "url": "https://github.com/R1n4eu/nixpkgs/commit/ffa848dc6b7c3829b93ad5c615802f30d84ec5dd.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/R1n4eu/nixpkgs/commit/ffa848dc6b7c3829b93ad5c615802f30d84ec5dd.diff"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -629,6 +641,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software": "nixpkgs-patch-fix-stupid-maintainers-breaking-my-every-single-config-and-preventing-me-from-updating-to-patch-my-software",
+        "nixpkgs-patch-update-openssh": "nixpkgs-patch-update-openssh",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-xr": "nixpkgs-xr",

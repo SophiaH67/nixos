@@ -27,6 +27,11 @@ in
   config = lib.mkIf config.sophices.ssh.enable {
     programs.ssh = {
       package = openssh-updated;
+      pubkeyAcceptedKeyTypes = [
+        "ssh-mldsa87-p384"
+        "ssh-ed25519"
+        "ssh-rsa"
+      ];
     };
     services.openssh = {
       enable = true;
@@ -50,6 +55,7 @@ in
           "wheel"
           "sshable"
         ];
+        PubkeyAcceptedAlgorithms = "ssh-ed25519,ssh-mldsa87-p384";
         Banner =
           let
             shortName = lib.toUpper (builtins.substring 0 3 config.networking.hostName);

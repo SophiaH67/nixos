@@ -59,7 +59,7 @@ in
           mococo = {
             id = "6IPUJU4-PX3VFSP-EZ3PNAU-7CVOXAG-476QTZB-4DEORJB-NB4B2XQ-WF72BAN";
             addresses = [
-              "tcp://[mococo]:59500"
+              "tcp://mococo:59500"
             ];
           };
           rikka = {

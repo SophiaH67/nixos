@@ -49,7 +49,7 @@ in
       guiAddress = "[::1]:8384";
       settings = {
         options = {
-          listenAddresses = [ "quic://[${nixos-config.sophices.isla.ip}]:22000" ];
+          listenAddresses = [ "quic://[${nixos-config.sophices.isla.ip}]:59500" ];
           localAnnounceEnabled = false;
           relaysEnabled = false;
           urAccepted = -1;

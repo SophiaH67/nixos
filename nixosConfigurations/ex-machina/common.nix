@@ -188,13 +188,7 @@
 
       soph.base.enable = true;
       soph.base.internet = false;
-
-      services.openssh.hostKeys = [
-        {
-          path = "/persist/secrets/ssh/ssh_host_ed25519_key";
-          type = "ed25519";
-        }
-      ];
+      soph.base.secretLocation = "/persist/secrets";
 
       boot.kernelParams = [
         "rd.luks.options=timeout=0"

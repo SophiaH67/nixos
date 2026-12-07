@@ -17,8 +17,10 @@
         "ssh-rsa"
       ];
     };
+    networking.firewall.interfaces.isla0.allowedTCPPorts = lib.mkIf config.sophices.isla.enable [ 22 ];
     services.openssh = {
       enable = true;
+      openFirewall = !(config.sophices.isla.enable or false);
       package = config.programs.ssh.package;
       hostKeys = lib.mkOverride 999 [
         {

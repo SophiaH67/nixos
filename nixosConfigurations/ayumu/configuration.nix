@@ -30,6 +30,7 @@ in
 
   sophices.boot-unlock.enable = false;
   sophices.boot-unlock.tor = true;
+  sophices.syncthing.enable = true;
   soph.drawing.enable = true;
 
   services.sunshine = {

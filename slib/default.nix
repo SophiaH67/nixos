@@ -6,9 +6,10 @@ rec {
   filters =
     filters: list:
     pkgs.lib.foldr (filter: accumulator: builtins.filter filter accumulator) list filters;
+  getConfigurationsListWheres =
+    whereFunctions: pkgs.lib.attrsToList self.nixosConfigurations |> filters whereFunctions;
   getConfigurationsWheres =
-    whereFunctions:
-    pkgs.lib.attrsToList self.nixosConfigurations |> filters whereFunctions |> pkgs.lib.listToAttrs;
+    whereFunctions: (getConfigurationsListWheres whereFunctions) |> pkgs.lib.listToAttrs;
   getConfigurationsWhere = whereFunction: getConfigurationsWheres [ whereFunction ];
   flakeMapToHostnameMap =
     flakeMap:

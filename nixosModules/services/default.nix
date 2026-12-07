@@ -10,6 +10,7 @@
     ./renovate
     ./skeb-scraper
     ./ssh
+    ./syncthing
     ./tor
     ./yuri
   ];

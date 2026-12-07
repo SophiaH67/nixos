@@ -132,4 +132,5 @@
   systemd.services.NetworkManager-wait-online.enable = false;
 
   services.flatpak.enable = true;
+  sophices.syncthing.enable = true;
 }

@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   nixos-config,
   ...
 }:
@@ -37,15 +36,30 @@ in
   options.sophices.syncthing.enable = lib.mkEnableOption "Soph Syncthing";
 
   config = lib.mkIf config.sophices.syncthing.enable {
+    assertions = [
+      {
+        assertion = nixos-config.sophices.isla.enable;
+        message = "Can only use soph's syncthing config when in isla network!";
+      }
+    ];
     services.syncthing = {
       enable = true;
       overrideDevices = false;
       overrideFolders = false;
       guiAddress = "[::1]:8384";
       settings = {
+        options = {
+          listenAddresses = [ "quic://[${nixos-config.sophices.isla.ip}]:22000" ];
+          localAnnounceEnabled = false;
+          relaysEnabled = false;
+          urAccepted = -1;
+        };
         devices = {
           mococo = {
             id = "6IPUJU4-PX3VFSP-EZ3PNAU-7CVOXAG-476QTZB-4DEORJB-NB4B2XQ-WF72BAN";
+            addresses = [
+              "quic://mococo:59500"
+            ];
           };
           rikka = {
             id = "H57XCEM-AE6HEL7-AOXSSIY-4JDLLCD-PZTAQFB-QQZBX2C-7UQVDM6-5QBAVAM";

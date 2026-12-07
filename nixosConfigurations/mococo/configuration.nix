@@ -12,6 +12,7 @@
 
   soph.base.enable = true;
   sophices.builder.enable = true;
+  sophices.syncthing.enable = true;
 
   networking.hostName = "mococo";
   networking.domain = "dev.sophiah.gay";
@@ -36,8 +37,11 @@
 
   networking.firewall = {
     allowedTCPPorts = [
+      # http(s) proxy
       80
       443
+
+      # ???
       8123
 
       # Mc
@@ -48,14 +52,10 @@
 
       # Plex
       32400
-
-      # Syncthing
-      59500
     ];
     allowedUDPPorts = [
       34197 # Factorio
       34198 # Factorio
-      59500
     ];
   };
 
@@ -168,10 +168,16 @@
 
   soph.system-email.enable = true;
 
-  networking.firewall.extraInputRules = lib.strings.join "" (
-    map (addr: ''
-      ip6 saddr ${addr.address} tcp dport 26430 accept
-    '') self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
+  networking.firewall.extraInputRules = lib.strings.join "\n" (
+    (map
+      (addr: ''
+        ip6 saddr ${addr.address} tcp dport 26430 accept
+      '')
+      self.nixosConfigurations.microvm-public-ingress.config.networking.interfaces.eth0.ipv6.addresses
+    )
+    ++ [
+      "iifname virbr0 ip saddr 192.168.122.0/24 tcp dport 9375 accept"
+    ]
   );
 
   networking.useNetworkd = true;

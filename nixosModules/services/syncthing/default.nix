@@ -14,7 +14,7 @@
         (i: i.value.config.sophices.isla.enable or false)
       ]
       |> map (n: n.value.config.sophices.isla.ip)
-      |> map (ip: "ip6 saddr ${ip} udp dport 59500 accept")
+      |> map (ip: "ip6 saddr ${ip} tcp dport 59500 accept")
       |> lib.strings.join "\n";
   };
 }

@@ -2,6 +2,7 @@
   config,
   lib,
   nixos-config,
+  self,
   ...
 }:
 let
@@ -49,7 +50,7 @@ in
       guiAddress = "[::1]:8384";
       settings = {
         options = {
-          listenAddresses = [ "quic://[${nixos-config.sophices.isla.ip}]:59500" ];
+          listenAddresses = [ "tcp://[${nixos-config.sophices.isla.ip}]:59500" ];
           localAnnounceEnabled = false;
           relaysEnabled = false;
           urAccepted = -1;
@@ -58,7 +59,7 @@ in
           mococo = {
             id = "6IPUJU4-PX3VFSP-EZ3PNAU-7CVOXAG-476QTZB-4DEORJB-NB4B2XQ-WF72BAN";
             addresses = [
-              "quic://mococo:59500"
+              "tcp://[${self.nixosConfigurations.mococo.config.sophices.isla.ip}]:59500"
             ];
           };
           rikka = {

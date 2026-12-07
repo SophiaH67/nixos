@@ -2,31 +2,15 @@
   config,
   lib,
   pkgs,
+  self,
   ...
 }:
-let
-  openssh-updated = pkgs.openssh.overrideAttrs (prev: {
-    src = pkgs.fetchFromGitHub {
-      owner = "openssh";
-      repo = "openssh-portable";
-      rev = "0b7ebf7749a68badb2ef4f85ee7d645780d9ef2d";
-      fetchSubmodules = false;
-      hash = "sha256-MjNKISWBNtK32RvRz8M3FFmAZjBdPd1jxyOo9iFPk3Q=";
-    };
-
-    patches = lib.lists.filter (
-      p:
-      (toString p)
-      != "/nix/store/yypdzaqxhlsk0xd42p7rib6vnm6szddd-openssh-auth-passwd-include-stdlib.patch"
-    ) prev.patches;
-  });
-in
 {
   options.sophices.ssh.enable = lib.mkEnableOption "Soph Ssh";
 
   config = lib.mkIf config.sophices.ssh.enable {
     programs.ssh = {
-      package = openssh-updated;
+      package = self.packages.${pkgs.stdenv.hostPlatform.system}.openssh-updated;
       pubkeyAcceptedKeyTypes = [
         "ssh-mldsa87-p384"
         "ssh-ed25519"
@@ -35,14 +19,14 @@ in
     };
     services.openssh = {
       enable = true;
-      package = openssh-updated;
+      package = config.programs.ssh.package;
       hostKeys = lib.mkOverride 999 [
         {
-          path = "/etc/ssh/ssh_host_ed25519_key";
+          path = "${config.soph.base.secretLocation}/ssh/ssh_host_ed25519_key";
           type = "ed25519";
         }
         {
-          path = "/etc/ssh/ssh_host_mldsa87_p384_key";
+          path = "${config.soph.base.secretLocation}/ssh/ssh_host_mldsa87_p384_key";
           type = "mldsa87-p384";
         }
       ];

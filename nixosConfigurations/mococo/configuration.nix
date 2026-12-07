@@ -27,22 +27,12 @@
 
   sophices.boot-unlock.enable = true;
 
-  services.openssh.hostKeys = [
-    {
-      path = "/persist/ssh/ssh_host_ed25519_key";
-      type = "ed25519";
-    }
-    {
-      path = "/persist/ssh_host_mldsa87_p384_key";
-      type = "mldsa87-p384";
-    }
-  ];
-
   networking.nftables.enable = true;
 
   sophices.docker.enable = true;
   virtualisation.docker.daemon.settings.data-root = lib.mkForce "/persist/docker";
   hardware.graphics.enable32Bit = true;
+  soph.base.secretLocation = "/persist";
 
   networking.firewall = {
     allowedTCPPorts = [

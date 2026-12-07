@@ -32,6 +32,9 @@ in
     type = lib.types.bool;
     description = "Soph Nixos Base";
   };
+  options.soph.base.secretLocation = lib.mkOption {
+    default = "/etc";
+  };
 
   config = lib.mkIf config.soph.base.enable {
     # -=-=- User -=-=-
